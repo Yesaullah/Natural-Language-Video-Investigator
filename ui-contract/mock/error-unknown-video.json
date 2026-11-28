@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "unknown_video",
+    "message": "That video is not in the catalog.",
+    "retryable": false
+  }
+}

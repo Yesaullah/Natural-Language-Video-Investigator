@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "empty_query",
+    "message": "Please type a question before searching.",
+    "retryable": false
+  }
+}

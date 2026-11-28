@@ -1,5 +1,56 @@
 # Natural-Language Video Investigator: design and evaluation plan
 
+## Active two-week plan · 27 November 2026
+
+This section supersedes the 23 November section below wherever they differ. It keeps the same videos, label budget, custody rules and Git workflow. The root-cause review and corrections are in [EXPERIMENTS.md](EXPERIMENTS.md#root-cause-code-review-of-retrieval-quality-2026-11-27).
+
+**Decisions (maintainer, 27 November).**
+
+- The six-video held-out evaluation does **not** run on the current frozen baseline. Its single threshold (0.9908) cannot accept any transcript answer, since every transcript confidence lies in about 0.57–0.68.
+- Improve on dev videos only, freeze a new configuration, then Yesaullah runs the six held-out videos once.
+- Compute is Modal T4 for indexing and live demo indexing. Laptop CPU search over pre-indexed videos is the offline fallback. Label files and queries with labels never go to Modal.
+- Deadline is two weeks. The demo comes first because it must exist even if later items slip.
+
+**Findings that drive the plan.** The 8-second frame window is real development evidence (best frame inside gold on 39/70 Charades queries; fixed width recovered 35). Speech playback fails on completeness: the baseline gave a complete answer on 14/24 blinded pairs and the candidate on 11/24, despite more timestamp hits. In 3 of 5 recoverable spoken misses the right sentence was already ranked 2nd or 3rd. The candidate's mixed route fired on none of the 32 dev rows. 296/840 team captions hit the 48-token cap.
+
+| Days | Work | Done when |
+|---|---|---|
+| 1–3 | Streamlit demo over the six indexed dev videos: video picker, free-text question, three to five clickable moments with transcript, frame and caption evidence, raw scores in an expandable panel. Low-confidence results are labeled, not hidden. | A person new to the project asks a new question, plays the result and sees why it was returned. |
+| 3–4 | Index more videos on Modal T4 with the existing builders and pinned settings. Add one short live-upload path. | At least 10 videos searchable. A 1–2 minute clip indexes live in a few minutes. |
+| 5–7 | Complete spoken answers: among existing speech candidates, prefer one containing the neighbouring sentence that holds the reason or requested terms. | More rank-one hits on dev with no loss of baseline complete answers. |
+| 7–9 | Search speech and frames together when the route is uncertain, keeping each path's own playback window. Compare with the current router on the same 32 dev rows. | Measured paired comparison. Keep the better arm. |
+| 9–10 | Caption comparison on T4 for a few UI-heavy clips: higher token cap, higher resolution, OCR. | One option chosen. Re-caption only if it surfaces missing on-screen detail. |
+| 11–12 | Abstention: one threshold per source, or report never-abstain as primary with the calibrated version secondary. Write the freeze file. | Configuration, thresholds and hashes ready to freeze. |
+| 13–14 | Yesaullah runs the held-out evaluation once. Write the report and rehearse the demo. | Report counts of hits, false answers and false abstentions. |
+
+**Constraints.**
+
+- Do not tune on the held-out videos or open their labels before the freeze. The eight historical interview labels stay preserved and visibly marked as previously exposed.
+- Seven public calibration questions are too few to justify three separate thresholds. State that limit in the report.
+- Report raw hits, accepted correct hits, false answers and false abstentions together. The demo is identified as a development version.
+- Claims to beat published zero-shot Charades-STA systems need the official test split. The 36/70 dev result does not support them.
+- Each Modal run needs the maintainer's approval first. Git writes stay with the maintainer. On 28 November the maintainer approved the Modal runs for unattended work in advance; the [unattended work queue](plans/overnight/queue.md) bounds them to T4 and 3 GPU-hours.
+
+## Previous course project strategy · 23 November 2026
+
+Use public benchmarks for quantitative retrieval comparisons and a selected team-video set for end-to-end development and held-out evaluation. The [annotation assignments](plans/team-video-labeling.md) fix the videos, label budget, verification process and custody. The 30-video manifest remains the media inventory with its original split assignments.
+
+| Team use | Videos | Answerable | Unanswerable | Total |
+|---|---:|---:|---:|---:|
+| Existing spoken development cases | 2 | 8 | 0 | 8 |
+| Additional development cases | 4 | 16 | 8 | 24 |
+| Held-out final evaluation | 6 | 24 | 12 | 36 |
+| Total | 12 | 48 | 20 | 68 |
+
+1. **Real baselines (revised M4).** Retain the existing NMSQA B0 and plain B1 comparisons and identify B1 plus extraction as a separate variant. Next, build real frame and caption indexes and enable real B2/B3 evaluation. Smoke-test on Charades-STA development videos, then run B0/B2/B3 on the same answerable queries in the planned 30-video train-derived dev slice. Recompute B0 with Charades dev lengths. Report raw R@1 at IoU 0.5, paired differences with whole-video intervals, counts, settings and failure analysis. Keep public calibration and test partitions separate. Before fusion, require reproducible real-path comparisons, inspect losses versus B0 and document each path's limitations and keep/fix decision. Synthetic runs are integration evidence. The former requirement to beat B0 on three team-dev subgroups is retired.
+2. **Develop on the six team dev videos.** Human authors label the four new dev videos before viewing predictions. Use playback windows, mixed questions and verified negatives to diagnose retrieval, fusion and rejection. Keep the eight existing interview labels and their prior exposure visible. Select the declared subset explicitly when integrating the evaluator; validate complete coverage of that subset. The original manifest also contains unassigned videos.
+3. **Freeze and evaluate.** Freeze settings, model revisions, thresholds, label hashes and video IDs before final evaluation. Yesaullah holds the six team-test videos' labels and runs the frozen system once. Use public calibration data for any calibrated threshold and identify its source when applying it to team videos. Report counts of false answers and false abstentions and descriptive routing comparisons on the selected team test. With 12 negatives, each false answer changes the rate by 8.3 percentage points. The team study supports case analysis and descriptive counts. Claims of a team-specific 20% false-answer ceiling or a small general routing gain are retired.
+4. **Scope and priority.** The remaining 18 videos may be searched or demonstrated without labels. Prioritize working real retrieval, fusion, playback and evaluation. Legacy quotas, team calibration work, and optional extension gates dependent on the former sample size are outside the revised course deliverable.
+
+## Original November 14 design and technical reference
+
+The original design below preserves model, indexing, scoring, interface and public benchmark details. Its team annotation quotas, M4 gate, calibration commitments, headline claims, and dependent schedules and budgets are historical wherever they differ from the active strategy above.
+
 Prepared 14 November 2026 for Yesaullah Sheikh (team lead) and Murtaza Jafri, AI Engineering (AI3007).
 Source proposal: `project_proposal_natural_language_video_investigator.pdf` in this folder.
 

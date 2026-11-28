@@ -1,0 +1,14 @@
+[
+  {
+    "key": "candidate",
+    "label": "Candidate (development)",
+    "description": "Bounded windows with local evidence; default for the demo.",
+    "default": true
+  },
+  {
+    "key": "baseline",
+    "label": "Baseline",
+    "description": "Classical windows without added evidence; for comparison.",
+    "default": false
+  }
+]

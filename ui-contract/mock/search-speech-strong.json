@@ -1,0 +1,157 @@
+{
+  "video_id": "demo-talk",
+  "query": "What is the plan for the shared tool shed?",
+  "variant": {
+    "key": "candidate",
+    "label": "Candidate (development)"
+  },
+  "route": {
+    "requested": "spoken",
+    "used": "spoken",
+    "note": null
+  },
+  "took_ms": 412.0,
+  "notice": null,
+  "empty_reason": null,
+  "timings_ms": {
+    "encode": 180.5,
+    "score": 62.0,
+    "windows": 35.2
+  },
+  "results": [
+    {
+      "rank": 1,
+      "start_s": 71.0,
+      "end_s": 83.5,
+      "duration_s": 12.5,
+      "modality": "transcript",
+      "matched_on": "speech",
+      "band": "strong",
+      "band_label": "Strong match on speech",
+      "relative_strength": 1.0,
+      "transcript": "For the shared tool shed we plan to build a small lockable cabin behind the compost area, and every member gets a key.",
+      "captions": [],
+      "frame": {
+        "url": "/api/frames/demo-talk/78",
+        "t_s": 77.0,
+        "kind": "nearest"
+      },
+      "why": "Speech passage matched the question; the next sentence was added for context.",
+      "diagnostics": {
+        "confidence_raw": 0.62,
+        "standardized_score": 2.4,
+        "raw_score": 0.71,
+        "source": [
+          12,
+          13
+        ],
+        "evidence_bounds_s": [
+          71.0,
+          83.5
+        ],
+        "playback_bounds_s": [
+          71.0,
+          83.5
+        ],
+        "selection_reason": "top passage plus following sentence",
+        "bm25_contribution": 0.9,
+        "cosine": 0.68,
+        "passage_ids": [
+          12,
+          13
+        ],
+        "original_bounds_s": null,
+        "anchor_timestamp_s": null,
+        "corroborated": false
+      }
+    },
+    {
+      "rank": 2,
+      "start_s": 120.0,
+      "end_s": 131.0,
+      "duration_s": 11.0,
+      "modality": "transcript",
+      "matched_on": "speech",
+      "band": "possible",
+      "band_label": "Possible match on speech",
+      "relative_strength": 0.71,
+      "transcript": "Later in the spring we will decide who looks after the shed and keeps the tool list up to date.",
+      "captions": [],
+      "frame": {
+        "url": "/api/frames/demo-talk/125",
+        "t_s": 125.5,
+        "kind": "nearest"
+      },
+      "why": "Speech passage partly matched the question.",
+      "diagnostics": {
+        "confidence_raw": 0.6,
+        "standardized_score": 1.1,
+        "raw_score": 0.52,
+        "source": [
+          21
+        ],
+        "evidence_bounds_s": [
+          120.0,
+          131.0
+        ],
+        "playback_bounds_s": [
+          120.0,
+          131.0
+        ],
+        "selection_reason": "second passage",
+        "bm25_contribution": 0.4,
+        "cosine": 0.5,
+        "passage_ids": [
+          21
+        ],
+        "original_bounds_s": null,
+        "anchor_timestamp_s": null,
+        "corroborated": false
+      }
+    },
+    {
+      "rank": 3,
+      "start_s": 15.0,
+      "end_s": 24.5,
+      "duration_s": 9.5,
+      "modality": "transcript",
+      "matched_on": "speech",
+      "band": "weak",
+      "band_label": "Weak match on speech",
+      "relative_strength": 0.38,
+      "transcript": "Welcome everyone, tonight we will talk about the beds, the paths and a few other things.",
+      "captions": [],
+      "frame": {
+        "url": "/api/frames/demo-talk/19",
+        "t_s": 19.5,
+        "kind": "nearest"
+      },
+      "why": "Speech passage shares only a few words with the question.",
+      "diagnostics": {
+        "confidence_raw": 0.57,
+        "standardized_score": 0.2,
+        "raw_score": 0.31,
+        "source": [
+          3
+        ],
+        "evidence_bounds_s": [
+          15.0,
+          24.5
+        ],
+        "playback_bounds_s": [
+          15.0,
+          24.5
+        ],
+        "selection_reason": "third passage",
+        "bm25_contribution": 0.1,
+        "cosine": 0.31,
+        "passage_ids": [
+          3
+        ],
+        "original_bounds_s": null,
+        "anchor_timestamp_s": null,
+        "corroborated": false
+      }
+    }
+  ]
+}

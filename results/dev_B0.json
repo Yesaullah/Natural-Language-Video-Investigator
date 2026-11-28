@@ -1,0 +1,264 @@
+{
+  "dataset": "synthetic",
+  "split": "dev",
+  "synthetic": true,
+  "fixture_mode": "synthetic",
+  "fixture_note": "All labels and indexes are deterministically generated synthetic fixtures. These numbers do not represent real retrieval performance.",
+  "systems": [
+    "B0"
+  ],
+  "b0_conventions": {
+    "always_answers": true,
+    "abstention": false,
+    "confidence": 0.5,
+    "confidence_note": "Single common confidence for all results; no ranking signal.",
+    "candidate_order": "random_generation_order",
+    "raw_equals_abstention_aware": true
+  },
+  "seeds": {
+    "generation": 0,
+    "bootstrap": 42
+  },
+  "trial_count": 1000,
+  "bootstrap_count": 10000,
+  "candidates_per_trial": 5,
+  "video_count": 2,
+  "video_ids": [
+    "stub-spoken",
+    "stub-visual"
+  ],
+  "query_count": 9,
+  "answerable_count": 5,
+  "unanswerable_count": 4,
+  "answerability_mix": {
+    "answerable_fraction": 0.5555555555555556,
+    "unanswerable_fraction": 0.4444444444444444
+  },
+  "metric_definitions": {
+    "R@K_iou_T": "Share of answerable queries with a top-K candidate IoU >= T. Trial-averaged, then averaged over answerable queries.",
+    "MRR": "Mean of 1/rank of first candidate with IoU >= 0.5, over answerable queries. Trial-averaged.",
+    "top_window_mean_iou": "Mean IoU of the top candidate over answerable queries. Trial-averaged.",
+    "start_time_error": "Absolute difference between predicted and best-overlapping gold start, for top candidates that overlap any gold window (IoU > 0).",
+    "rejection_accuracy": "Share of unanswerable queries on which the system abstains.",
+    "false_answer_rate": "Share of unanswerable queries on which the system returns a result.",
+    "false_abstain_rate": "Share of answerable queries on which the system abstains.",
+    "balanced_accuracy": "Mean of rejection_accuracy and (1 - false_abstain_rate).",
+    "risk_coverage_area": "Area under the risk-coverage curve (sum of coverage-increment \u00d7 risk at right endpoint). Lower is better.",
+    "bootstrap_interval": "Percentile 95% CI from video-level resampling (whole videos drawn with replacement, all queries retained, multiplicity preserved).",
+    "wilson_interval": "Two-sided 95% Wilson score interval without continuity correction."
+  },
+  "retrieval": {
+    "trial_mean": {
+      "R@1_iou0.3": 0.3614,
+      "R@5_iou0.3": 0.8413999999999999,
+      "R@1_iou0.5": 0.24899999999999997,
+      "R@5_iou0.5": 0.7020000000000001,
+      "R@1_iou0.7": 0.1234,
+      "R@5_iou0.7": 0.45640000000000003,
+      "MRR": 0.4156433333333327,
+      "top_window_mean_iou": 0.2476706203435967,
+      "answerable_query_count": 5
+    },
+    "trial_mean_cluster_bootstrap_95": {
+      "R@1_iou0.3": {
+        "point": 0.3614,
+        "ci_lower": 0.3355,
+        "ci_upper": 0.3786666666666667,
+        "n_resamples": 10000,
+        "n_valid": 10000,
+        "n_undefined": 0
+      },
+      "R@5_iou0.3": {
+        "point": 0.8413999999999999,
+        "ci_lower": 0.7875,
+        "ci_upper": 0.8773333333333332,
+        "n_resamples": 10000,
+        "n_valid": 10000,
+        "n_undefined": 0
+      },
+      "R@1_iou0.5": {
+        "point": 0.24899999999999997,
+        "ci_lower": 0.2115,
+        "ci_upper": 0.27399999999999997,
+        "n_resamples": 10000,
+        "n_valid": 10000,
+        "n_undefined": 0
+      },
+      "R@5_iou0.5": {
+        "point": 0.7020000000000001,
+        "ci_lower": 0.5975,
+        "ci_upper": 0.7716666666666666,
+        "n_resamples": 10000,
+        "n_valid": 10000,
+        "n_undefined": 0
+      },
+      "R@1_iou0.7": {
+        "point": 0.1234,
+        "ci_lower": 0.09100000000000001,
+        "ci_upper": 0.145,
+        "n_resamples": 10000,
+        "n_valid": 10000,
+        "n_undefined": 0
+      },
+      "R@5_iou0.7": {
+        "point": 0.45640000000000003,
+        "ci_lower": 0.35,
+        "ci_upper": 0.5273333333333333,
+        "n_resamples": 10000,
+        "n_valid": 10000,
+        "n_undefined": 0
+      },
+      "MRR": {
+        "point": 0.4156433333333327,
+        "ci_lower": 0.3535666666666662,
+        "ci_upper": 0.457027777777777,
+        "n_resamples": 10000,
+        "n_valid": 10000,
+        "n_undefined": 0
+      },
+      "top_window_mean_iou": {
+        "point": 0.2476706203435967,
+        "ci_lower": 0.2296930500991658,
+        "ci_upper": 0.2596556671732173,
+        "n_resamples": 10000,
+        "n_valid": 10000,
+        "n_undefined": 0
+      }
+    },
+    "first_trial": {
+      "R@1_iou0.3": {
+        "hits": 1,
+        "denominator": 5,
+        "rate": 0.2,
+        "wilson_95": {
+          "lower": 0.036224108632430085,
+          "upper": 0.6244653702374747
+        }
+      },
+      "R@1_iou0.5": {
+        "hits": 0,
+        "denominator": 5,
+        "rate": 0.0,
+        "wilson_95": {
+          "lower": 0.0,
+          "upper": 0.43448246478317476
+        }
+      },
+      "R@1_iou0.7": {
+        "hits": 0,
+        "denominator": 5,
+        "rate": 0.0,
+        "wilson_95": {
+          "lower": 0.0,
+          "upper": 0.43448246478317476
+        }
+      },
+      "R@5_iou0.3": {
+        "hits": 4,
+        "denominator": 5,
+        "rate": 0.8,
+        "wilson_95": {
+          "lower": 0.3755346297625253,
+          "upper": 0.9637758913675698
+        }
+      },
+      "R@5_iou0.5": {
+        "hits": 4,
+        "denominator": 5,
+        "rate": 0.8,
+        "wilson_95": {
+          "lower": 0.3755346297625253,
+          "upper": 0.9637758913675698
+        }
+      },
+      "R@5_iou0.7": {
+        "hits": 2,
+        "denominator": 5,
+        "rate": 0.4,
+        "wilson_95": {
+          "lower": 0.11762077423264783,
+          "upper": 0.769275718723987
+        }
+      }
+    }
+  },
+  "abstention": {
+    "note": "B0 never abstains. Rejection=0, false_answer=1, false_abstain=0, balanced_accuracy=0.5.",
+    "rejection_accuracy": {
+      "hits": 0,
+      "denominator": 4,
+      "rate": 0.0,
+      "wilson_95": {
+        "lower": 0.0,
+        "upper": 0.4898908364545973
+      }
+    },
+    "false_answer_rate": {
+      "hits": 4,
+      "denominator": 4,
+      "rate": 1.0,
+      "wilson_95": {
+        "lower": 0.5101091635454027,
+        "upper": 1.0
+      }
+    },
+    "false_abstain_rate": {
+      "hits": 0,
+      "denominator": 5,
+      "rate": 0.0,
+      "wilson_95": {
+        "lower": 0.0,
+        "upper": 0.43448246478317476
+      }
+    },
+    "balanced_accuracy": 0.5
+  },
+  "risk_coverage": {
+    "area": 0.8616666666666667,
+    "curve": [
+      {
+        "threshold": 0.5,
+        "coverage": 1.0,
+        "risk": 0.8616666666666667
+      }
+    ],
+    "note": "B0 uses a single common confidence (0.5) for all queries. All queries are grouped into one threshold step and risk is averaged over trials. Area = coverage_increment \u00d7 risk. With uniform confidence, area = risk at full coverage."
+  },
+  "start_time_error_all_trials": {
+    "q25": 2.080060949243946,
+    "median": 2.724683818364014,
+    "q75": 3.5047215671102356,
+    "iqr": 1.4246606178662895,
+    "eligible_count": 2764,
+    "n_trials_with_eligible": 990,
+    "note": "Means of per-trial summaries over trials with eligible overlaps."
+  },
+  "start_time_error_first_trial": {
+    "median": 3.51177537237992,
+    "q25": 3.125174597788163,
+    "q75": 3.898376146971677,
+    "iqr": 0.773201549183514,
+    "eligible_count": 2
+  },
+  "routing_scores": null,
+  "routing_scores_note": "Not applicable: B0 is a random baseline with no routing model.",
+  "gpu_measurements": null,
+  "gpu_measurements_note": "Not applicable: B0 runs on CPU only. GPU measurements belong to M4+.",
+  "subgroup_counts": {
+    "per_video": {
+      "stub-spoken": {
+        "answerable": 3,
+        "unanswerable": 2
+      },
+      "stub-visual": {
+        "answerable": 2,
+        "unanswerable": 2
+      }
+    }
+  },
+  "cpu_timing": {
+    "elapsed_s": 4.466045100009069,
+    "note": "Wall-clock time for B0 generation + evaluation on CPU. Not a reproducible score field."
+  },
+  "n_candidates_per_trial": 5
+}

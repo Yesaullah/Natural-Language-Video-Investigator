@@ -1,0 +1,262 @@
+{
+  "video_id": "demo-bike",
+  "query": "When does someone pump up the tyre?",
+  "variant": {
+    "key": "candidate",
+    "label": "Candidate (development)"
+  },
+  "route": {
+    "requested": "visual",
+    "used": "visual",
+    "note": null
+  },
+  "took_ms": 655.0,
+  "notice": "Low confidence: these moments may not answer the question.",
+  "empty_reason": null,
+  "timings_ms": {
+    "encode": 180.5,
+    "score": 62.0,
+    "windows": 35.2
+  },
+  "results": [
+    {
+      "rank": 1,
+      "start_s": 40.0,
+      "end_s": 48.0,
+      "duration_s": 8.0,
+      "modality": "frame",
+      "matched_on": "frames",
+      "band": "possible",
+      "band_label": "Possible match on frames",
+      "relative_strength": 1.0,
+      "transcript": null,
+      "captions": [
+        {
+          "timestamp_s": 41.0,
+          "text": "A hand holds a small floor pump."
+        },
+        {
+          "timestamp_s": 42.0,
+          "text": "A tyre lies on a workbench."
+        }
+      ],
+      "frame": {
+        "url": "/api/frames/demo-bike/44",
+        "t_s": 44.0,
+        "kind": "matched"
+      },
+      "why": "Frame at 0:44 matched the question.",
+      "diagnostics": {
+        "confidence_raw": 0.9,
+        "standardized_score": 0.8,
+        "raw_score": 2.4,
+        "source": [
+          44
+        ],
+        "evidence_bounds_s": [
+          40.0,
+          48.0
+        ],
+        "playback_bounds_s": [
+          40.0,
+          48.0
+        ],
+        "selection_reason": "frame window around the matched frame",
+        "bm25_contribution": null,
+        "cosine": null,
+        "passage_ids": null,
+        "original_bounds_s": null,
+        "anchor_timestamp_s": 44.0,
+        "corroborated": false
+      }
+    },
+    {
+      "rank": 2,
+      "start_s": 12.0,
+      "end_s": 20.0,
+      "duration_s": 8.0,
+      "modality": "frame",
+      "matched_on": "frames",
+      "band": "weak",
+      "band_label": "Weak match on frames",
+      "relative_strength": 0.74,
+      "transcript": null,
+      "captions": [
+        {
+          "timestamp_s": 13.0,
+          "text": "A bicycle is turned upside down."
+        }
+      ],
+      "frame": {
+        "url": "/api/frames/demo-bike/16",
+        "t_s": 16.0,
+        "kind": "matched"
+      },
+      "why": "Frame at 0:16 matched weakly.",
+      "diagnostics": {
+        "confidence_raw": 0.9,
+        "standardized_score": 0.3,
+        "raw_score": 2.15,
+        "source": [
+          16
+        ],
+        "evidence_bounds_s": [
+          12.0,
+          20.0
+        ],
+        "playback_bounds_s": [
+          12.0,
+          20.0
+        ],
+        "selection_reason": "frame window around the matched frame",
+        "bm25_contribution": null,
+        "cosine": null,
+        "passage_ids": null,
+        "original_bounds_s": null,
+        "anchor_timestamp_s": 16.0,
+        "corroborated": false
+      }
+    },
+    {
+      "rank": 3,
+      "start_s": 60.0,
+      "end_s": 68.0,
+      "duration_s": 8.0,
+      "modality": "frame",
+      "matched_on": "frames",
+      "band": "weak",
+      "band_label": "Weak match on frames",
+      "relative_strength": 0.55,
+      "transcript": null,
+      "captions": [
+        {
+          "timestamp_s": 61.0,
+          "text": "A wheel rests against a wall."
+        }
+      ],
+      "frame": {
+        "url": "/api/frames/demo-bike/64",
+        "t_s": 64.0,
+        "kind": "matched"
+      },
+      "why": "Frame at 1:04 matched weakly.",
+      "diagnostics": {
+        "confidence_raw": 0.9,
+        "standardized_score": -0.2,
+        "raw_score": 1.9,
+        "source": [
+          64
+        ],
+        "evidence_bounds_s": [
+          60.0,
+          68.0
+        ],
+        "playback_bounds_s": [
+          60.0,
+          68.0
+        ],
+        "selection_reason": "frame window around the matched frame",
+        "bm25_contribution": null,
+        "cosine": null,
+        "passage_ids": null,
+        "original_bounds_s": null,
+        "anchor_timestamp_s": 64.0,
+        "corroborated": false
+      }
+    },
+    {
+      "rank": 4,
+      "start_s": 80.0,
+      "end_s": 88.0,
+      "duration_s": 8.0,
+      "modality": "frame",
+      "matched_on": "frames",
+      "band": "weak",
+      "band_label": "Weak match on frames",
+      "relative_strength": 0.41,
+      "transcript": null,
+      "captions": [
+        {
+          "timestamp_s": 81.0,
+          "text": "Tools are laid out on a cloth."
+        }
+      ],
+      "frame": {
+        "url": "/api/frames/demo-bike/84",
+        "t_s": 84.0,
+        "kind": "matched"
+      },
+      "why": "Frame at 1:24 matched weakly.",
+      "diagnostics": {
+        "confidence_raw": 0.9,
+        "standardized_score": -0.5,
+        "raw_score": 1.75,
+        "source": [
+          84
+        ],
+        "evidence_bounds_s": [
+          80.0,
+          88.0
+        ],
+        "playback_bounds_s": [
+          80.0,
+          88.0
+        ],
+        "selection_reason": "frame window around the matched frame",
+        "bm25_contribution": null,
+        "cosine": null,
+        "passage_ids": null,
+        "original_bounds_s": null,
+        "anchor_timestamp_s": 84.0,
+        "corroborated": false
+      }
+    },
+    {
+      "rank": 5,
+      "start_s": 2.0,
+      "end_s": 9.0,
+      "duration_s": 7.0,
+      "modality": "frame",
+      "matched_on": "frames",
+      "band": "weak",
+      "band_label": "Weak match on frames",
+      "relative_strength": 0.3,
+      "transcript": null,
+      "captions": [
+        {
+          "timestamp_s": 3.0,
+          "text": "A shop doorway with a hand-painted sign."
+        }
+      ],
+      "frame": {
+        "url": "/api/frames/demo-bike/5",
+        "t_s": 5.0,
+        "kind": "matched"
+      },
+      "why": "Frame at 0:05 matched weakly.",
+      "diagnostics": {
+        "confidence_raw": 0.9,
+        "standardized_score": -0.9,
+        "raw_score": 1.55,
+        "source": [
+          5
+        ],
+        "evidence_bounds_s": [
+          2.0,
+          9.0
+        ],
+        "playback_bounds_s": [
+          2.0,
+          9.0
+        ],
+        "selection_reason": "frame window around the matched frame",
+        "bm25_contribution": null,
+        "cosine": null,
+        "passage_ids": null,
+        "original_bounds_s": null,
+        "anchor_timestamp_s": 5.0,
+        "corroborated": false
+      }
+    }
+  ]
+}

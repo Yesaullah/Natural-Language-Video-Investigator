@@ -1,0 +1,117 @@
+{
+  "video_id": "demo-bike",
+  "query": "What does the mechanic say about the chain?",
+  "variant": {
+    "key": "candidate",
+    "label": "Candidate (development)"
+  },
+  "route": {
+    "requested": "spoken",
+    "used": "visual",
+    "note": "This video has no speech, so only the picture was searched."
+  },
+  "took_ms": 580.0,
+  "notice": "This video has no speech, so only the picture was searched.",
+  "empty_reason": null,
+  "timings_ms": {
+    "encode": 180.5,
+    "score": 62.0,
+    "windows": 35.2
+  },
+  "results": [
+    {
+      "rank": 1,
+      "start_s": 24.0,
+      "end_s": 32.0,
+      "duration_s": 8.0,
+      "modality": "frame",
+      "matched_on": "frames",
+      "band": "weak",
+      "band_label": "Weak match on frames",
+      "relative_strength": 1.0,
+      "transcript": null,
+      "captions": [
+        {
+          "timestamp_s": 25.0,
+          "text": "A greasy bicycle chain hangs over a hand."
+        }
+      ],
+      "frame": {
+        "url": "/api/frames/demo-bike/28",
+        "t_s": 28.0,
+        "kind": "matched"
+      },
+      "why": "Frame at 0:28 matched weakly.",
+      "diagnostics": {
+        "confidence_raw": 0.8,
+        "standardized_score": 0.3,
+        "raw_score": 0.4,
+        "source": [
+          28
+        ],
+        "evidence_bounds_s": [
+          24.0,
+          32.0
+        ],
+        "playback_bounds_s": [
+          24.0,
+          32.0
+        ],
+        "selection_reason": "frame window around the matched frame",
+        "bm25_contribution": null,
+        "cosine": null,
+        "passage_ids": null,
+        "original_bounds_s": null,
+        "anchor_timestamp_s": 28.0,
+        "corroborated": false
+      }
+    },
+    {
+      "rank": 2,
+      "start_s": 50.0,
+      "end_s": 57.0,
+      "duration_s": 7.0,
+      "modality": "frame",
+      "matched_on": "frames",
+      "band": "weak",
+      "band_label": "Weak match on frames",
+      "relative_strength": 0.5,
+      "transcript": null,
+      "captions": [
+        {
+          "timestamp_s": 51.0,
+          "text": "A chain ring close to the camera."
+        }
+      ],
+      "frame": {
+        "url": "/api/frames/demo-bike/53",
+        "t_s": 53.0,
+        "kind": "matched"
+      },
+      "why": "Frame at 0:53 matched weakly.",
+      "diagnostics": {
+        "confidence_raw": 0.7,
+        "standardized_score": -0.1,
+        "raw_score": 0.3,
+        "source": [
+          53
+        ],
+        "evidence_bounds_s": [
+          50.0,
+          57.0
+        ],
+        "playback_bounds_s": [
+          50.0,
+          57.0
+        ],
+        "selection_reason": "frame window around the matched frame",
+        "bm25_contribution": null,
+        "cosine": null,
+        "passage_ids": null,
+        "original_bounds_s": null,
+        "anchor_timestamp_s": 53.0,
+        "corroborated": false
+      }
+    }
+  ]
+}

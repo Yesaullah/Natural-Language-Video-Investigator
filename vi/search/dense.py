@@ -27,7 +27,7 @@ class QueryEncoder(Protocol):
 def cosine_scores(embeddings: np.ndarray, encoded: np.ndarray) -> np.ndarray:
     vector = np.asarray(encoded)
     if vector.shape != (embeddings.shape[1],) or vector.dtype.kind not in "iuf":
-        raise ValueError("Query encoder must return a real vector of the transcript embedding dimension")
+        raise ValueError("Query encoder must return a real vector of the index embedding dimension")
     vector = vector.astype(np.float64)
     if not np.isfinite(vector).all():
         raise ValueError("Query embedding must be finite")

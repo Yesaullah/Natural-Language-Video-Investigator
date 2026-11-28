@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "speech_fit": {
+    "mean": 0.0,
+    "sd": 1.0,
+    "covered_bins": 0,
+    "scale": 1.0
+  },
+  "speech_settings": {
+    "lexical": {
+      "k1": 1.5,
+      "b": 0.75
+    },
+    "dense_weight": 0.5,
+    "alpha": 0.7,
+    "include_cutoff": false
+  },
+  "frame_fit": {
+    "mean": 0.02480368113321426,
+    "sd": 0.10216878431004432,
+    "covered_bins": 2142
+  },
+  "frame_population_config": {
+    "system": "B2",
+    "models": {
+      "siglip": "google/siglip2-so400m-patch16-384"
+    },
+    "revisions": {
+      "siglip": "dd658faac399427308559e2c3ac1e99cbe43845d"
+    },
+    "dimension": 1152,
+    "device": "cuda",
+    "precision": "float32",
+    "indexing": {
+      "decode": {
+        "sampler": "first_decoded_frame_per_half_second_bin",
+        "jpeg_qscale": 2,
+        "version": 1
+      },
+      "frame_step_s": 1,
+      "batch": 8,
+      "text_lowercase": true,
+      "text_tokens": 64,
+      "query_device": "cpu"
+    }
+  },
+  "logit_scale": 109.85502624511719,
+  "logit_bias": -15.932409286499023,
+  "encoders": {
+    "text_embed": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "whisper": "0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf",
+    "siglip": "dd658faac399427308559e2c3ac1e99cbe43845d"
+  },
+  "sources": {
+    "speech_reference": "index/nmsqa-dev-comparison/report.json",
+    "speech_reference_sha256": "ab1b83f80fc110e4381453ed2e14d65e90baed45065845df0f2a1d8906015ebc",
+    "visual_reference": "index/charades-sta-dev/results/full-8c48622d52fb5ba9-a7f93ea7d0b3a210/charades-sta/dev_B0,B2,B3_B2-4698ae309084cf8a_B3-c3a95da72982b73e.json",
+    "visual_reference_sha256": "43eb4f8d3ba1df71dd51390918d4ec25ecde8938b8d40536f2fc1e753f127f9d"
+  },
+  "bands": {
+    "transcript": {"strong": 0.55, "possible": 0.45},
+    "frame": {"strong": 9.4, "possible": 5.0},
+    "provenance": "Development heuristic, not calibrated probability. Set from the distribution of standardized_score of saved candidate predictions (index/team-final-dev/candidate-predictions.json, 32 dev queries over 6 dev videos); labels unused. Transcript: strong ~ rank-1 q75, possible ~ rank-1 median-ish. Frame: scores saturate near 9.5. See plans/demo-app.md, Band calibration."
+  }
+}

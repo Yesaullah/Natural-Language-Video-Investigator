@@ -1,5 +1,7 @@
 # M2 — Reproducible video selection and split manifests
 
+**Protocol update, 23 November.** Use the [active course strategy](../video_investigator_plan.md) for team scope, calibration and real-data M4 acceptance. Historical milestone criteria below describe the original design.
+
 Implement the CPU-only data selection unit in §8.3 of video_investigator_plan.md. Sections 4.1–4.3 define the populations and test custody. The manifest tells the team which videos belong to each split before any model runs. M3 will use it to select development videos.
 
 ## Inputs and outputs

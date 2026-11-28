@@ -20,6 +20,11 @@ def tokenize(text: str) -> list[str]:
     return re.findall(TOKENIZER["pattern"], text.casefold())
 
 
+def weighted_bm25(scores: np.ndarray, term_count: int, weight: float) -> np.ndarray:
+    """Scale BM25 by the query token count, with zero contribution for no tokens."""
+    return weight * scores / term_count if term_count else np.zeros_like(scores)
+
+
 class LexicalIndex:
     def __init__(self, texts: list[str], settings: LexicalSettings):
         self.size = len(texts)

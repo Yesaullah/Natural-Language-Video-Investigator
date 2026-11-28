@@ -1,5 +1,7 @@
 # M3 — Development evaluation harness and B0 chance baseline
 
+**Protocol update, 23 November.** Use the [active course strategy](../video_investigator_plan.md) for team scope, calibration and real-data M4 acceptance. Historical milestone criteria below describe the original design.
+
 Build the CPU evaluation entry point in master plan §§5–6 and 8.3. M3 is complete when a fresh checkout can generate M1's two stub indexes, run B0 on labelled synthetic development queries, and produce a reproducible, inspectable report. Real retrieval systems start in M4.
 
 ## Entry point and inputs

@@ -1,4 +1,4 @@
-"""Development evaluation for B0 and B1, with synthetic fixtures by default.
+"""Development evaluation for B0 through B3, with synthetic fixtures by default.
 
 B0 keeps the M3 seeded trial, confidence, ranking and JSON conventions.
 """
@@ -41,9 +41,10 @@ from vi.eval.validate_labels import (
     reject_unsupported_system,
     validate_labels_and_indexes,
 )
+from vi.search.b2_playback import B2_PLAYBACK_CHOICES, fixed_playback_settings
 
 # ── constants ──────────────────────────────────────────────────────────────────
-SUPPORTED_SYSTEMS = ("B0", "B1")
+SUPPORTED_SYSTEMS = ("B0", "B1", "B2", "B3")
 SUPPORTED_SPLITS = ("dev",)
 
 # Default fixture paths (relative to repo root)
@@ -617,7 +618,7 @@ def _parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     )
     parser.add_argument(
         "--systems", default="B0",
-        help="Comma-separated list of systems to evaluate (B0, B1, or B0,B1; default: B0).",
+        help="Comma-separated systems (B0, B1, B2, B3; default: B0).",
     )
     parser.add_argument(
         "--index-root", type=Path,
@@ -633,7 +634,23 @@ def _parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     )
     parser.add_argument("--mode", choices=("synthetic", "real"), default="synthetic")
     parser.add_argument("--manifest", type=Path, help="M2 JSON split manifest for real development.")
+    parser.add_argument("--video-id", action="append", default=[],
+                        help="Select a real dev video from the full manifest. Repeat per video.")
+    parser.add_argument("--visual-input-selection", type=Path,
+                        help="Frozen label-independent engineering selection for real team visual indexes.")
     parser.add_argument("--b1-settings", type=Path, help="Fitted JSON settings required to score real B1.")
+    parser.add_argument("--visual-config", type=Path, action="append", default=[],
+                        help="Pinned real B2 or B3 configuration JSON. Repeat per system.")
+    parser.add_argument("--visual-fit-dir", type=Path,
+                        help="Directory containing the frozen per-path visual fits.")
+    parser.add_argument("--visual-transfer-reference", type=Path,
+                        help="Apply the fits attested by the verified Charades dev report to selected team videos.")
+    parser.add_argument("--visual-query-cache", type=Path, help="Optional pinned query vector cache directory.")
+    parser.add_argument("--b2-playback", choices=B2_PLAYBACK_CHOICES,
+                        help="B2 playback policy. Defaults to classical.")
+    parser.add_argument("--fit-visual", action="store_true", help="Fit and save the requested B2/B3 dev statistics.")
+    parser.add_argument("--charades-smoke", action="store_true",
+                        help="Use the first two Charades dev IDs, in lexicographic order.")
     parser.add_argument(
         "--n-trials", type=int, default=B0_N_TRIALS,
         help=f"Number of B0 trials per query (default: {B0_N_TRIALS}).",
@@ -690,8 +707,26 @@ def main(argv: Optional[List[str]] = None) -> None:
         raise ValueError("n_bootstrap must be positive")
     if "B0" in systems and args.n_trials < 1:
         raise ValueError("n_trials must be positive")
+    if args.b2_playback is not None and "B2" not in systems:
+        raise ValueError("--b2-playback requires B2 in --systems")
+    b2_playback = args.b2_playback or "classical"
 
     real = args.mode == "real"
+    visual_systems = set(systems) & {"B2", "B3"}
+    visual_options = (args.visual_config or args.visual_fit_dir or args.fit_visual or args.visual_query_cache
+                      or args.visual_input_selection or args.visual_transfer_reference)
+    if real and visual_systems and not (args.visual_config and args.visual_fit_dir):
+        raise ValueError(f"Real {', '.join(sorted(visual_systems))} requires --visual-config and --visual-fit-dir")
+    if visual_options and (not real or not visual_systems):
+        raise ValueError("Visual configuration options require real B2 or B3")
+    if args.fit_visual and set(systems) != visual_systems:
+        raise ValueError("--fit-visual only accepts B2 and B3")
+    if args.charades_smoke and not real:
+        raise ValueError("--charades-smoke requires real mode")
+    if args.video_id and (not real or args.charades_smoke):
+        raise ValueError("--video-id requires real mode without --charades-smoke")
+    if args.visual_transfer_reference and (args.fit_visual or not args.video_id or not args.visual_query_cache):
+        raise ValueError("Visual transfer requires explicit --video-id and --visual-query-cache without --fit-visual")
     manifest_hash = None
     fitted = None
     if real:
@@ -708,6 +743,26 @@ def main(argv: Optional[List[str]] = None) -> None:
         verify_manifest_integrity(manifest)
         manifest_hash = hashlib.sha256(manifest_bytes).hexdigest()
         video_ids = sorted(r.video_id for r in manifest.records if r.split == split)
+        if args.charades_smoke and dataset != "charades-sta":
+            raise ValueError("Charades smoke requires the Charades-STA manifest")
+        if args.visual_transfer_reference and dataset != "team":
+            raise ValueError("Visual transfer targets the team dev manifest")
+        if args.visual_input_selection and dataset != "team":
+            raise ValueError("Visual engineering selections require the team dev manifest")
+        if dataset == "team" and visual_systems and not (args.video_id and args.visual_input_selection):
+            raise ValueError("Real team visual evaluation requires explicit --video-id and --visual-input-selection")
+        if args.video_id:
+            if len(args.video_id) != len(set(args.video_id)):
+                raise ValueError("Duplicate --video-id")
+            records = {record.video_id: record for record in manifest.records}
+            for vid in args.video_id:
+                if vid not in records:
+                    raise ValueError(f"Unknown manifest video ID: {vid}")
+                if records[vid].split != split:
+                    raise ValueError(f"Video ID outside dev split: {vid}")
+            video_ids = sorted(args.video_id)
+        if args.charades_smoke:
+            video_ids = video_ids[:2]
         index_root = args.index_root
         label_path = args.label_file
     else:
@@ -725,8 +780,24 @@ def main(argv: Optional[List[str]] = None) -> None:
                 raise FileNotFoundError(
                     f"Index directory not found: {directory}. Run 'python scripts/make_stub_index.py' first."
                 )
+    label_hash = hashlib.sha256(label_path.read_bytes()).hexdigest()
     labels = sorted(load_labels_from_jsonl(label_path), key=lambda q: (q.video_id, q.qid))
-    video_meta = validate_labels_and_indexes(labels, index_dirs)
+    if args.charades_smoke or args.video_id:
+        labels = [q for q in labels if q.video_id in video_ids]
+    if args.visual_input_selection:
+        from vi.eval.validate_labels import check_gold_window_bounds, check_unique_query_keys, check_video_coverage
+
+        selection = json.loads(args.visual_input_selection.read_bytes())
+        if selection["manifest_sha256"] != manifest_hash or not set(video_ids) <= set(selection["video_ids"]):
+            raise ValueError("Visual input selection differs from the manifest or requested development IDs")
+        video_meta = {vid: VideoMetadata.model_validate(selection["videos"][vid]["video"]) for vid in video_ids}
+        if any(vid != video.video_id for vid, video in video_meta.items()):
+            raise ValueError("Visual input selection video identity mismatch")
+        check_unique_query_keys(labels)
+        check_gold_window_bounds(labels, video_meta)
+        check_video_coverage(labels, video_ids)
+    else:
+        video_meta = validate_labels_and_indexes(labels, index_dirs)
     expected_split = split if real else "synthetic"
     for video, metadata in video_meta.items():
         if (metadata.dataset, metadata.split) != (dataset, expected_split):
@@ -735,10 +806,20 @@ def main(argv: Optional[List[str]] = None) -> None:
     applicability = {}
     applicable = True
     report_name = f"{split}_{','.join(systems)}"
+    if args.charades_smoke:
+        report_name += "_smoke"
+    if args.video_id:
+        from vi.search.visual_provenance import digest as visual_digest
+
+        report_name += f"_subset-{visual_digest([manifest_hash, label_hash, video_ids])[:16]}"
+    if b2_playback == "fixed-8s":
+        report_name += "_playback-fixed-8s"
+    b2_playback_config_sha256 = None
+    if systems != ["B0"]:
+        from vi.eval.transcript_eval import VideoDraws, b0_subgroups, paired_comparison, spoken_comparison
+
     if "B1" in systems:
-        from vi.eval.transcript_eval import (
-            VideoDraws, b0_subgroups, charades_applicability, load_b1_indexes, run_b1, spoken_comparison,
-        )
+        from vi.eval.transcript_eval import charades_applicability, load_b1_indexes, run_b1
 
         loaded_indexes, index_load_seconds = load_b1_indexes(index_dirs, video_meta, synthetic=not real)
         if real and dataset == "charades-sta":
@@ -759,7 +840,7 @@ def main(argv: Optional[List[str]] = None) -> None:
         elif not applicable:
             report_name += "_inapplicable"
 
-    b0_details = {} if systems == ["B0", "B1"] else None
+    b0_details = {} if "B0" in systems and (len(systems) > 1 or real) else None
     if "B0" in systems:
         b0 = run_b0_evaluation(
             labels, video_meta, build_gold_length_pool(labels),
@@ -770,16 +851,87 @@ def main(argv: Optional[List[str]] = None) -> None:
         if real:
             b0.update(dataset=dataset, synthetic=False, fixture_mode=None)
             del b0["fixture_note"]
+            b0["trial_means_r1_iou0.5"] = [
+                {"video_id": vid, "qid": qid, "trial_mean": mean}
+                for (vid, qid), mean in sorted(b0_details["trial_means"]["R@1_iou0.5"].items())
+            ]
+            b0["label_sha256"] = label_hash
 
-    if "B1" in systems:
-        if applicable or b0_details is not None:
-            draws = VideoDraws(labels, args.n_bootstrap, args.bootstrap_seed)
-        b1 = dict(applicability)
-        if applicable:
-            metrics, predictions = run_b1(
-                labels, loaded_indexes, fitted, draws, args.bootstrap_seed, index_load_seconds=index_load_seconds,
+    prepared = {}
+    if real and visual_systems:
+        from vi.eval.visual_eval import (
+            charades_reference, fit_path, fit_searches, frozen_fit, prepare, transferred_fit, visual_configs,
+        )
+
+        configs = visual_configs(args.visual_config)
+        if configs.keys() != visual_systems:
+            raise ValueError("Visual configs must match the selected real visual systems")
+        reference = charades_reference(args.visual_transfer_reference) if args.visual_transfer_reference else None
+        target_populations = {}
+        for system, config in sorted(configs.items()):
+            if args.visual_input_selection and selection["configs"][system]["config_hash"] != config.config_hash:
+                raise ValueError(f"Visual input selection {system} configuration mismatch")
+            searches, records, population, timing = prepare(
+                config, labels, index_dirs, video_meta, manifest_hash=manifest_hash, label_hash=label_hash,
+                query_cache=args.visual_query_cache, persist_query_cache=reference is not None,
             )
-            b1.update(metrics)
+            source_population = reference["system_reports"][system]["fit"]["population"] if reference else population
+            path = fit_path(args.visual_fit_dir, system, source_population)
+            if args.fit_visual:
+                if path.exists():
+                    frozen_fit(path, searches, population)
+                else:
+                    _write_report(path, fit_searches(searches, labels, population))
+                print(f"[run_eval] Visual fit at {path}")
+            else:
+                fit = (transferred_fit(path, system, searches, population, reference) if reference
+                       else frozen_fit(path, searches, population))
+                if reference:
+                    target_populations[system] = population
+                prepared[system] = searches, records, fit, timing
+                if system == "B2" and b2_playback == "fixed-8s":
+                    from vi.search.visual_provenance import digest
+
+                    b2_playback_config_sha256 = digest({
+                        "fit_sha256": fit["fit_sha256"], "playback": fixed_playback_settings(),
+                    })
+                    report_name += f"-{b2_playback_config_sha256[:16]}"
+                report_name += f"_{system}-{fit['fit_sha256'][:16]}"
+        if args.fit_visual:
+            return
+        if reference:
+            report_name += f"_target-{visual_digest(target_populations)[:16]}"
+
+    if systems != ["B0"]:
+        if applicable or b0_details is not None or visual_systems:
+            draws = VideoDraws(labels, args.n_bootstrap, args.bootstrap_seed)
+        system_reports = {}
+        if "B0" in systems:
+            system_reports["B0"] = b0
+        if "B1" in systems:
+            b1 = dict(applicability)
+            if applicable:
+                metrics, b1_predictions = run_b1(
+                    labels, loaded_indexes, fitted, draws, args.bootstrap_seed, index_load_seconds=index_load_seconds,
+                )
+                b1.update(metrics)
+            system_reports["B1"] = b1
+        if "B2" in systems:
+            from vi.eval.frame_eval import run_b2
+
+            b2, b2_predictions = run_b2(
+                labels, index_dirs, video_meta, draws, args.bootstrap_seed, prepared=prepared.get("B2"),
+                playback=b2_playback,
+            )
+            system_reports["B2"] = b2
+        if "B3" in systems:
+            from vi.eval.caption_eval import run_b3
+
+            b3, b3_predictions = run_b3(labels, index_dirs, video_meta, draws, args.bootstrap_seed,
+                                        prepared=prepared.get("B3"))
+            system_reports["B3"] = b3
+        if b0_details is not None and ("B2" in systems or "B3" in systems):
+            b0["query_keys"] = b0_details["query_keys"]
         answerable = sum(q.answerable for q in labels)
         run_metadata = {
             "dataset": dataset, "split": split, "synthetic": not real,
@@ -787,7 +939,7 @@ def main(argv: Optional[List[str]] = None) -> None:
             "video_ids": video_ids, "video_count": len(video_ids), "query_count": len(labels),
             "answerable_count": answerable, "unanswerable_count": len(labels) - answerable,
             "query_keys": [(q.video_id, q.qid) for q in labels],
-            "label_sha256": hashlib.sha256(label_path.read_bytes()).hexdigest(),
+            "label_sha256": label_hash,
             "manifest_sha256": manifest_hash,
             "seeds": {"bootstrap": args.bootstrap_seed},
             "bootstrap_count": args.n_bootstrap,
@@ -799,25 +951,46 @@ def main(argv: Optional[List[str]] = None) -> None:
         }
         if not real:
             run_metadata["fixture_note"] = "Synthetic labels and embeddings check integration only."
-        if b0_details is None:
-            report = {**run_metadata, **b1}
+        if b2_playback_config_sha256 is not None:
+            run_metadata["b2_playback_config_sha256"] = b2_playback_config_sha256
+        if len(systems) == 1:
+            report = {**run_metadata, **system_reports[systems[0]]}
         else:
-            report = {
-                **run_metadata, "system_reports": {"B0": b0, "B1": b1},
-                "B0_subgroups": b0_subgroups(labels, b0_details, draws),
-            }
-            if applicable:
-                if b0_details["query_keys"] != b1["query_keys"]:
-                    raise ValueError("B0 and B1 query keys differ")
-                comparison = spoken_comparison(
-                    labels, b0_details["trial_means"]["R@1_iou0.5"], predictions, draws,
-                )
+            report = {**run_metadata, "system_reports": system_reports}
+        for system, system_report in system_reports.items():
+            keys = b0_details["query_keys"] if system == "B0" else system_report.get("query_keys")
+            if keys is not None and keys != run_metadata["query_keys"]:
+                raise ValueError(f"{system} query keys differ from evaluation query keys")
+        if b0_details is not None:
+            report["B0_subgroups"] = b0_subgroups(labels, b0_details, draws)
+            b0_top1 = b0_details["trial_means"]["R@1_iou0.5"]
+            if "B1" in systems and applicable:
+                comparison = spoken_comparison(labels, b0_top1, b1_predictions, draws)
                 comparison["B1_variant"] = b1["settings"]["variant"]
                 report["spoken_comparison"] = comparison
+            if "B2" in systems and not real:
+                report["visual_comparison"] = paired_comparison(
+                    labels, b0_top1, b2_predictions, draws, system="B2", qtype="visual",
+                )
+            if "B3" in systems and not real:
+                report["temporal_comparison"] = paired_comparison(
+                    labels, b0_top1, b3_predictions, draws, system="B3", qtype="temporal",
+                )
+        if real and dataset == "charades-sta" and visual_systems:
+            from vi.eval.visual_eval import visual_comparisons
+
+            predictions = {system: result for system, result in (
+                ("B2", b2_predictions if "B2" in systems else None),
+                ("B3", b3_predictions if "B3" in systems else None),
+            ) if result is not None}
+            report["charades_comparison"] = visual_comparisons(
+                labels, predictions, draws, b0_top1 if b0_details is not None else None,
+            )
     else:
         report = b0
         if real:
             report["manifest_sha256"] = manifest_hash
+            report["query_keys"] = [(q.video_id, q.qid) for q in labels]
 
     output_dir = args.output_dir / dataset if real else args.output_dir
     output_path = output_dir / f"{report_name}.json"
@@ -833,6 +1006,12 @@ def main(argv: Optional[List[str]] = None) -> None:
             print(f"[run_eval] B1 raw R@1 IoU0.5: {rate}")
         else:
             print(f"[run_eval] B1 inapplicable. {b1['reason']}")
+    if "B2" in systems:
+        rate = b2["retrieval"]["raw"]["R@1_iou0.5"]["rate"]
+        print(f"[run_eval] B2 raw R@1 IoU0.5: {rate}")
+    if "B3" in systems:
+        rate = b3["retrieval"]["raw"]["R@1_iou0.5"]["rate"]
+        print(f"[run_eval] B3 raw R@1 IoU0.5: {rate}")
 
 
 if __name__ == "__main__":

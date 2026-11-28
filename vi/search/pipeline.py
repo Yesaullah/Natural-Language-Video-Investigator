@@ -11,7 +11,7 @@ from scipy.special import expit
 from vi.schema import CandidateWindow, Evidence, SearchResult
 from vi.search.dense import EncoderIdentity, cosine_scores
 from vi.search.index import TranscriptIndex
-from vi.search.lexical import LexicalIndex, tokenize
+from vi.search.lexical import LexicalIndex, tokenize, weighted_bm25
 from vi.search.settings import SearchSettings, Standardization
 from vi.search.windows import extract_windows, project_passages, standardize_bins
 
@@ -68,7 +68,7 @@ class TranscriptSearch:
 
         combined = np.zeros(len(self.index.passages))
         if bm25 is not None and terms:
-            combined += (1 - weight) * bm25 / len(terms)
+            combined += weighted_bm25(bm25, len(terms), 1 - weight)
         if cosine is not None:
             combined += weight * cosine
         return PassageScores(bm25, cosine, combined, len(terms), encode_ms)
@@ -79,12 +79,26 @@ class TranscriptSearch:
         started = perf_counter()
         scores = self.score(query, encoder)
         duration = self.index.video.duration_s
-        raw_bins = project_passages(self.index.passages, scores.combined, duration)
+        raw_bins = project_passages(self.index.passages, scores.combined, duration, self.index.timeline)
         bins = standardize_bins(raw_bins, fit)
         candidates = []
         for window in extract_windows(bins, duration, self.settings):
             excerpts = []
             for passage, score in zip(self.index.passages, scores.combined, strict=True):
+                if passage.end_s <= window.start_s or passage.start_s >= window.end_s:
+                    continue
+                if self.index.timeline is not None:
+                    first, stop = self.index.timeline.ranges[passage.unit_id]
+                    pieces = []
+                    for word in self.index.timeline.words[first:stop]:
+                        start = max(word.start_s, window.start_s)
+                        end = min(word.end_s, window.end_s)
+                        if start < end and np.any(raw_bins[math.floor(start):math.ceil(end)] == score):
+                            pieces.append(word.text)
+                    excerpt = "".join(pieces).strip()
+                    if excerpt and excerpt not in excerpts:
+                        excerpts.append(excerpt)
+                    continue
                 start = max(passage.start_s, window.start_s)
                 end = min(passage.end_s, window.end_s)
                 if start < end and np.any(raw_bins[math.floor(start):math.ceil(end)] == score):

@@ -1,0 +1,25 @@
+{
+  "state": "warming",
+  "steps": [
+    {
+      "name": "Loading frame model",
+      "done": true
+    },
+    {
+      "name": "Loading text model",
+      "done": true
+    },
+    {
+      "name": "Opening videos",
+      "done": false
+    },
+    {
+      "name": "Preparing speech index",
+      "done": false
+    }
+  ],
+  "eta_s": 45.0,
+  "default_variant": "candidate",
+  "modal_upload_enabled": false,
+  "message": null
+}

@@ -1,0 +1,25 @@
+{
+  "state": "error",
+  "steps": [
+    {
+      "name": "Loading frame model",
+      "done": true
+    },
+    {
+      "name": "Loading text model",
+      "done": false
+    },
+    {
+      "name": "Opening videos",
+      "done": false
+    },
+    {
+      "name": "Preparing speech index",
+      "done": false
+    }
+  ],
+  "eta_s": null,
+  "default_variant": "candidate",
+  "modal_upload_enabled": false,
+  "message": "The text model could not be loaded."
+}

@@ -1,5 +1,7 @@
 # M1 — Shared schema, synthetic indexes and evaluation metrics
 
+**Protocol update, 23 November.** Use the [active course strategy](../video_investigator_plan.md) for team scope, calibration and real-data M4 acceptance. Historical milestone criteria below describe the original design.
+
 Build the CPU-only foundation that Yesaullah's indexing code will write and Murtaza's retrieval and evaluation code will consume. M1 is complete when two synthetic indexes can be read back and known search outcomes yield the expected metrics. The source of truth is `video_investigator_plan.md`, especially §§4.1, 5.1, 6 and 8.1–8.3.
 
 ## 1. Define the shared records

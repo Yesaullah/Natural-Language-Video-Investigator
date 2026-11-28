@@ -1,0 +1,21 @@
+{
+  "video_id": "demo-talk",
+  "query": "When is the fireworks display?",
+  "variant": {
+    "key": "candidate",
+    "label": "Candidate (development)"
+  },
+  "route": {
+    "requested": "spoken",
+    "used": "empty",
+    "note": null
+  },
+  "took_ms": 95.0,
+  "notice": null,
+  "empty_reason": "No moment found. The index has no usable speech or frames for this question.",
+  "timings_ms": {
+    "encode": 150.0,
+    "score": 10.0
+  },
+  "results": []
+}

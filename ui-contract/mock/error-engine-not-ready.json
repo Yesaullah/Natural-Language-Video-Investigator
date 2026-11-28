@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "engine_not_ready",
+    "message": "The search engine is still starting up. Try again in a few seconds.",
+    "retryable": true
+  }
+}

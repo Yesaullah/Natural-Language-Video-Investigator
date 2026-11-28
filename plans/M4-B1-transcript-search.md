@@ -1,5 +1,7 @@
 # B1 implementation plan | Transcript-only video search
 
+**Protocol update, 23 November.** Use the [active course strategy](../video_investigator_plan.md) for team scope, calibration and real-data M4 acceptance. Historical milestone criteria below describe the original design.
+
 ## Outcome and dependencies
 
 Deliver a query-to-timestamp search path for one selected video and evaluate it alongside the existing random-window B0. The home deliverable is a repeatable CPU integration run. The research deliverable is a comparison on real team development videos. Track these as separate completion checks. The project specification is in video_investigator_plan.md, especially sections 3.4, 4.1, 4.4, 5.1, 5.2, 6 and 8.1.

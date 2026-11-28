@@ -1,0 +1,53 @@
+[
+  {
+    "id": "demo-bread",
+    "title": "Sourdough baking basics",
+    "duration_s": 142.0,
+    "has_speech": true,
+    "has_frames": true,
+    "has_captions": true,
+    "speech_status": "ok",
+    "playback_url": "/api/media/demo-bread",
+    "poster_url": "/api/frames/demo-bread/35",
+    "note": null,
+    "example_questions": [
+      "When does the baker shape the dough into a round loaf?",
+      "What does the baker say about the starter?",
+      "When does the loaf go into the oven?"
+    ]
+  },
+  {
+    "id": "demo-bike",
+    "title": "City bike repair",
+    "duration_s": 96.5,
+    "has_speech": false,
+    "has_frames": true,
+    "has_captions": true,
+    "speech_status": "no_audio",
+    "playback_url": "/api/media/demo-bike",
+    "poster_url": "/api/frames/demo-bike/24",
+    "note": "No speech track: only the picture is searched.",
+    "example_questions": [
+      "When does the mechanic remove the rear wheel?",
+      "When is the new inner tube pushed into the tyre?",
+      "When does someone pump up the tyre?"
+    ]
+  },
+  {
+    "id": "demo-talk",
+    "title": "Community garden planning talk",
+    "duration_s": 188.0,
+    "has_speech": true,
+    "has_frames": true,
+    "has_captions": false,
+    "speech_status": "ok",
+    "playback_url": "/api/media/demo-talk",
+    "poster_url": "/api/frames/demo-talk/47",
+    "note": "Synthetic example video.",
+    "example_questions": [
+      "What does the speaker say about the water barrels?",
+      "Who is thanked for donating seeds?",
+      "What is the plan for the shared tool shed?"
+    ]
+  }
+]

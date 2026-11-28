@@ -7,19 +7,21 @@ from pathlib import Path
 import sqlite3
 import subprocess
 import sys
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
 
+from scripts.charades_indexes import default_configs
 from scripts.make_stub_index import make_stub_indexes
-from vi.eval import transcript_eval
+from vi.eval import transcript_eval, visual_eval
 from vi.eval.run_eval import _write_report, main
 from vi.eval.transcript_eval import VideoDraws, spoken_comparison
 from vi.manifest import sample_charades_slice
 from vi.schema import CandidateWindow, QueryLabel, SearchResult
 from vi.search.dense import EncoderIdentity
 from vi.search.index import MODEL_DIMENSION, MODEL_ID, RealIndexProvenance
-from vi.search.settings import RealSettings, SearchSettings, Standardization
+from vi.search.settings import FIXTURE_STANDARDIZATION, RealSettings, SearchSettings, Standardization
 
 LABELS = Path("data/synthetic/dev_labels.jsonl")
 
@@ -247,6 +249,39 @@ def test_real_charades_below_threshold_skips_b1(charades_cli, monkeypatch, speec
         "fraction": speech_count / 30, "minimum_fraction": 0.1,
     }
     assert "retrieval" not in b1 and "abstention" not in b1
+
+
+@pytest.mark.parametrize("visual_system", ["B2", "B3"])
+def test_real_charades_scores_visual_path_when_b1_is_inapplicable(charades_cli, monkeypatch, visual_system):
+    command, output, make_indexes, _, _ = charades_cli
+    make_indexes(0)
+    config_path = output.parent / f"{visual_system}.json"
+    config_path.write_text(default_configs()[visual_system].model_dump_json(), encoding="utf-8")
+    prediction = SearchResult(
+        abstained=False, confidence=1.0, route="visual",
+        results=[CandidateWindow(start_s=0, end_s=10, score=1.0)],
+    )
+    search = SimpleNamespace(search=lambda query, **options: prediction)
+
+    def prepare_visual(config, labels, directories, videos, **options):
+        return dict.fromkeys(videos, search), {}, {}, {}
+
+    monkeypatch.setattr(visual_eval, "prepare", prepare_visual)
+    monkeypatch.setattr(visual_eval, "frozen_fit", lambda *args: {
+        "fit_sha256": "fixture",
+        "population": {"scoring": {"logit_scale": 1.0, "logit_bias": 0.0}},
+        "standardization": FIXTURE_STANDARDIZATION.model_dump(),
+    })
+    main([*command, "--systems", f"B1,{visual_system}", "--visual-config", str(config_path),
+          "--visual-fit-dir", str(output.parent)])
+
+    [path] = (output / "charades-sta").glob(f"dev_B1,{visual_system}_inapplicable_*.json")
+    report = json.loads(path.read_bytes())
+    assert set(report["system_reports"]) == {"B1", visual_system}
+    assert report["system_reports"]["B1"]["applicable"] is False
+    metric = report["system_reports"][visual_system]["retrieval"]["raw"]["R@1_iou0.5"]
+    assert (metric["hits"], metric["denominator"]) == (30, 30)
+    assert report["charades_comparison"]["systems"][visual_system]["point"] == 1.0
 
 
 @pytest.mark.parametrize("missing", [False, True])

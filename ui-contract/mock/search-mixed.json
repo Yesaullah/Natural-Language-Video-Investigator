@@ -1,0 +1,168 @@
+{
+  "video_id": "demo-bread",
+  "query": "When does the baker shape the dough into a round loaf and explain the folding?",
+  "variant": {
+    "key": "candidate",
+    "label": "Candidate (development)"
+  },
+  "route": {
+    "requested": "mixed",
+    "used": "mixed",
+    "note": "Both speech and frames were searched."
+  },
+  "took_ms": 890.0,
+  "notice": null,
+  "empty_reason": null,
+  "timings_ms": {
+    "encode": 180.5,
+    "score": 62.0,
+    "windows": 35.2
+  },
+  "results": [
+    {
+      "rank": 1,
+      "start_s": 52.0,
+      "end_s": 64.0,
+      "duration_s": 12.0,
+      "modality": "frame",
+      "matched_on": "both",
+      "band": "strong",
+      "band_label": "Strong match on speech and frames",
+      "relative_strength": 1.0,
+      "transcript": "Now fold the edges toward the middle and turn the dough over so the seam is underneath.",
+      "captions": [
+        {
+          "timestamp_s": 55.0,
+          "text": "Hands fold a pale dough on a floured table."
+        },
+        {
+          "timestamp_s": 56.0,
+          "text": "The dough is turned into a round shape."
+        }
+      ],
+      "frame": {
+        "url": "/api/frames/demo-bread/58",
+        "t_s": 58.0,
+        "kind": "matched"
+      },
+      "why": "Frames at 0:58 and the speech passage agree on this moment.",
+      "diagnostics": {
+        "confidence_raw": 0.97,
+        "standardized_score": 2.1,
+        "raw_score": 0.66,
+        "source": [
+          58,
+          9
+        ],
+        "evidence_bounds_s": [
+          52.0,
+          64.0
+        ],
+        "playback_bounds_s": [
+          52.0,
+          64.0
+        ],
+        "selection_reason": "frame window corroborated by a speech passage",
+        "bm25_contribution": 0.7,
+        "cosine": 0.64,
+        "passage_ids": [
+          9
+        ],
+        "original_bounds_s": null,
+        "anchor_timestamp_s": 58.0,
+        "corroborated": true
+      }
+    },
+    {
+      "rank": 2,
+      "start_s": 90.0,
+      "end_s": 98.0,
+      "duration_s": 8.0,
+      "modality": "frame",
+      "matched_on": "frames",
+      "band": "possible",
+      "band_label": "Possible match on frames",
+      "relative_strength": 0.62,
+      "transcript": null,
+      "captions": [
+        {
+          "timestamp_s": 92.0,
+          "text": "A round loaf rests in a wicker basket."
+        }
+      ],
+      "frame": {
+        "url": "/api/frames/demo-bread/94",
+        "t_s": 94.0,
+        "kind": "matched"
+      },
+      "why": "Frame at 1:34 matched the question.",
+      "diagnostics": {
+        "confidence_raw": 0.9,
+        "standardized_score": 1.0,
+        "raw_score": 0.5,
+        "source": [
+          94
+        ],
+        "evidence_bounds_s": [
+          90.0,
+          98.0
+        ],
+        "playback_bounds_s": [
+          90.0,
+          98.0
+        ],
+        "selection_reason": "frame window around the matched frame",
+        "bm25_contribution": null,
+        "cosine": null,
+        "passage_ids": null,
+        "original_bounds_s": null,
+        "anchor_timestamp_s": 94.0,
+        "corroborated": false
+      }
+    },
+    {
+      "rank": 3,
+      "start_s": 30.0,
+      "end_s": 41.0,
+      "duration_s": 11.0,
+      "modality": "transcript",
+      "matched_on": "speech",
+      "band": "weak",
+      "band_label": "Weak match on speech",
+      "relative_strength": 0.3,
+      "transcript": "Let the dough rest while we clean up the counter and measure the salt.",
+      "captions": [],
+      "frame": {
+        "url": "/api/frames/demo-bread/35",
+        "t_s": 35.5,
+        "kind": "nearest"
+      },
+      "why": "Speech passage shares few words with the question.",
+      "diagnostics": {
+        "confidence_raw": 0.57,
+        "standardized_score": 0.1,
+        "raw_score": 0.3,
+        "source": [
+          5
+        ],
+        "evidence_bounds_s": [
+          30.0,
+          41.0
+        ],
+        "playback_bounds_s": [
+          30.0,
+          41.0
+        ],
+        "selection_reason": "third passage",
+        "bm25_contribution": 0.1,
+        "cosine": 0.3,
+        "passage_ids": [
+          5
+        ],
+        "original_bounds_s": null,
+        "anchor_timestamp_s": null,
+        "corroborated": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,2084 @@
+{
+  "dataset": "synthetic",
+  "split": "dev",
+  "synthetic": true,
+  "fixture_mode": "synthetic",
+  "systems": [
+    "B1"
+  ],
+  "video_ids": [
+    "stub-spoken",
+    "stub-visual"
+  ],
+  "video_count": 2,
+  "query_count": 9,
+  "answerable_count": 5,
+  "unanswerable_count": 4,
+  "query_keys": [
+    [
+      "stub-spoken",
+      "syn-dev-001"
+    ],
+    [
+      "stub-spoken",
+      "syn-dev-002"
+    ],
+    [
+      "stub-spoken",
+      "syn-dev-003"
+    ],
+    [
+      "stub-spoken",
+      "syn-dev-004"
+    ],
+    [
+      "stub-spoken",
+      "syn-dev-005"
+    ],
+    [
+      "stub-visual",
+      "syn-dev-006"
+    ],
+    [
+      "stub-visual",
+      "syn-dev-007"
+    ],
+    [
+      "stub-visual",
+      "syn-dev-008"
+    ],
+    [
+      "stub-visual",
+      "syn-dev-009"
+    ]
+  ],
+  "label_sha256": "ed7b8995ab7a96243b32eec1f4b28b98b8a78c1ad2b94199fa427d0daced0385",
+  "manifest_sha256": null,
+  "seeds": {
+    "bootstrap": 42
+  },
+  "bootstrap_count": 10000,
+  "bootstrap_population": "Sample all selected dev videos with replacement. Include each sampled video's eligible queries with multiplicity. Weight queries equally. Draws without eligible queries are undefined. Variation from rebuilding indexes is unmeasured.",
+  "fixture_note": "Synthetic labels and embeddings check integration only.",
+  "settings": {
+    "variant": "combined",
+    "search": {
+      "lexical": {
+        "k1": 1.5,
+        "b": 0.75
+      },
+      "dense_weight": 0.5,
+      "alpha": 0.7,
+      "include_cutoff": false
+    },
+    "scoring": {
+      "bm25s": "0.3.16",
+      "method": "lucene",
+      "tokenizer": {
+        "pattern": "[^\\W_]+",
+        "casefold": true,
+        "stemming": false,
+        "stopwords": null
+      },
+      "k1": 1.5,
+      "b": 0.75,
+      "lexical_normalization": "divide_by_query_token_count",
+      "dense_weight": 0.5,
+      "projection": "max_per_covered_1s_bin"
+    },
+    "standardization": {
+      "mean": 0.0,
+      "sd": 1.0,
+      "covered_bins": 0
+    },
+    "standardization_source": "fixture_constants",
+    "zero_variance_scale": 1.0,
+    "fitted_settings": null,
+    "query_encoder": {
+      "model": "synthetic-sha256",
+      "revision": "v1",
+      "dimension": 16,
+      "query_prompt": null,
+      "synthetic": true
+    },
+    "confidence": "Uncalibrated sigmoid of the top standardized score. An empty transcript abstains at zero confidence.",
+    "window_policy": {
+      "seed": "Earliest bin of each local-maximum plateau, retained even when nonpositive",
+      "ties": "Earliest start, then earliest end",
+      "suppression_iou_strictly_above": 0.5,
+      "limit": 5
+    }
+  },
+  "indexes": {
+    "stub-spoken": {
+      "video": {
+        "video_id": "stub-spoken",
+        "path": "synthetic/stub-spoken.mp4",
+        "duration_s": 30.0,
+        "sha256": "synthetic_sha256_stub-spoken",
+        "dataset": "synthetic",
+        "split": "synthetic"
+      },
+      "text_encoder": "synthetic-qwen3-embedding-0.6b",
+      "text_encoder_revision": "synthetic-rev",
+      "index_config_hash": "synthetic-config-hash-v1",
+      "artifact_sha256": {
+        "index.sqlite": "422d6e3bf4d7ab6dc4af5a3ce4f8abf36ad32bf8a5b2766577e5e547a4d62f30",
+        "transcript.npy": "fe83165d325db9e10ed85ae430ec8216a93934a636b1e01ff94ab69e5ced0407",
+        "meta.json": "cad9784ca545ca6a81e20d2d26589f10b26baf81923ba4394a59833198e257a0"
+      },
+      "passage_count": 3,
+      "embedding_dimension": 16
+    },
+    "stub-visual": {
+      "video": {
+        "video_id": "stub-visual",
+        "path": "synthetic/stub-visual.mp4",
+        "duration_s": 20.0,
+        "sha256": "synthetic_sha256_stub-visual",
+        "dataset": "synthetic",
+        "split": "synthetic"
+      },
+      "text_encoder": "synthetic-qwen3-embedding-0.6b",
+      "text_encoder_revision": "synthetic-rev",
+      "index_config_hash": "synthetic-config-hash-v1",
+      "artifact_sha256": {
+        "index.sqlite": "4961524c7e4b0da114fb14b1271c38c7696a7c7f4ad53e42eb241446677be183",
+        "transcript.npy": "f802fa307bfe34f9c9357a6be86495a8095d284be23a4c65952a3f1bba7d75f4",
+        "meta.json": "c73de1f712ea7253e160dd0002dc08cff977dce61164123a7cdaa12cc2b32036"
+      },
+      "passage_count": 0,
+      "embedding_dimension": 16
+    }
+  },
+  "top_scores": [
+    0.2799922153112608,
+    0.061287706869105896,
+    0.12343241917436246,
+    0.21199423868385597,
+    -0.031972488287658765,
+    null,
+    null,
+    null,
+    null
+  ],
+  "retrieval": {
+    "raw": {
+      "R@1_iou0.3": {
+        "rate": 0.2,
+        "hits": 1,
+        "denominator": 5,
+        "wilson_95": {
+          "lower": 0.036224108632430085,
+          "upper": 0.6244653702374747
+        },
+        "cluster_bootstrap_95": {
+          "point": 0.2,
+          "ci_lower": 0.0,
+          "ci_upper": 0.3333333333333333,
+          "n_resamples": 10000,
+          "n_valid": 10000,
+          "n_undefined": 0
+        }
+      },
+      "R@1_iou0.5": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 5,
+        "wilson_95": {
+          "lower": 0.0,
+          "upper": 0.43448246478317476
+        },
+        "cluster_bootstrap_95": {
+          "point": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n_resamples": 10000,
+          "n_valid": 10000,
+          "n_undefined": 0
+        }
+      },
+      "R@1_iou0.7": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 5,
+        "wilson_95": {
+          "lower": 0.0,
+          "upper": 0.43448246478317476
+        },
+        "cluster_bootstrap_95": {
+          "point": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n_resamples": 10000,
+          "n_valid": 10000,
+          "n_undefined": 0
+        }
+      },
+      "R@5_iou0.3": {
+        "rate": 0.4,
+        "hits": 2,
+        "denominator": 5,
+        "wilson_95": {
+          "lower": 0.11762077423264783,
+          "upper": 0.769275718723987
+        },
+        "cluster_bootstrap_95": {
+          "point": 0.4,
+          "ci_lower": 0.0,
+          "ci_upper": 0.6666666666666666,
+          "n_resamples": 10000,
+          "n_valid": 10000,
+          "n_undefined": 0
+        }
+      },
+      "R@5_iou0.5": {
+        "rate": 0.2,
+        "hits": 1,
+        "denominator": 5,
+        "wilson_95": {
+          "lower": 0.036224108632430085,
+          "upper": 0.6244653702374747
+        },
+        "cluster_bootstrap_95": {
+          "point": 0.2,
+          "ci_lower": 0.0,
+          "ci_upper": 0.3333333333333333,
+          "n_resamples": 10000,
+          "n_valid": 10000,
+          "n_undefined": 0
+        }
+      },
+      "R@5_iou0.7": {
+        "rate": 0.2,
+        "hits": 1,
+        "denominator": 5,
+        "wilson_95": {
+          "lower": 0.036224108632430085,
+          "upper": 0.6244653702374747
+        },
+        "cluster_bootstrap_95": {
+          "point": 0.2,
+          "ci_lower": 0.0,
+          "ci_upper": 0.3333333333333333,
+          "n_resamples": 10000,
+          "n_valid": 10000,
+          "n_undefined": 0
+        }
+      },
+      "MRR": {
+        "value": 0.1,
+        "count": 5,
+        "cluster_bootstrap_95": {
+          "point": 0.1,
+          "ci_lower": 0.0,
+          "ci_upper": 0.16666666666666666,
+          "n_resamples": 10000,
+          "n_valid": 10000,
+          "n_undefined": 0
+        }
+      },
+      "top_window_mean_iou": {
+        "value": 0.13714285714285715,
+        "count": 5,
+        "cluster_bootstrap_95": {
+          "point": 0.13714285714285715,
+          "ci_lower": 0.0,
+          "ci_upper": 0.22857142857142856,
+          "n_resamples": 10000,
+          "n_valid": 10000,
+          "n_undefined": 0
+        }
+      },
+      "start_time_error": {
+        "median": 5.0,
+        "q25": 4.5,
+        "q75": 5.5,
+        "iqr": 1.0,
+        "count": 2
+      }
+    },
+    "abstention_aware": {
+      "R@1_iou0.3": {
+        "rate": 0.2,
+        "hits": 1,
+        "denominator": 5,
+        "wilson_95": {
+          "lower": 0.036224108632430085,
+          "upper": 0.6244653702374747
+        },
+        "cluster_bootstrap_95": {
+          "point": 0.2,
+          "ci_lower": 0.0,
+          "ci_upper": 0.3333333333333333,
+          "n_resamples": 10000,
+          "n_valid": 10000,
+          "n_undefined": 0
+        }
+      },
+      "R@1_iou0.5": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 5,
+        "wilson_95": {
+          "lower": 0.0,
+          "upper": 0.43448246478317476
+        },
+        "cluster_bootstrap_95": {
+          "point": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n_resamples": 10000,
+          "n_valid": 10000,
+          "n_undefined": 0
+        }
+      },
+      "R@1_iou0.7": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 5,
+        "wilson_95": {
+          "lower": 0.0,
+          "upper": 0.43448246478317476
+        },
+        "cluster_bootstrap_95": {
+          "point": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n_resamples": 10000,
+          "n_valid": 10000,
+          "n_undefined": 0
+        }
+      },
+      "R@5_iou0.3": {
+        "rate": 0.4,
+        "hits": 2,
+        "denominator": 5,
+        "wilson_95": {
+          "lower": 0.11762077423264783,
+          "upper": 0.769275718723987
+        },
+        "cluster_bootstrap_95": {
+          "point": 0.4,
+          "ci_lower": 0.0,
+          "ci_upper": 0.6666666666666666,
+          "n_resamples": 10000,
+          "n_valid": 10000,
+          "n_undefined": 0
+        }
+      },
+      "R@5_iou0.5": {
+        "rate": 0.2,
+        "hits": 1,
+        "denominator": 5,
+        "wilson_95": {
+          "lower": 0.036224108632430085,
+          "upper": 0.6244653702374747
+        },
+        "cluster_bootstrap_95": {
+          "point": 0.2,
+          "ci_lower": 0.0,
+          "ci_upper": 0.3333333333333333,
+          "n_resamples": 10000,
+          "n_valid": 10000,
+          "n_undefined": 0
+        }
+      },
+      "R@5_iou0.7": {
+        "rate": 0.2,
+        "hits": 1,
+        "denominator": 5,
+        "wilson_95": {
+          "lower": 0.036224108632430085,
+          "upper": 0.6244653702374747
+        },
+        "cluster_bootstrap_95": {
+          "point": 0.2,
+          "ci_lower": 0.0,
+          "ci_upper": 0.3333333333333333,
+          "n_resamples": 10000,
+          "n_valid": 10000,
+          "n_undefined": 0
+        }
+      },
+      "MRR": {
+        "value": 0.1,
+        "count": 5,
+        "cluster_bootstrap_95": {
+          "point": 0.1,
+          "ci_lower": 0.0,
+          "ci_upper": 0.16666666666666666,
+          "n_resamples": 10000,
+          "n_valid": 10000,
+          "n_undefined": 0
+        }
+      },
+      "top_window_mean_iou": {
+        "value": 0.13714285714285715,
+        "count": 5,
+        "cluster_bootstrap_95": {
+          "point": 0.13714285714285715,
+          "ci_lower": 0.0,
+          "ci_upper": 0.22857142857142856,
+          "n_resamples": 10000,
+          "n_valid": 10000,
+          "n_undefined": 0
+        }
+      },
+      "start_time_error": {
+        "median": 5.0,
+        "q25": 4.5,
+        "q75": 5.5,
+        "iqr": 1.0,
+        "count": 2
+      }
+    }
+  },
+  "abstention": {
+    "rejection_accuracy": {
+      "rate": 0.5,
+      "hits": 2,
+      "denominator": 4,
+      "wilson_95": {
+        "lower": 0.15003898915214953,
+        "upper": 0.8499610108478505
+      },
+      "cluster_bootstrap_95": {
+        "point": 0.5,
+        "ci_lower": 0.0,
+        "ci_upper": 1.0,
+        "n_resamples": 10000,
+        "n_valid": 10000,
+        "n_undefined": 0
+      }
+    },
+    "false_answer_rate": {
+      "rate": 0.5,
+      "hits": 2,
+      "denominator": 4,
+      "wilson_95": {
+        "lower": 0.15003898915214953,
+        "upper": 0.8499610108478505
+      },
+      "cluster_bootstrap_95": {
+        "point": 0.5,
+        "ci_lower": 0.0,
+        "ci_upper": 1.0,
+        "n_resamples": 10000,
+        "n_valid": 10000,
+        "n_undefined": 0
+      }
+    },
+    "false_abstain_rate": {
+      "rate": 0.4,
+      "hits": 2,
+      "denominator": 5,
+      "wilson_95": {
+        "lower": 0.11762077423264783,
+        "upper": 0.769275718723987
+      },
+      "cluster_bootstrap_95": {
+        "point": 0.4,
+        "ci_lower": 0.0,
+        "ci_upper": 1.0,
+        "n_resamples": 10000,
+        "n_valid": 10000,
+        "n_undefined": 0
+      }
+    },
+    "balanced_accuracy": {
+      "value": 0.55,
+      "count": 9,
+      "cluster_bootstrap_95": {
+        "point_estimate": 0.55,
+        "interval": [
+          0.5,
+          0.55
+        ],
+        "n_resamples": 10000,
+        "n_valid": 10000,
+        "n_undefined": 0
+      }
+    }
+  },
+  "risk_coverage": {
+    "area": 1.0,
+    "curve": [
+      {
+        "threshold": 0.569544315418038,
+        "coverage": 0.1111111111111111,
+        "risk": 1.0
+      },
+      {
+        "threshold": 0.5528009611783034,
+        "coverage": 0.2222222222222222,
+        "risk": 1.0
+      },
+      {
+        "threshold": 0.530818986011176,
+        "coverage": 0.3333333333333333,
+        "risk": 1.0
+      },
+      {
+        "threshold": 0.5153171325213174,
+        "coverage": 0.4444444444444444,
+        "risk": 1.0
+      },
+      {
+        "threshold": 0.4920075587659179,
+        "coverage": 0.5555555555555556,
+        "risk": 1.0
+      },
+      {
+        "threshold": 0.0,
+        "coverage": 1.0,
+        "risk": 1.0
+      }
+    ],
+    "query_mix": {
+      "answerable": 5,
+      "unanswerable": 4
+    },
+    "cluster_bootstrap_95": {
+      "point_estimate": 1.0,
+      "interval": [
+        1.0,
+        1.0
+      ],
+      "n_resamples": 10000,
+      "n_valid": 10000,
+      "n_undefined": 0
+    }
+  },
+  "subgroups": {
+    "spoken": {
+      "query_count": 1,
+      "video_count": 1,
+      "descriptive": true,
+      "retrieval": {
+        "raw": {
+          "R@1_iou0.3": {
+            "rate": 1.0,
+            "hits": 1,
+            "denominator": 1,
+            "wilson_95": {
+              "lower": 0.20654931437723745,
+              "upper": 1.0
+            },
+            "cluster_bootstrap_95": {
+              "point": 1.0,
+              "ci_lower": 1.0,
+              "ci_upper": 1.0,
+              "n_resamples": 10000,
+              "n_valid": 7497,
+              "n_undefined": 2503
+            }
+          },
+          "R@1_iou0.5": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 1,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.7934506856227626
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 7497,
+              "n_undefined": 2503
+            }
+          },
+          "R@1_iou0.7": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 1,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.7934506856227626
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 7497,
+              "n_undefined": 2503
+            }
+          },
+          "R@5_iou0.3": {
+            "rate": 1.0,
+            "hits": 1,
+            "denominator": 1,
+            "wilson_95": {
+              "lower": 0.20654931437723745,
+              "upper": 1.0
+            },
+            "cluster_bootstrap_95": {
+              "point": 1.0,
+              "ci_lower": 1.0,
+              "ci_upper": 1.0,
+              "n_resamples": 10000,
+              "n_valid": 7497,
+              "n_undefined": 2503
+            }
+          },
+          "R@5_iou0.5": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 1,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.7934506856227626
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 7497,
+              "n_undefined": 2503
+            }
+          },
+          "R@5_iou0.7": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 1,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.7934506856227626
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 7497,
+              "n_undefined": 2503
+            }
+          },
+          "MRR": {
+            "value": 0.0,
+            "count": 1,
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 7497,
+              "n_undefined": 2503
+            }
+          },
+          "top_window_mean_iou": {
+            "value": 0.4,
+            "count": 1,
+            "cluster_bootstrap_95": {
+              "point": 0.4,
+              "ci_lower": 0.4,
+              "ci_upper": 0.4,
+              "n_resamples": 10000,
+              "n_valid": 7497,
+              "n_undefined": 2503
+            }
+          },
+          "start_time_error": {
+            "median": 4.0,
+            "q25": 4.0,
+            "q75": 4.0,
+            "iqr": 0.0,
+            "count": 1
+          }
+        },
+        "abstention_aware": {
+          "R@1_iou0.3": {
+            "rate": 1.0,
+            "hits": 1,
+            "denominator": 1,
+            "wilson_95": {
+              "lower": 0.20654931437723745,
+              "upper": 1.0
+            },
+            "cluster_bootstrap_95": {
+              "point": 1.0,
+              "ci_lower": 1.0,
+              "ci_upper": 1.0,
+              "n_resamples": 10000,
+              "n_valid": 7497,
+              "n_undefined": 2503
+            }
+          },
+          "R@1_iou0.5": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 1,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.7934506856227626
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 7497,
+              "n_undefined": 2503
+            }
+          },
+          "R@1_iou0.7": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 1,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.7934506856227626
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 7497,
+              "n_undefined": 2503
+            }
+          },
+          "R@5_iou0.3": {
+            "rate": 1.0,
+            "hits": 1,
+            "denominator": 1,
+            "wilson_95": {
+              "lower": 0.20654931437723745,
+              "upper": 1.0
+            },
+            "cluster_bootstrap_95": {
+              "point": 1.0,
+              "ci_lower": 1.0,
+              "ci_upper": 1.0,
+              "n_resamples": 10000,
+              "n_valid": 7497,
+              "n_undefined": 2503
+            }
+          },
+          "R@5_iou0.5": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 1,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.7934506856227626
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 7497,
+              "n_undefined": 2503
+            }
+          },
+          "R@5_iou0.7": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 1,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.7934506856227626
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 7497,
+              "n_undefined": 2503
+            }
+          },
+          "MRR": {
+            "value": 0.0,
+            "count": 1,
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 7497,
+              "n_undefined": 2503
+            }
+          },
+          "top_window_mean_iou": {
+            "value": 0.4,
+            "count": 1,
+            "cluster_bootstrap_95": {
+              "point": 0.4,
+              "ci_lower": 0.4,
+              "ci_upper": 0.4,
+              "n_resamples": 10000,
+              "n_valid": 7497,
+              "n_undefined": 2503
+            }
+          },
+          "start_time_error": {
+            "median": 4.0,
+            "q25": 4.0,
+            "q75": 4.0,
+            "iqr": 0.0,
+            "count": 1
+          }
+        }
+      }
+    },
+    "visual": {
+      "query_count": 2,
+      "video_count": 2,
+      "descriptive": true,
+      "retrieval": {
+        "raw": {
+          "R@1_iou0.3": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 2,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.6576197724933469
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 10000,
+              "n_undefined": 0
+            }
+          },
+          "R@1_iou0.5": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 2,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.6576197724933469
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 10000,
+              "n_undefined": 0
+            }
+          },
+          "R@1_iou0.7": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 2,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.6576197724933469
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 10000,
+              "n_undefined": 0
+            }
+          },
+          "R@5_iou0.3": {
+            "rate": 0.5,
+            "hits": 1,
+            "denominator": 2,
+            "wilson_95": {
+              "lower": 0.09453120573423074,
+              "upper": 0.9054687942657693
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.5,
+              "ci_lower": 0.0,
+              "ci_upper": 1.0,
+              "n_resamples": 10000,
+              "n_valid": 10000,
+              "n_undefined": 0
+            }
+          },
+          "R@5_iou0.5": {
+            "rate": 0.5,
+            "hits": 1,
+            "denominator": 2,
+            "wilson_95": {
+              "lower": 0.09453120573423074,
+              "upper": 0.9054687942657693
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.5,
+              "ci_lower": 0.0,
+              "ci_upper": 1.0,
+              "n_resamples": 10000,
+              "n_valid": 10000,
+              "n_undefined": 0
+            }
+          },
+          "R@5_iou0.7": {
+            "rate": 0.5,
+            "hits": 1,
+            "denominator": 2,
+            "wilson_95": {
+              "lower": 0.09453120573423074,
+              "upper": 0.9054687942657693
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.5,
+              "ci_lower": 0.0,
+              "ci_upper": 1.0,
+              "n_resamples": 10000,
+              "n_valid": 10000,
+              "n_undefined": 0
+            }
+          },
+          "MRR": {
+            "value": 0.25,
+            "count": 2,
+            "cluster_bootstrap_95": {
+              "point": 0.25,
+              "ci_lower": 0.0,
+              "ci_upper": 0.5,
+              "n_resamples": 10000,
+              "n_valid": 10000,
+              "n_undefined": 0
+            }
+          },
+          "top_window_mean_iou": {
+            "value": 0.0,
+            "count": 2,
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 10000,
+              "n_undefined": 0
+            }
+          },
+          "start_time_error": {
+            "median": null,
+            "q25": null,
+            "q75": null,
+            "iqr": null,
+            "count": 0,
+            "reason": "No top window overlapped a gold window."
+          }
+        },
+        "abstention_aware": {
+          "R@1_iou0.3": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 2,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.6576197724933469
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 10000,
+              "n_undefined": 0
+            }
+          },
+          "R@1_iou0.5": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 2,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.6576197724933469
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 10000,
+              "n_undefined": 0
+            }
+          },
+          "R@1_iou0.7": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 2,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.6576197724933469
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 10000,
+              "n_undefined": 0
+            }
+          },
+          "R@5_iou0.3": {
+            "rate": 0.5,
+            "hits": 1,
+            "denominator": 2,
+            "wilson_95": {
+              "lower": 0.09453120573423074,
+              "upper": 0.9054687942657693
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.5,
+              "ci_lower": 0.0,
+              "ci_upper": 1.0,
+              "n_resamples": 10000,
+              "n_valid": 10000,
+              "n_undefined": 0
+            }
+          },
+          "R@5_iou0.5": {
+            "rate": 0.5,
+            "hits": 1,
+            "denominator": 2,
+            "wilson_95": {
+              "lower": 0.09453120573423074,
+              "upper": 0.9054687942657693
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.5,
+              "ci_lower": 0.0,
+              "ci_upper": 1.0,
+              "n_resamples": 10000,
+              "n_valid": 10000,
+              "n_undefined": 0
+            }
+          },
+          "R@5_iou0.7": {
+            "rate": 0.5,
+            "hits": 1,
+            "denominator": 2,
+            "wilson_95": {
+              "lower": 0.09453120573423074,
+              "upper": 0.9054687942657693
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.5,
+              "ci_lower": 0.0,
+              "ci_upper": 1.0,
+              "n_resamples": 10000,
+              "n_valid": 10000,
+              "n_undefined": 0
+            }
+          },
+          "MRR": {
+            "value": 0.25,
+            "count": 2,
+            "cluster_bootstrap_95": {
+              "point": 0.25,
+              "ci_lower": 0.0,
+              "ci_upper": 0.5,
+              "n_resamples": 10000,
+              "n_valid": 10000,
+              "n_undefined": 0
+            }
+          },
+          "top_window_mean_iou": {
+            "value": 0.0,
+            "count": 2,
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 10000,
+              "n_undefined": 0
+            }
+          },
+          "start_time_error": {
+            "median": null,
+            "q25": null,
+            "q75": null,
+            "iqr": null,
+            "count": 0,
+            "reason": "No top window overlapped a gold window."
+          }
+        }
+      }
+    },
+    "temporal": {
+      "query_count": 2,
+      "video_count": 2,
+      "descriptive": true,
+      "retrieval": {
+        "raw": {
+          "R@1_iou0.3": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 2,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.6576197724933469
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 10000,
+              "n_undefined": 0
+            }
+          },
+          "R@1_iou0.5": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 2,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.6576197724933469
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 10000,
+              "n_undefined": 0
+            }
+          },
+          "R@1_iou0.7": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 2,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.6576197724933469
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 10000,
+              "n_undefined": 0
+            }
+          },
+          "R@5_iou0.3": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 2,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.6576197724933469
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 10000,
+              "n_undefined": 0
+            }
+          },
+          "R@5_iou0.5": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 2,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.6576197724933469
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 10000,
+              "n_undefined": 0
+            }
+          },
+          "R@5_iou0.7": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 2,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.6576197724933469
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 10000,
+              "n_undefined": 0
+            }
+          },
+          "MRR": {
+            "value": 0.0,
+            "count": 2,
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 10000,
+              "n_undefined": 0
+            }
+          },
+          "top_window_mean_iou": {
+            "value": 0.14285714285714285,
+            "count": 2,
+            "cluster_bootstrap_95": {
+              "point": 0.14285714285714285,
+              "ci_lower": 0.0,
+              "ci_upper": 0.2857142857142857,
+              "n_resamples": 10000,
+              "n_valid": 10000,
+              "n_undefined": 0
+            }
+          },
+          "start_time_error": {
+            "median": 6.0,
+            "q25": 6.0,
+            "q75": 6.0,
+            "iqr": 0.0,
+            "count": 1
+          }
+        },
+        "abstention_aware": {
+          "R@1_iou0.3": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 2,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.6576197724933469
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 10000,
+              "n_undefined": 0
+            }
+          },
+          "R@1_iou0.5": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 2,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.6576197724933469
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 10000,
+              "n_undefined": 0
+            }
+          },
+          "R@1_iou0.7": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 2,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.6576197724933469
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 10000,
+              "n_undefined": 0
+            }
+          },
+          "R@5_iou0.3": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 2,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.6576197724933469
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 10000,
+              "n_undefined": 0
+            }
+          },
+          "R@5_iou0.5": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 2,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.6576197724933469
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 10000,
+              "n_undefined": 0
+            }
+          },
+          "R@5_iou0.7": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 2,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.6576197724933469
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 10000,
+              "n_undefined": 0
+            }
+          },
+          "MRR": {
+            "value": 0.0,
+            "count": 2,
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 10000,
+              "n_undefined": 0
+            }
+          },
+          "top_window_mean_iou": {
+            "value": 0.14285714285714285,
+            "count": 2,
+            "cluster_bootstrap_95": {
+              "point": 0.14285714285714285,
+              "ci_lower": 0.0,
+              "ci_upper": 0.2857142857142857,
+              "n_resamples": 10000,
+              "n_valid": 10000,
+              "n_undefined": 0
+            }
+          },
+          "start_time_error": {
+            "median": 6.0,
+            "q25": 6.0,
+            "q75": 6.0,
+            "iqr": 0.0,
+            "count": 1
+          }
+        }
+      }
+    },
+    "mixed": {
+      "query_count": 0,
+      "video_count": 0,
+      "descriptive": true,
+      "retrieval": {
+        "raw": {
+          "R@1_iou0.3": {
+            "rate": null,
+            "hits": 0,
+            "denominator": 0,
+            "wilson_95": {
+              "lower": null,
+              "upper": null
+            },
+            "reason": "No eligible queries.",
+            "cluster_bootstrap_95": {
+              "point": null,
+              "ci_lower": null,
+              "ci_upper": null,
+              "n_resamples": 10000,
+              "n_valid": 0,
+              "n_undefined": 10000,
+              "reason": "No eligible queries."
+            }
+          },
+          "R@1_iou0.5": {
+            "rate": null,
+            "hits": 0,
+            "denominator": 0,
+            "wilson_95": {
+              "lower": null,
+              "upper": null
+            },
+            "reason": "No eligible queries.",
+            "cluster_bootstrap_95": {
+              "point": null,
+              "ci_lower": null,
+              "ci_upper": null,
+              "n_resamples": 10000,
+              "n_valid": 0,
+              "n_undefined": 10000,
+              "reason": "No eligible queries."
+            }
+          },
+          "R@1_iou0.7": {
+            "rate": null,
+            "hits": 0,
+            "denominator": 0,
+            "wilson_95": {
+              "lower": null,
+              "upper": null
+            },
+            "reason": "No eligible queries.",
+            "cluster_bootstrap_95": {
+              "point": null,
+              "ci_lower": null,
+              "ci_upper": null,
+              "n_resamples": 10000,
+              "n_valid": 0,
+              "n_undefined": 10000,
+              "reason": "No eligible queries."
+            }
+          },
+          "R@5_iou0.3": {
+            "rate": null,
+            "hits": 0,
+            "denominator": 0,
+            "wilson_95": {
+              "lower": null,
+              "upper": null
+            },
+            "reason": "No eligible queries.",
+            "cluster_bootstrap_95": {
+              "point": null,
+              "ci_lower": null,
+              "ci_upper": null,
+              "n_resamples": 10000,
+              "n_valid": 0,
+              "n_undefined": 10000,
+              "reason": "No eligible queries."
+            }
+          },
+          "R@5_iou0.5": {
+            "rate": null,
+            "hits": 0,
+            "denominator": 0,
+            "wilson_95": {
+              "lower": null,
+              "upper": null
+            },
+            "reason": "No eligible queries.",
+            "cluster_bootstrap_95": {
+              "point": null,
+              "ci_lower": null,
+              "ci_upper": null,
+              "n_resamples": 10000,
+              "n_valid": 0,
+              "n_undefined": 10000,
+              "reason": "No eligible queries."
+            }
+          },
+          "R@5_iou0.7": {
+            "rate": null,
+            "hits": 0,
+            "denominator": 0,
+            "wilson_95": {
+              "lower": null,
+              "upper": null
+            },
+            "reason": "No eligible queries.",
+            "cluster_bootstrap_95": {
+              "point": null,
+              "ci_lower": null,
+              "ci_upper": null,
+              "n_resamples": 10000,
+              "n_valid": 0,
+              "n_undefined": 10000,
+              "reason": "No eligible queries."
+            }
+          },
+          "MRR": {
+            "value": null,
+            "count": 0,
+            "cluster_bootstrap_95": {
+              "point": null,
+              "ci_lower": null,
+              "ci_upper": null,
+              "n_resamples": 10000,
+              "n_valid": 0,
+              "n_undefined": 10000,
+              "reason": "No eligible queries."
+            }
+          },
+          "top_window_mean_iou": {
+            "value": null,
+            "count": 0,
+            "cluster_bootstrap_95": {
+              "point": null,
+              "ci_lower": null,
+              "ci_upper": null,
+              "n_resamples": 10000,
+              "n_valid": 0,
+              "n_undefined": 10000,
+              "reason": "No eligible queries."
+            }
+          },
+          "start_time_error": {
+            "median": null,
+            "q25": null,
+            "q75": null,
+            "iqr": null,
+            "count": 0,
+            "reason": "No top window overlapped a gold window."
+          }
+        },
+        "abstention_aware": {
+          "R@1_iou0.3": {
+            "rate": null,
+            "hits": 0,
+            "denominator": 0,
+            "wilson_95": {
+              "lower": null,
+              "upper": null
+            },
+            "reason": "No eligible queries.",
+            "cluster_bootstrap_95": {
+              "point": null,
+              "ci_lower": null,
+              "ci_upper": null,
+              "n_resamples": 10000,
+              "n_valid": 0,
+              "n_undefined": 10000,
+              "reason": "No eligible queries."
+            }
+          },
+          "R@1_iou0.5": {
+            "rate": null,
+            "hits": 0,
+            "denominator": 0,
+            "wilson_95": {
+              "lower": null,
+              "upper": null
+            },
+            "reason": "No eligible queries.",
+            "cluster_bootstrap_95": {
+              "point": null,
+              "ci_lower": null,
+              "ci_upper": null,
+              "n_resamples": 10000,
+              "n_valid": 0,
+              "n_undefined": 10000,
+              "reason": "No eligible queries."
+            }
+          },
+          "R@1_iou0.7": {
+            "rate": null,
+            "hits": 0,
+            "denominator": 0,
+            "wilson_95": {
+              "lower": null,
+              "upper": null
+            },
+            "reason": "No eligible queries.",
+            "cluster_bootstrap_95": {
+              "point": null,
+              "ci_lower": null,
+              "ci_upper": null,
+              "n_resamples": 10000,
+              "n_valid": 0,
+              "n_undefined": 10000,
+              "reason": "No eligible queries."
+            }
+          },
+          "R@5_iou0.3": {
+            "rate": null,
+            "hits": 0,
+            "denominator": 0,
+            "wilson_95": {
+              "lower": null,
+              "upper": null
+            },
+            "reason": "No eligible queries.",
+            "cluster_bootstrap_95": {
+              "point": null,
+              "ci_lower": null,
+              "ci_upper": null,
+              "n_resamples": 10000,
+              "n_valid": 0,
+              "n_undefined": 10000,
+              "reason": "No eligible queries."
+            }
+          },
+          "R@5_iou0.5": {
+            "rate": null,
+            "hits": 0,
+            "denominator": 0,
+            "wilson_95": {
+              "lower": null,
+              "upper": null
+            },
+            "reason": "No eligible queries.",
+            "cluster_bootstrap_95": {
+              "point": null,
+              "ci_lower": null,
+              "ci_upper": null,
+              "n_resamples": 10000,
+              "n_valid": 0,
+              "n_undefined": 10000,
+              "reason": "No eligible queries."
+            }
+          },
+          "R@5_iou0.7": {
+            "rate": null,
+            "hits": 0,
+            "denominator": 0,
+            "wilson_95": {
+              "lower": null,
+              "upper": null
+            },
+            "reason": "No eligible queries.",
+            "cluster_bootstrap_95": {
+              "point": null,
+              "ci_lower": null,
+              "ci_upper": null,
+              "n_resamples": 10000,
+              "n_valid": 0,
+              "n_undefined": 10000,
+              "reason": "No eligible queries."
+            }
+          },
+          "MRR": {
+            "value": null,
+            "count": 0,
+            "cluster_bootstrap_95": {
+              "point": null,
+              "ci_lower": null,
+              "ci_upper": null,
+              "n_resamples": 10000,
+              "n_valid": 0,
+              "n_undefined": 10000,
+              "reason": "No eligible queries."
+            }
+          },
+          "top_window_mean_iou": {
+            "value": null,
+            "count": 0,
+            "cluster_bootstrap_95": {
+              "point": null,
+              "ci_lower": null,
+              "ci_upper": null,
+              "n_resamples": 10000,
+              "n_valid": 0,
+              "n_undefined": 10000,
+              "reason": "No eligible queries."
+            }
+          },
+          "start_time_error": {
+            "median": null,
+            "q25": null,
+            "q75": null,
+            "iqr": null,
+            "count": 0,
+            "reason": "No top window overlapped a gold window."
+          }
+        }
+      }
+    },
+    "multi_event": {
+      "query_count": 1,
+      "video_count": 1,
+      "descriptive": true,
+      "retrieval": {
+        "raw": {
+          "R@1_iou0.3": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 1,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.7934506856227626
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 7497,
+              "n_undefined": 2503
+            }
+          },
+          "R@1_iou0.5": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 1,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.7934506856227626
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 7497,
+              "n_undefined": 2503
+            }
+          },
+          "R@1_iou0.7": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 1,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.7934506856227626
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 7497,
+              "n_undefined": 2503
+            }
+          },
+          "R@5_iou0.3": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 1,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.7934506856227626
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 7497,
+              "n_undefined": 2503
+            }
+          },
+          "R@5_iou0.5": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 1,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.7934506856227626
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 7497,
+              "n_undefined": 2503
+            }
+          },
+          "R@5_iou0.7": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 1,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.7934506856227626
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 7497,
+              "n_undefined": 2503
+            }
+          },
+          "MRR": {
+            "value": 0.0,
+            "count": 1,
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 7497,
+              "n_undefined": 2503
+            }
+          },
+          "top_window_mean_iou": {
+            "value": 0.2857142857142857,
+            "count": 1,
+            "cluster_bootstrap_95": {
+              "point": 0.2857142857142857,
+              "ci_lower": 0.2857142857142857,
+              "ci_upper": 0.2857142857142857,
+              "n_resamples": 10000,
+              "n_valid": 7497,
+              "n_undefined": 2503
+            }
+          },
+          "start_time_error": {
+            "median": 6.0,
+            "q25": 6.0,
+            "q75": 6.0,
+            "iqr": 0.0,
+            "count": 1
+          }
+        },
+        "abstention_aware": {
+          "R@1_iou0.3": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 1,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.7934506856227626
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 7497,
+              "n_undefined": 2503
+            }
+          },
+          "R@1_iou0.5": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 1,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.7934506856227626
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 7497,
+              "n_undefined": 2503
+            }
+          },
+          "R@1_iou0.7": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 1,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.7934506856227626
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 7497,
+              "n_undefined": 2503
+            }
+          },
+          "R@5_iou0.3": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 1,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.7934506856227626
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 7497,
+              "n_undefined": 2503
+            }
+          },
+          "R@5_iou0.5": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 1,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.7934506856227626
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 7497,
+              "n_undefined": 2503
+            }
+          },
+          "R@5_iou0.7": {
+            "rate": 0.0,
+            "hits": 0,
+            "denominator": 1,
+            "wilson_95": {
+              "lower": 0.0,
+              "upper": 0.7934506856227626
+            },
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 7497,
+              "n_undefined": 2503
+            }
+          },
+          "MRR": {
+            "value": 0.0,
+            "count": 1,
+            "cluster_bootstrap_95": {
+              "point": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "n_resamples": 10000,
+              "n_valid": 7497,
+              "n_undefined": 2503
+            }
+          },
+          "top_window_mean_iou": {
+            "value": 0.2857142857142857,
+            "count": 1,
+            "cluster_bootstrap_95": {
+              "point": 0.2857142857142857,
+              "ci_lower": 0.2857142857142857,
+              "ci_upper": 0.2857142857142857,
+              "n_resamples": 10000,
+              "n_valid": 7497,
+              "n_undefined": 2503
+            }
+          },
+          "start_time_error": {
+            "median": 6.0,
+            "q25": 6.0,
+            "q75": 6.0,
+            "iqr": 0.0,
+            "count": 1
+          }
+        }
+      }
+    },
+    "near_miss": {
+      "query_count": 2,
+      "video_count": 2,
+      "descriptive": true,
+      "rejection_accuracy": {
+        "rate": 0.5,
+        "hits": 1,
+        "denominator": 2,
+        "wilson_95": {
+          "lower": 0.09453120573423074,
+          "upper": 0.9054687942657693
+        },
+        "cluster_bootstrap_95": {
+          "point": 0.5,
+          "ci_lower": 0.0,
+          "ci_upper": 1.0,
+          "n_resamples": 10000,
+          "n_valid": 10000,
+          "n_undefined": 0
+        }
+      }
+    },
+    "swap": {
+      "query_count": 1,
+      "video_count": 1,
+      "descriptive": true,
+      "rejection_accuracy": {
+        "rate": 1.0,
+        "hits": 1,
+        "denominator": 1,
+        "wilson_95": {
+          "lower": 0.20654931437723745,
+          "upper": 1.0
+        },
+        "cluster_bootstrap_95": {
+          "point": 1.0,
+          "ci_lower": 1.0,
+          "ci_upper": 1.0,
+          "n_resamples": 10000,
+          "n_valid": 7425,
+          "n_undefined": 2575
+        }
+      }
+    },
+    "ood": {
+      "query_count": 1,
+      "video_count": 1,
+      "descriptive": true,
+      "rejection_accuracy": {
+        "rate": 0.0,
+        "hits": 0,
+        "denominator": 1,
+        "wilson_95": {
+          "lower": 0.0,
+          "upper": 0.7934506856227626
+        },
+        "cluster_bootstrap_95": {
+          "point": 0.0,
+          "ci_lower": 0.0,
+          "ci_upper": 0.0,
+          "n_resamples": 10000,
+          "n_valid": 7497,
+          "n_undefined": 2503
+        }
+      }
+    },
+    "in_domain": {
+      "query_count": 0,
+      "video_count": 0,
+      "descriptive": true,
+      "rejection_accuracy": {
+        "rate": null,
+        "hits": 0,
+        "denominator": 0,
+        "wilson_95": {
+          "lower": null,
+          "upper": null
+        },
+        "reason": "No eligible queries.",
+        "cluster_bootstrap_95": {
+          "point": null,
+          "ci_lower": null,
+          "ci_upper": null,
+          "n_resamples": 10000,
+          "n_valid": 0,
+          "n_undefined": 10000,
+          "reason": "No eligible queries."
+        }
+      }
+    }
+  },
+  "routing_scores": {
+    "value": null,
+    "count": 0,
+    "reason": "B1 uses a single transcript path."
+  },
+  "gpu_measurements": {
+    "value": null,
+    "count": 0,
+    "reason": "This evaluator runs on CPU."
+  },
+  "indexing_cost": {
+    "value": null,
+    "count": 0,
+    "reason": "This evaluator reads prebuilt indexes."
+  },
+  "cpu_timing": {
+    "load_indexes_and_bm25_s": 0.0639237999857869,
+    "search_s": 0.006600299995625392,
+    "query_latency_p50_ms": 0.7033000001683831,
+    "query_latency_p95_ms": 1.432999997632578,
+    "note": "Search timing can include the first lazy model load."
+  }
+}

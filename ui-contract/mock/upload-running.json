@@ -1,0 +1,7 @@
+{
+  "job_id": "job-0001",
+  "state": "running",
+  "progress": 0.4,
+  "message": "Indexing frames",
+  "video": null
+}

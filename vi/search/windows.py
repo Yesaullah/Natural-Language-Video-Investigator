@@ -7,7 +7,8 @@ from collections.abc import Sequence
 import numpy as np
 
 from vi.eval.metrics import temporal_iou
-from vi.schema import TranscriptUnit
+from vi.schema import CaptionUnit, TranscriptUnit
+from vi.search.index import WordTimeline
 from vi.search.settings import SearchSettings, Standardization
 
 
@@ -19,13 +20,21 @@ class Window:
 
 
 def project_passages(
-    passages: Sequence[TranscriptUnit], scores: np.ndarray, duration_s: float,
+    passages: Sequence[TranscriptUnit | CaptionUnit], scores: np.ndarray, duration_s: float,
+    timeline: WordTimeline | None = None,
 ) -> np.ndarray:
     """Use -inf for uncovered bins, independently of the sign of covered scores."""
     bins = np.full(math.ceil(duration_s), -np.inf)
     for passage, score in zip(passages, scores, strict=True):
-        span = bins[math.floor(passage.start_s):math.ceil(passage.end_s)]
-        np.maximum(span, score, out=span)
+        if timeline is None:
+            span = bins[math.floor(passage.start_s):math.ceil(passage.end_s)]
+            np.maximum(span, score, out=span)
+        else:
+            first, stop = timeline.ranges[passage.unit_id]
+            for word in timeline.words[first:stop]:
+                if word.start_s < word.end_s:
+                    span = bins[math.floor(word.start_s):math.ceil(word.end_s)]
+                    np.maximum(span, score, out=span)
     return bins
 
 

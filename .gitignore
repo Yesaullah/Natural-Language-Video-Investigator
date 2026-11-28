@@ -6,6 +6,12 @@ index/
 *.jpeg
 *.png
 
+# Local demo media, uploads and browser tooling output
+app/media/
+app/uploads/
+ui/dist-real/
+.playwright-mcp/
+
 # Python caches
 __pycache__/
 *.py[cod]

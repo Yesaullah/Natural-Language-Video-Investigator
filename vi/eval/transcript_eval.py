@@ -63,23 +63,27 @@ class VideoDraws:
 
 
 def spoken_comparison(labels, b0_top1, b1_predictions, draws: VideoDraws) -> dict:
-    check_prediction_keys(labels, b1_predictions)
+    return paired_comparison(labels, b0_top1, b1_predictions, draws, system="B1", qtype="spoken")
+
+
+def paired_comparison(labels, b0_top1, predictions, draws: VideoDraws, *, system: str, qtype: str) -> dict:
+    check_prediction_keys(labels, predictions)
     if b0_top1.keys() != {key_for(q) for q in labels if q.answerable}:
         raise ValueError("B0 trial averages do not match answerable query keys")
-    spoken = [q for q in labels if q.answerable and q.qtype == "spoken"]
-    b0 = {key_for(q): b0_top1[key_for(q)] for q in spoken}
-    b1 = {
-        key_for(q): float(metrics.recall_at_k([q], [b1_predictions[key_for(q)]], 1, 0.5).numerator)
-        for q in spoken
+    eligible = [q for q in labels if q.answerable and q.qtype == qtype]
+    b0 = {key_for(q): b0_top1[key_for(q)] for q in eligible}
+    hits = {
+        key_for(q): float(metrics.recall_at_k([q], [predictions[key_for(q)]], 1, 0.5).numerator)
+        for q in eligible
     }
     return {
-        "metric": "Answerable spoken raw R@1 at IoU 0.5",
+        "metric": f"Answerable {qtype} raw R@1 at IoU 0.5",
         "b0_convention": "Per-query mean hit over all B0 trials",
         "query_keys": sorted(b0),
-        "query_count": len(b0), "spoken_video_count": len({video for video, _ in b0}),
+        "query_count": len(b0), f"{qtype}_video_count": len({video for video, _ in b0}),
         "resampling_video_count": len(draws.videos),
-        "B0": draws.summarize(b0), "B1": draws.summarize(b1),
-        "B1_minus_B0": draws.summarize({key: b1[key] - b0[key] for key in b0}),
+        "B0": draws.summarize(b0), system: draws.summarize(hits),
+        f"{system}_minus_B0": draws.summarize({key: hits[key] - b0[key] for key in b0}),
     }
 
 
@@ -194,6 +198,41 @@ def run_b1(
     start = perf_counter()
     predictions = {key_for(q): searches[q.video_id].search(q.query, encoder, fit) for q in labels}
     query_seconds = perf_counter() - start
+    evaluation = evaluate_predictions(labels, predictions, draws, bootstrap_seed)
+    latencies = [sum(result.timings_ms.values()) for result in predictions.values()]
+    return {
+        "settings": {
+            "variant": settings.variant,
+            "search": settings.model_dump(), "scoring": settings.scoring_identity(),
+            "standardization": fit.model_dump(), "standardization_source": "real_dev" if real else "fixture_constants",
+            "zero_variance_scale": 1.0, "fitted_settings": real.model_dump() if real else None,
+            "query_encoder": asdict(encoder.identity) if encoder else None,
+            "confidence": "Uncalibrated sigmoid of the top standardized score. An empty transcript abstains at zero confidence.",
+            "window_policy": {
+                "seed": "Earliest bin of each local-maximum plateau, retained even when nonpositive",
+                "ties": "Earliest start, then earliest end", "suppression_iou_strictly_above": 0.5,
+                "limit": 5,
+            },
+        },
+        "indexes": indexes,
+        **evaluation,
+        "routing_scores": {"value": None, "count": 0, "reason": "B1 uses a single transcript path."},
+        "gpu_measurements": {"value": None, "count": 0, "reason": "This evaluator runs on CPU."},
+        "indexing_cost": {"value": None, "count": 0, "reason": "This evaluator reads prebuilt indexes."},
+        "cpu_timing": {
+            "load_indexes_and_bm25_s": load_seconds, "search_s": query_seconds,
+            "query_latency_p50_ms": float(np.percentile(latencies, 50)),
+            "query_latency_p95_ms": float(np.percentile(latencies, 95)),
+            "note": "Search timing can include the first lazy model load.",
+        },
+    }, predictions
+
+
+def evaluate_predictions(
+    labels: list[QueryLabel], predictions: dict[QueryKey, SearchResult],
+    draws: VideoDraws, bootstrap_seed: int,
+) -> dict:
+    """Evaluate the shared ranked-window result schema after retrieval."""
     check_prediction_keys(labels, predictions)
     results = [predictions[key_for(q)] for q in labels]
     abstention = {
@@ -253,22 +292,7 @@ def run_b1(
             }
         subgroups[name] = group
 
-    latencies = [sum(result.timings_ms.values()) for result in results]
     return {
-        "settings": {
-            "variant": settings.variant,
-            "search": settings.model_dump(), "scoring": settings.scoring_identity(),
-            "standardization": fit.model_dump(), "standardization_source": "real_dev" if real else "fixture_constants",
-            "zero_variance_scale": 1.0, "fitted_settings": real.model_dump() if real else None,
-            "query_encoder": asdict(encoder.identity) if encoder else None,
-            "confidence": "Uncalibrated sigmoid of the top standardized score. An empty transcript abstains at zero confidence.",
-            "window_policy": {
-                "seed": "Earliest bin of each local-maximum plateau, retained even when nonpositive",
-                "ties": "Earliest start, then earliest end", "suppression_iou_strictly_above": 0.5,
-                "limit": 5,
-            },
-        },
-        "indexes": indexes,
         "query_keys": sorted(predictions),
         "top_scores": [
             predictions[key].results[0].score if predictions[key].results else None
@@ -276,16 +300,7 @@ def run_b1(
         ],
         "retrieval": retrieval, "abstention": abstention,
         "risk_coverage": risk, "subgroups": subgroups,
-        "routing_scores": {"value": None, "count": 0, "reason": "B1 uses a single transcript path."},
-        "gpu_measurements": {"value": None, "count": 0, "reason": "This evaluator runs on CPU."},
-        "indexing_cost": {"value": None, "count": 0, "reason": "This evaluator reads prebuilt indexes."},
-        "cpu_timing": {
-            "load_indexes_and_bm25_s": load_seconds, "search_s": query_seconds,
-            "query_latency_p50_ms": float(np.percentile(latencies, 50)),
-            "query_latency_p95_ms": float(np.percentile(latencies, 95)),
-            "note": "Search timing can include the first lazy model load.",
-        },
-    }, predictions
+    }
 
 
 def b0_subgroups(labels: list[QueryLabel], details: dict, draws: VideoDraws) -> dict:

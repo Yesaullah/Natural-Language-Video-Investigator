@@ -1,0 +1,274 @@
+{
+  "category_counts": {
+    "Action-heavy": {
+      "cal": 3,
+      "dev": 3,
+      "test": 4,
+      "total": 10
+    },
+    "Mixed": {
+      "cal": 3,
+      "dev": 3,
+      "test": 4,
+      "total": 10
+    },
+    "Speech-heavy": {
+      "cal": 2,
+      "dev": 4,
+      "test": 4,
+      "total": 10
+    }
+  },
+  "dataset": "team",
+  "manifest_version": "1.0",
+  "records": [
+    {
+      "category": "Action-heavy",
+      "dataset": "team",
+      "licence": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:BMX_Bicycle_ride_-_Slovenske_Konjice.webm",
+      "split": "dev",
+      "video_id": "ac-01-bmx"
+    },
+    {
+      "category": "Action-heavy",
+      "dataset": "team",
+      "licence": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Idrija_lace.webm",
+      "split": "dev",
+      "video_id": "ac-03-lacemaking"
+    },
+    {
+      "category": "Action-heavy",
+      "dataset": "team",
+      "licence": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:OrigamiCrane.ogv",
+      "split": "dev",
+      "video_id": "ac-09-origami"
+    },
+    {
+      "category": "Mixed",
+      "dataset": "team",
+      "licence": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Blender_Addon_for_open_source_motion_capture_-_How_to_install_it.webm",
+      "split": "dev",
+      "video_id": "mx-02-motion-capture"
+    },
+    {
+      "category": "Mixed",
+      "dataset": "team",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Outreach_Dashboard_Tutorial.webm",
+      "split": "dev",
+      "video_id": "mx-08-outreach-dashboard"
+    },
+    {
+      "category": "Mixed",
+      "dataset": "team",
+      "licence": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Create_Jaw-Dropping_Fantasy_Art_with_Midjourney_V5_and_ChatGPT_-_Step_By_Step_Tutorial.webm",
+      "split": "dev",
+      "video_id": "mx-09-fantasy-art"
+    },
+    {
+      "category": "Speech-heavy",
+      "dataset": "team",
+      "licence": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Jane_Goodall%2C_The_Green_Interview.webm",
+      "split": "dev",
+      "video_id": "sp-01-jane-goodall"
+    },
+    {
+      "category": "Speech-heavy",
+      "dataset": "team",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Interview_Alyssa_Wright.ogv",
+      "split": "dev",
+      "video_id": "sp-03-alyssa-wright"
+    },
+    {
+      "category": "Speech-heavy",
+      "dataset": "team",
+      "licence": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:David_Suzuki_interview_at_Occupy_Montreal.webm",
+      "split": "dev",
+      "video_id": "sp-06-david-suzuki"
+    },
+    {
+      "category": "Speech-heavy",
+      "dataset": "team",
+      "licence": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Chomsky_1_-_On_NATO.ogv",
+      "split": "dev",
+      "video_id": "sp-07-noam-chomsky"
+    },
+    {
+      "category": "Action-heavy",
+      "dataset": "team",
+      "licence": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:X60_train_ride_Rosersberg_-_Upplands_V%C3%A4sby.webm",
+      "split": "cal",
+      "video_id": "ac-05-train-ride"
+    },
+    {
+      "category": "Action-heavy",
+      "dataset": "team",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Spring_-_Blender_Open_Movie.webm",
+      "split": "cal",
+      "video_id": "ac-06-spring"
+    },
+    {
+      "category": "Action-heavy",
+      "dataset": "team",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Matter-glass-printer.webm",
+      "split": "cal",
+      "video_id": "ac-07-glass-printing"
+    },
+    {
+      "category": "Mixed",
+      "dataset": "team",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Wikimedia_Commons_media_upload_guide_(screen_recording).webm",
+      "split": "cal",
+      "video_id": "mx-04-commons-upload"
+    },
+    {
+      "category": "Mixed",
+      "dataset": "team",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Maddox_Rod_Test_Tutorial.webm",
+      "split": "cal",
+      "video_id": "mx-05-maddox-rod"
+    },
+    {
+      "category": "Mixed",
+      "dataset": "team",
+      "licence": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:How_To_Make_Steamed_Fish_With_Fermented_Soy_Beans_Lace_Zhang.webm",
+      "split": "cal",
+      "video_id": "mx-06-steamed-fish"
+    },
+    {
+      "category": "Speech-heavy",
+      "dataset": "team",
+      "licence": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Interview_with_Annie_Laurie_Gaylor.webm",
+      "split": "cal",
+      "video_id": "sp-09-annie-gaylor"
+    },
+    {
+      "category": "Speech-heavy",
+      "dataset": "team",
+      "licence": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Interview_with_Bernard_Rizu%2C_Record_Manager%2C_National_Archives_of_Solomon_Islands._By_Eric_Boamah.webm",
+      "split": "cal",
+      "video_id": "sp-10-bernard-rizu"
+    },
+    {
+      "category": "Action-heavy",
+      "dataset": "team",
+      "licence": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Paris_en_skateboard_%C3%A9lectrique_-_Vimeo.webm",
+      "split": "test",
+      "video_id": "ac-02-skate-paris"
+    },
+    {
+      "category": "Action-heavy",
+      "dataset": "team",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Indoor_top_rope_climbing_UIAA_5_Neoliet_Essen.webm",
+      "split": "test",
+      "video_id": "ac-04-climbing"
+    },
+    {
+      "category": "Action-heavy",
+      "dataset": "team",
+      "licence": "CC BY-SA 3.0 NL",
+      "source": "https://commons.wikimedia.org/wiki/File:Cattenbroek-autorit-Montfoort-woerden.ogv",
+      "split": "test",
+      "video_id": "ac-08-farm-drive"
+    },
+    {
+      "category": "Action-heavy",
+      "dataset": "team",
+      "licence": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Construction_Timelapse_-_SPIE.webm",
+      "split": "test",
+      "video_id": "ac-10-construction"
+    },
+    {
+      "category": "Mixed",
+      "dataset": "team",
+      "licence": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:How_to_install_and_use_Blender_OSM_%E2%80%93_OpenStreetMap_in_Blender.webm",
+      "split": "test",
+      "video_id": "mx-01-blender-osm"
+    },
+    {
+      "category": "Mixed",
+      "dataset": "team",
+      "licence": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:How_to_use_the_Desert_Brush_Pack_Tutorial_for_Painter.webm",
+      "split": "test",
+      "video_id": "mx-03-desert-painter"
+    },
+    {
+      "category": "Mixed",
+      "dataset": "team",
+      "licence": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Making_Shio_Koji_Michael_Vera_2021.webm",
+      "split": "test",
+      "video_id": "mx-07-shio-koji"
+    },
+    {
+      "category": "Mixed",
+      "dataset": "team",
+      "licence": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Interview_with_biologist_Dr_Robyn_Grant_-_Five_things_you_never_knew_about_whiskers_%E2%80%93_The_Royal_Society.webm",
+      "split": "test",
+      "video_id": "mx-10-whiskers"
+    },
+    {
+      "category": "Speech-heavy",
+      "dataset": "team",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Interviews_with_Pale_Red_Dot_scientists.webm",
+      "split": "test",
+      "video_id": "sp-02-pale-red-dot"
+    },
+    {
+      "category": "Speech-heavy",
+      "dataset": "team",
+      "licence": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Jimmy_Wales_answers_the_question_about_internet_censorship_in_China.ogv",
+      "split": "test",
+      "video_id": "sp-04-jimmy-wales"
+    },
+    {
+      "category": "Speech-heavy",
+      "dataset": "team",
+      "licence": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Accelerating_Science_Award_Program_finalist_interviews_-_Global_Collaboration_to_Fight_Malaria.ogv",
+      "split": "test",
+      "video_id": "sp-05-matt-todd"
+    },
+    {
+      "category": "Speech-heavy",
+      "dataset": "team",
+      "licence": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Internet_Hall_of_Fame_2014_Michael_Kende_interview.webm",
+      "split": "test",
+      "video_id": "sp-08-michael-kende"
+    }
+  ],
+  "sampling_convention": "sort_eligible_ids_before_seeded_shuffle_without_replacement",
+  "seed": 20261114,
+  "split_counts": {
+    "cal": 8,
+    "dev": 10,
+    "test": 12,
+    "total": 30
+  }
+}

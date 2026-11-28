@@ -101,5 +101,116 @@ The proposed, untried real-dev grid uses dense weights 0, 0.25, 0.5, 0.75 and 1
 with the other settings fixed. Report every tried configuration and its own fit.
 Select the combined B1 among 0.25, 0.5 and 0.75 by spoken raw R@1 at IoU 0.5.
 Break ties by proximity to 0.5 and then lower dense weight. Report both
-single-component X1 variants separately. Real tuning and the M4 gate await
-the labelled team development videos and model-generated indexes.
+single-component X1 variants separately. For real-data acceptance and the selected team videos, follow the [active course strategy](../../video_investigator_plan.md).
+
+
+### Word timing in newly built pilot indexes
+
+The Modal writer records the `video_clock_words_v1` gap policy. FFmpeg decodes
+the selected audio stream against the playback clock, including leading delay
+and timestamp discontinuities. SQLite stores each Whisper word once in
+`transcript_words`; each passage references a half-open range of word IDs.
+Context still starts at each segment, with an additional break at a word gap of
+one second or more. B1 projects scores only into one-second bins touched by a
+positive-duration word. Returned windows retain B1's one-second resolution.
+The writer keeps zero-duration words as text context within a block that
+contains timed speech. It skips isolated blocks with no positive-duration
+words. SP-07 exposed this case, and the transcript pilot regression test
+checks that the index can be written and reopened.
+
+The metadata field `transcript_status` is `speech`, `no_audio`, or `no_speech`.
+Both empty states have zero passage rows and a float32 embedding matrix with
+shape (0, 1024). Decode failures abort the build. Existing indexes without the
+word timing policy keep their original passage-based search behavior. To obtain
+word times for an older index, rebuild it from its source media.
+
+## B2 frame search on CPU fixtures
+
+Load one generated video directory with `load_frame_index(directory, video_id)`
+from `vi.search.frame_index` and call `FrameSearch(index).search(query)` from
+`vi.search.frame_search`. The reader checks the SQLite frame IDs against the
+rows in `frames.npy` and checks the index-relative JPEG paths. It does not
+require caption or transcript artifacts. A frame timestamp must precede the
+video end so the frame can support a half-open result window.
+
+The deterministic fixture text encoder hashes the query. B2 uses cosine
+similarity followed by sigmoid with logit scale 1 and bias 0. It keeps the
+maximum score per one-second bin, leaves unsampled bins uncovered, and uses
+identity standardization with the same growth and suppression rules as B1.
+Each candidate contains the path to its best JPEG and that frame's score in
+`path_scores.frame`. Equal supporting scores favor the lowest frame ID. The
+top frame score is the result confidence. An empty index abstains at zero.
+
+Run `python -m vi.eval.run_eval --split dev --systems B2` on the generated
+fixtures or include B2 alongside B0 and B1. Combined runs with B0 report a
+paired comparison on answerable visual queries. The B2 report includes ordered
+per-query predictions and fixture provenance. The seeded vectors support
+integration tests. Real B2 uses compatible image and text vectors and learned
+logit parameters from the same pinned SigLIP 2 revision.
+
+## B2 playback on real development videos
+
+Use `search.search(query, playback="fixed-8s")` on a prepared `FrameSearch`
+instance for the recommended real-development playback policy. Omit
+`playback` or pass `playback="classical"` to use classical B2.
+
+Fixed playback changes only the first window's bounds after classical ranking
+and suppression. It centers an eight-second window on the actual media
+timestamp of rank one's supporting JPEG. At a media edge it shifts the clip
+to preserve its width. A shorter video uses its full duration. The supporting
+frame, scores, and lower ranks stay the same. In real reports, the absolute
+JPEG in `evidence.frames` identifies the matching index-relative record in
+`indexes[video_id].frames`, which provides the frame ID and timestamp.
+
+Run these commands from the repository root with the saved Charades-STA
+development artifacts and pinned query vectors.
+
+```powershell
+$base = 'index/charades-sta-dev'
+$py = 'index/pilot-venv/Scripts/python.exe'
+$out = "$base/b2-playback-cli"
+$common = @(
+    '-B', '-m', 'vi.eval.run_eval', '--mode', 'real', '--split', 'dev',
+    '--manifest', "$base/manifest.json", '--label-file', "$base/queries_dev.jsonl",
+    '--index-root', "$base/indexes", '--output-dir', $out,
+    '--visual-fit-dir', "$base/fits/full", '--visual-query-cache', "$base/query-vectors",
+    '--visual-config', "$base/config-47e36134ae570a28.json"
+)
+& $py @common --systems B2 --b2-playback classical
+& $py @common --systems B2 --b2-playback fixed-8s
+```
+
+For a combined run, use the pinned B3 text model already cached locally and
+pass the matching caption configuration.
+
+```powershell
+$env:HF_HOME = (Resolve-Path 'index/pilot-model-cache').Path
+$env:HF_HUB_OFFLINE = '1'
+$env:PYTHONUTF8 = '1'
+& $py @common --systems 'B0,B2,B3' --b2-playback fixed-8s --visual-config "$base/config-0e837fb426ee865b.json"
+```
+
+Fixed-width reports include `settings.playback` and a real B2 playback
+configuration SHA-256 derived from the policy settings and the frozen B2
+fit hash. The `_playback-fixed-8s-<hash>_` filename segment lets fixed and
+classical reports coexist. Classical commands keep the original report
+name and schema.
+
+## B3 caption search on CPU fixtures
+
+Load one generated video with `load_caption_index(directory, video_id)` from
+`vi.search.caption_index`, then call `CaptionSearch(index).search(query)` from
+`vi.search.caption_search`. The reader validates `index.sqlite`, `captions.npy`,
+and `meta.json`, preserving overlapping caption intervals and row order.
+
+B3 gives equal weight to BM25 divided by query token count and cosine similarity
+with the SHAKE-256 fixture query vector. It takes the maximum score in each
+one-second bin with positive caption overlap. It reuses B1's identity
+standardization, window growth and suppression, and sigmoid confidence.
+Candidates include the text of every caption that supplies a bin maximum and
+the raw BM25 and cosine of the lowest-ID contributor matching the window score.
+An empty caption index abstains with confidence zero.
+
+Run `python -m vi.eval.run_eval --mode synthetic --split dev --systems B3`
+on the generated fixtures. Runs that include B0 also report the paired
+rank-one comparison on answerable temporal queries.

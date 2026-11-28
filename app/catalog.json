@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "videos": [
+    {
+      "id": "ac-03-lacemaking",
+      "title": "Lacemaking",
+      "duration_s": 375.08,
+      "media_path": "index/team-media/ac-03-lacemaking.webm",
+      "media_sha256": "b6df2dd08a66c1b222b9a417112887cfbdeaf5df8595d71c85bf03cdad70b387",
+      "playback_path": "app/media/ac-03-lacemaking.mp4",
+      "playback_sha256": "d2d1084a8e4a999fa717eaadaa5a4492793f21e4c67a1f517dcc795e413857de",
+      "has_speech": false,
+      "has_frames": true,
+      "has_captions": true,
+      "speech_status": "no_audio",
+      "indexes": {
+        "B1": {
+          "path": "index/team-final-dev/transcripts/ac-03-lacemaking",
+          "index_video_id": "ac-03-lacemaking"
+        },
+        "B2": {
+          "path": "index/team-dev-visual/indexes/ac-03-lacemaking/B2/f8079a5b3f4290134eb31f2d",
+          "index_video_id": "ac-03-lacemaking"
+        },
+        "B3": {
+          "path": "index/team-dev-visual/indexes/ac-03-lacemaking/B3/1ef99e6e05776f2c80c17d02",
+          "index_video_id": "ac-03-lacemaking"
+        }
+      },
+      "note": null,
+      "example_questions": [
+        "When does she adjust the wooden bobbins wound with silver thread?",
+        "When does she hold up a piece of cream-coloured lace?",
+        "When are the thread spools arranged in front of the patterned backdrop?",
+        "When does someone cut open a round cheese in floral paper?",
+        "When does the narrator explain the price of the lace?"
+      ],
+      "dataset": "team",
+      "split": "dev"
+    },
+    {
+      "id": "ac-09-origami",
+      "title": "Origami crane",
+      "duration_s": 335.0,
+      "media_path": "index/team-media/ac-09-origami.ogv",
+      "media_sha256": "4489d37966da1be348742b9cb8f0e99abda7553078bfce2e7abe94062f32b485",
+      "playback_path": "app/media/ac-09-origami.mp4",
+      "playback_sha256": "ef321ea8771d90078677063cdd00fb4bf80710bd12c89473492aa32709e108a6",
+      "has_speech": false,
+      "has_frames": true,
+      "has_captions": true,
+      "speech_status": "no_speech",
+      "indexes": {
+        "B1": {
+          "path": "index/team-final-dev/transcripts/ac-09-origami",
+          "index_video_id": "ac-09-origami"
+        },
+        "B2": {
+          "path": "index/team-dev-visual/indexes/ac-09-origami/B2/b9de6e641ea6d1032ae59fc2",
+          "index_video_id": "ac-09-origami"
+        },
+        "B3": {
+          "path": "index/team-dev-visual/indexes/ac-09-origami/B3/525b91cf276d58f5af909aa4",
+          "index_video_id": "ac-09-origami"
+        }
+      },
+      "note": null,
+      "example_questions": [
+        "When does a hand first lift the golden paper off the table?",
+        "When is the paper folded into a triangle?",
+        "When is a crease pressed along the diagonal?",
+        "When is the finished model shaped into a small bird?",
+        "When does he stir a cup of tea?"
+      ],
+      "dataset": "team",
+      "split": "dev"
+    },
+    {
+      "id": "mx-02-motion-capture",
+      "title": "Motion capture in Blender",
+      "duration_s": 199.815,
+      "media_path": "index/team-media/mx-02-motion-capture.webm",
+      "media_sha256": "e529d2099a17ebfa71a627855c9b478eb350d2023d39bc56f13ed1b83a424c05",
+      "playback_path": "app/media/mx-02-motion-capture.mp4",
+      "playback_sha256": "daa06fff58e9c17092985eea07c51fececa76f5f232a0c01e583e7987cfe0ea4",
+      "has_speech": true,
+      "has_frames": true,
+      "has_captions": true,
+      "speech_status": "speech",
+      "indexes": {
+        "B1": {
+          "path": "index/team-dev-visual/diagnostics/b1-indexes/mx-02-motion-capture",
+          "index_video_id": "mx-02-motion-capture"
+        },
+        "B2": {
+          "path": "index/team-dev-visual/indexes/mx-02-motion-capture/B2/86be991a362d25750cc0c087",
+          "index_video_id": "mx-02-motion-capture"
+        },
+        "B3": {
+          "path": "index/team-dev-visual/indexes/mx-02-motion-capture/B3/9d8e8e1b093953125b341bab",
+          "index_video_id": "mx-02-motion-capture"
+        }
+      },
+      "note": null,
+      "example_questions": [
+        "What does the narrator say about downloading the add-on?",
+        "Where does the narrator say the data gets sent to the armature?",
+        "When does the node tree appear on screen?",
+        "When does he open the mocap layout and explain the node structure?",
+        "What does the narrator say about exporting to Unity?"
+      ],
+      "dataset": "team",
+      "split": "dev"
+    },
+    {
+      "id": "mx-09-fantasy-art",
+      "title": "Fantasy art with Midjourney",
+      "duration_s": 351.929,
+      "media_path": "index/team-media/mx-09-fantasy-art.webm",
+      "media_sha256": "75146c37f50f0e1998e80ca0b7c8d5793979350dd6c1e8450d5ee721a71b1d5d",
+      "playback_path": "app/media/mx-09-fantasy-art.mp4",
+      "playback_sha256": "9961dbf5642556b080103ba59297e28198a0974e759bf090bea67357a91a161d",
+      "has_speech": true,
+      "has_frames": true,
+      "has_captions": true,
+      "speech_status": "speech",
+      "indexes": {
+        "B1": {
+          "path": "index/team-dev-visual/diagnostics/b1-indexes/mx-09-fantasy-art",
+          "index_video_id": "mx-09-fantasy-art"
+        },
+        "B2": {
+          "path": "index/team-dev-visual/indexes/mx-09-fantasy-art/B2/fa7067813e3c494a375d677c",
+          "index_video_id": "mx-09-fantasy-art"
+        },
+        "B3": {
+          "path": "index/team-dev-visual/indexes/mx-09-fantasy-art/B3/71beccfb7ce8536498801268",
+          "index_video_id": "mx-09-fantasy-art"
+        }
+      },
+      "note": null,
+      "example_questions": [
+        "Who does he thank for the ideas behind this method?",
+        "What does he say the prompt formula should depict?",
+        "When does a Discord chat window appear?",
+        "When does he paste the formula into a new chat?",
+        "What does he say about subscription pricing?"
+      ],
+      "dataset": "team",
+      "split": "dev"
+    },
+    {
+      "id": "sp-01-jane-goodall",
+      "title": "Jane Goodall interview",
+      "duration_s": 373.573,
+      "media_path": "index/team-media/sp-01-jane-goodall.webm",
+      "media_sha256": "2eb9b06dee05acd24ab3d6efcab393bbd7bd992af336a7479acbd81e4bf04364",
+      "playback_path": "app/media/sp-01-jane-goodall.mp4",
+      "playback_sha256": "35bae2f9b754149c50eade3b0ca3594e80f7f5b89a79b72c1110d3ed4a55bc53",
+      "has_speech": true,
+      "has_frames": true,
+      "has_captions": false,
+      "speech_status": "speech",
+      "indexes": {
+        "B1": {
+          "path": "index/sp01-diagnostic/index",
+          "index_video_id": "b1-modal-pilot"
+        },
+        "B2": {
+          "path": "index/team-final-dev/indexes/sp-01-jane-goodall/B2/d7753abb314d24f6311a17d7",
+          "index_video_id": "sp-01-jane-goodall"
+        },
+        "B3": null
+      },
+      "note": "Previously exposed during design; do not cite as evidence of performance.",
+      "example_questions": [
+        "What is her second reason for hope?",
+        "What does she compare to cracks in a brick wall?",
+        "What happened when she began studying chimpanzees in 1960?",
+        "Who formed groups at universities and schools?",
+        "What does she say about elephants?"
+      ],
+      "dataset": "team",
+      "split": "dev"
+    },
+    {
+      "id": "sp-07-noam-chomsky",
+      "title": "Noam Chomsky on NATO",
+      "duration_s": 318.551567,
+      "media_path": "index/team-media/sp-07-noam-chomsky.ogv",
+      "media_sha256": "a02645ef61505908ee107ba722f9df2078674e0eedf07ea18c203b7db3185b55",
+      "playback_path": "app/media/sp-07-noam-chomsky.mp4",
+      "playback_sha256": "ff823851ba93cbf0a3de52d467e8684c04da8bfe501a0d20435c92b2405c90dd",
+      "has_speech": true,
+      "has_frames": true,
+      "has_captions": false,
+      "speech_status": "speech",
+      "indexes": {
+        "B1": {
+          "path": "index/sp07-diagnostic/index",
+          "index_video_id": "b1-modal-pilot"
+        },
+        "B2": {
+          "path": "index/team-final-dev/indexes/sp-07-noam-chomsky/B2/122910c582a7936e13454110",
+          "index_video_id": "sp-07-noam-chomsky"
+        },
+        "B3": null
+      },
+      "note": "Previously exposed during design; do not cite as evidence of performance.",
+      "example_questions": [
+        "What was the agreement between Gorbachev and the US about NATO?",
+        "What did Clinton do after taking office?",
+        "Why does he say there is no defence against Soviet aggression?",
+        "What does he say about the collapse of the Soviet Union?",
+        "What does he say about the war in Iraq?"
+      ],
+      "dataset": "team",
+      "split": "dev"
+    }
+  ]
+}

@@ -11,7 +11,7 @@ from typing import Literal
 import numpy as np
 from pydantic import BaseModel, Field
 
-from vi.schema import IndexMeta, TranscriptUnit, VideoMetadata, validate_duration
+from vi.schema import IndexMeta, TranscriptUnit, VideoMetadata, validate_duration, validate_half_open_interval
 
 MODEL_ID = "Qwen/Qwen3-Embedding-0.6B"
 MODEL_DIMENSION = 1024
@@ -30,6 +30,24 @@ class PassagePolicy(BaseModel, frozen=True, extra="forbid"):
     query_prompt: Literal["query"]
 
 
+WORD_TIMING_POLICY = "video_clock_words_v1"
+
+
+@dataclass(frozen=True)
+class TimedWord:
+    start_s: float
+    end_s: float
+    text: str
+
+
+@dataclass(frozen=True)
+class WordTimeline:
+    words: tuple[TimedWord, ...]
+    # Half-open word positions for each embedding row.
+    ranges: tuple[tuple[int, int], ...]
+    status: Literal["speech", "no_audio", "no_speech"]
+
+
 class RealIndexProvenance(BaseModel, frozen=True, extra="forbid"):
     config_hash: str = Field(min_length=1)
     encoder_revision: str = Field(pattern=r"^[a-f0-9]{40}$")
@@ -44,6 +62,43 @@ class TranscriptIndex:
     meta: IndexMeta
     file_hashes: dict[str, str]
     provenance: RealIndexProvenance | None
+    timeline: WordTimeline | None = None
+
+
+def _read_timeline(conn, raw, video, passages):
+    policy = raw["transcript_passage_policy"]["gap"]
+    if policy != WORD_TIMING_POLICY:
+        if "transcript_status" in raw:
+            raise ValueError("Transcript timing policy mismatch")
+        return None
+    status = raw["transcript_status"]
+    if status not in ("speech", "no_audio", "no_speech") or (status == "speech") != bool(passages):
+        raise ValueError("Transcript status disagrees with passage count")
+    words = []
+    for i, start, end, text in conn.execute(
+        "SELECT word_id, start_s, end_s, text FROM transcript_words ORDER BY word_id"
+    ):
+        if i != len(words) or not isinstance(text, str) or not text.strip():
+            raise ValueError("Invalid timed word")
+        validate_half_open_interval(start, end, video.duration_s, allow_zero_length=True)
+        if words and start < words[-1].start_s:
+            raise ValueError("Word timestamps must be ordered")
+        words.append(TimedWord(start, end, text))
+    ranges = conn.execute("SELECT first_word, stop_word FROM transcript_units ORDER BY unit_id").fetchall()
+    covered_until = 0
+    for passage, (first, stop) in zip(passages, ranges, strict=True):
+        if not (type(first) is int and type(stop) is int and 0 <= first < stop <= len(words)
+                and first <= covered_until):
+            raise ValueError("Invalid passage word range")
+        selected = words[first:stop]
+        if (passage.start_s != min(w.start_s for w in selected)
+                or passage.end_s != max(w.end_s for w in selected)
+                or passage.text != "".join(w.text for w in selected).strip()):
+            raise ValueError("Passage and timed words disagree")
+        covered_until = max(covered_until, stop)
+    if covered_until != len(words):
+        raise ValueError("Unreferenced transcript words")
+    return WordTimeline(tuple(words), tuple(ranges), status)
 
 
 def _file_hash(path: Path) -> str:
@@ -107,17 +162,18 @@ def load_transcript_index(
             rows = conn.execute(
                 "SELECT unit_id, start_s, end_s, text FROM transcript_units ORDER BY unit_id"
             ).fetchall()
-        passages = []
-        for position, (unit_id, start, end, content) in enumerate(rows):
-            if type(unit_id) is not int or unit_id != position:
-                raise ValueError("Transcript unit IDs must be contiguous and zero-based")
-            if type(start) not in (int, float) or type(end) not in (int, float):
-                raise ValueError(f"Invalid timestamps for transcript unit {unit_id}")
-            if not isinstance(content, str) or not content.strip():
-                raise ValueError(f"Missing usable text for transcript unit {unit_id}")
-            unit = TranscriptUnit(unit_id=unit_id, start_s=start, end_s=end, text=content)
-            validate_duration(unit, video)
-            passages.append(unit)
+            passages = []
+            for position, (unit_id, start, end, content) in enumerate(rows):
+                if type(unit_id) is not int or unit_id != position:
+                    raise ValueError("Transcript unit IDs must be contiguous and zero-based")
+                if type(start) not in (int, float) or type(end) not in (int, float):
+                    raise ValueError(f"Invalid timestamps for transcript unit {unit_id}")
+                if not isinstance(content, str) or not content.strip():
+                    raise ValueError(f"Missing usable text for transcript unit {unit_id}")
+                unit = TranscriptUnit(unit_id=unit_id, start_s=start, end_s=end, text=content)
+                validate_duration(unit, video)
+                passages.append(unit)
+            timeline = None if synthetic else _read_timeline(conn, raw, video, passages)
         vectors = np.load(paths["transcript.npy"], allow_pickle=False)
         if not isinstance(vectors, np.ndarray):
             vectors.close()
@@ -131,4 +187,4 @@ def load_transcript_index(
         vectors.setflags(write=False)
     except (ValueError, KeyError, TypeError, OSError, EOFError, sqlite3.Error) as exc:
         raise ValueError(f"Invalid transcript index at {directory}: {exc}") from exc
-    return TranscriptIndex(video, tuple(passages), vectors, meta, file_hashes, provenance)
+    return TranscriptIndex(video, tuple(passages), vectors, meta, file_hashes, provenance, timeline)
