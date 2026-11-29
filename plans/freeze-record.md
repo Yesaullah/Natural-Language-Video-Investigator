@@ -45,8 +45,9 @@ HEAD when written: `e60e7add8bce49381d400a5a712514e1ff0d3d46`. 28 code files wer
 
 The maintainer committed the code on 2026-11-29 at 09:34 PKT as `9f52422` (not pushed at the 09:37 check). All 83 hashed code files, `app/catalog.json`, `data/tl/manifest.json` and `run_demo.ps1` are in that commit with the frozen text. Byte for byte, 64 match the record, 18 differ only because every line ending differs, and 4 (`scripts/team_final_inputs.py`, `vi/search/dense.py`, `vi/search/lexical.py`, `vi/search/release.py`) were frozen with mixed line endings. The working files match the record. A fresh checkout may fail the hash check on line endings alone, so run the held-out evaluation from the current working files.
 
-## Pending
+## Added at the held-out run (2026-11-29)
 
-- Held-out label hash (custodian)
-- Held-out input hash (built after the freeze)
-- Independent verification of the held-out labels (the custodian's statement is in [EXPERIMENTS.md](../EXPERIMENTS.md); sound-on viewing is still to be confirmed)
+- Held-out input hash (built after the freeze): `4f6ea1ce2ced0c17e5f5ff57eb67fc77293a5e7e254444809191cebae2e7f991`. The inputs were prepared with `experiments/heldout/prepare_recorded_paths.py` in place of the documented `prepare` command ([why](../EXPERIMENTS.md#held-out-prepare-finished-after-a-media-path-mismatch-2026-11-29-about-2309-pkt)).
+- Held-out label hash: not copied here. It is inside the custodian's private `release-freeze.json` (that file's own SHA-256 is `949d1c3323d55a77cdddd2b970e00f22a695989bef64f7bc78a776c16c76c6ee`).
+- Independent verification of the held-out labels: the custodian's statements, including viewing with sound, are in [EXPERIMENTS.md](../EXPERIMENTS.md#held-out-prepare-restarted-custodian-statements-and-modal-approval-2026-11-29). No AI session saw the verification.
+- The one run is done ([counts](../EXPERIMENTS.md#held-out-evaluation-run-once-no-first-result-hit-on-24-answerable-questions-2026-11-29-about-2349-pkt)).

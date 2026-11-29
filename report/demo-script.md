@@ -41,7 +41,7 @@ Use only these, with their limits ([report draft](draft.md)).
 - Dev, 24 answerable questions: baseline 6 first-result hits, candidate 9.
 - Complete answers in the one-reviewer check: baseline 14 of 24, candidate 11.
 - The calibrated threshold rejects every spoken answer, so the demo shows bands instead.
-- Held-out evaluation: not run.
+- Held-out evaluation, six new videos, run once on the baseline only: 0 of 24 first-result hits. With no abstention it answered all 12 unanswerable questions; at the frozen threshold it accepted nothing. The demo's default (candidate) was not scored there.
 - AI check of the example questions (not independent): on the four videos not used in design, 3 correct, 4 partly, 8 wrong, 4 correctly weak, 1 confidently wrong. All 6 Strong badges were on the two videos used in design, so it says nothing about how reliable a Strong badge is on a new video.
 
 ## Optional: upload

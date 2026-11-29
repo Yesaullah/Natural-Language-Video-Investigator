@@ -2,19 +2,20 @@
 
 Course AI Engineering (AI3007). Team: Yesaullah Sheikh (lead) and Murtaza Jafri.
 
-**Status: draft written by AI runs on 2026-11-28 and revised 2026-11-29, not yet reviewed by the team.** Held-out results are absent: the one-time held-out evaluation has not been run. Every result below is a development or public-benchmark result.
+**Status: draft written by AI runs on 2026-11-28 and revised 2026-11-29 and 2026-11-30, not yet reviewed by the team.** The one-time held-out evaluation was run on 2026-11-29; its result is in section 4.10. Every other result below is a development or public-benchmark result.
 
 Paths under `index/` are local artifacts that Git does not track.
 
 ## 1. Summary
 
+- **Held-out result:** on six videos kept for the final test, the frozen baseline's first result matched the labeled moment for **0 of 24** answerable questions. With no abstention it answered all 12 unanswerable questions; at the calibrated threshold it accepted nothing.
 - The system finds moments in a video from a typed question. It indexes speech (Whisper), frames (SigLIP 2) and short clip captions (Qwen3-VL), routes each question to speech or frames, and returns playable windows with evidence.
 - On 32 team development questions (24 answerable, 8 unanswerable), the first result overlapped the labeled moment well enough (IoU at least 0.5) for 6 answerable questions with the frozen baseline and 9 with the candidate.
 - Reviewed for completeness, the baseline answered 14 of 24 fully and the candidate 11 of 24. The release rule therefore kept the baseline.
 - The calibrated "no confident match" threshold rejected all 8 unanswerable questions and also 18 of the 24 answerable ones. It can never accept a spoken answer.
 - The demo searches ten development videos on a laptop CPU and can index an uploaded clip. It always returns results and shows a confidence band instead of abstaining.
 - An AI check of 30 example demo questions (not independent, audio not heard) judged the first result correct for 7, partly correct for 8 and wrong for 8; the other 7 had no answer in the video, with 6 correctly marked weak and 1 confidently wrong.
-- These counts are small and the development videos shaped the design. They do not show how the system performs on new videos.
+- The development counts are small and those videos shaped the design. The baseline's 6 of 24 there was not repeated on the held-out videos. The candidate, which the demo uses, was not scored on them.
 
 ## 2. What was built
 
@@ -41,7 +42,7 @@ A FastAPI server and a React interface (first built with Lovable) provide a vide
 | Set | Size | Role | Notes |
 |---|---|---|---|
 | Team dev | 6 videos, 32 questions | Development | 8 interview questions were seen during design; 24 later questions began as an AI-written draft (section 9) |
-| Team held-out | 6 videos, 36 questions planned | Final evaluation | Not run. No labels file is recorded in this workspace |
+| Team held-out | 6 videos, 36 questions (24 answerable, 12 not) | Final evaluation | Scored once on 2026-11-29. Labels kept by the team lead, outside the repository |
 | Public calibration | 7 questions from YTCommentQA (4 answerable, 3 not) | Abstention threshold only | Reviewed by the team lead |
 | Charades-STA dev | 30 videos, 70 queries | Visual benchmark | Calibration and test slices were not run |
 | NMSQA dev | 12 passages, 191 questions, synthesized speech | Speech diagnostic | One shard |
@@ -126,7 +127,7 @@ One threshold, 0.9908270025851997, was fitted for both systems on the seven publ
 
 Speech confidences in the saved baseline predictions all lie between 0.567 and 0.679, far below the threshold, so every spoken answer is rejected: 11 of 11 spoken-type questions were abstained. Frame confidences span 0.0009 to 1.0. One threshold cannot serve both routes ([code review](../EXPERIMENTS.md#root-cause-code-review-of-retrieval-quality-2026-11-27)). Seven questions are too few to fit a separate threshold per route.
 
-**Choice for the held-out run** ([proposal](../plans/abstention-proposal.md), made by an AI run): report never-abstain as the primary result and the frozen threshold as the secondary one. Separate speech and frame thresholds from the same public questions would rest on one speech question and two frame questions, and the frozen protocol says to report raw results when calibration data are inadequate. On dev such thresholds would have kept 6 candidate hits with 1 false answer, and 3 baseline hits with 3 false answers, against 9 and 6 raw hits. The primary result is expected to answer all 12 unanswerable held-out questions, so the plan's limit of about one false answer in five is not met.
+**Choice for the held-out run** ([proposal](../plans/abstention-proposal.md), made by an AI run): report never-abstain as the primary result and the frozen threshold as the secondary one. Separate speech and frame thresholds from the same public questions would rest on one speech question and two frame questions, and the frozen protocol says to report raw results when calibration data are inadequate. On dev such thresholds would have kept 6 candidate hits with 1 false answer, and 3 baseline hits with 3 false answers, against 9 and 6 raw hits. It was expected in advance that the primary result would answer all 12 unanswerable held-out questions, and it did (4.10), so the plan's limit of about one false answer in five is not met.
 
 ### 4.7 Further attempts on dev (28 and 29 November)
 
@@ -188,14 +189,22 @@ All 6 strong badges were on the two design videos, so nothing here shows how rel
 
 ### 4.10 Held-out evaluation
 
-**Not run.** The plan runs the six held-out videos once, after a freeze, by the custodian. The system, operating points, model revisions and file hashes are recorded in the [freeze record](../plans/freeze-record.md); the held-out label and input hashes are still pending there.
+Run once on 2026-11-29 by the custodian, after the freeze: frozen **baseline**, six videos, 36 questions, rank-one IoU at least 0.5. The system, operating points, model revisions and file hashes are in the [freeze record](../plans/freeze-record.md); the counts are saved in [aggregate.json](../results/heldout/aggregate.json) ([run record](../EXPERIMENTS.md#held-out-evaluation-run-once-no-first-result-hit-on-24-answerable-questions-2026-11-29-about-2349-pkt)).
 
-| Measure | Result |
-|---|---|
-| Rank-one hits on 24 answerable questions | *absent* |
-| False answers on 12 unanswerable questions | *absent* |
-| False abstentions | *absent* |
-| Completeness | *absent* |
+| Measure | Primary: never abstain | Secondary: threshold 0.9908 |
+|---|---:|---:|
+| Rank-one hits on 24 answerable questions | 0/24 | 0/24 |
+| Correct answers kept | 0/24 | 0/24 |
+| False answers on 12 unanswerable questions | 12/12 | 0/12 |
+| False abstentions on 24 answerable questions | 0/24 | 24/24 |
+| Completeness | not reviewed | not reviewed |
+
+- The system did not find a labeled moment with its first result on any answerable held-out question.
+- Under never-abstain the 12 false answers and 0 false abstentions follow from the rule, since every question received a result. The threshold's 0 false answers come from accepting none of the 36 questions.
+- The exact 95% interval on 0/24 is 0 to 14%. It ignores that the questions cluster in six videos.
+- On dev the same system hit 6/24, all of them on the four newer videos (6/16) and none on the two interviews (0/8). The two sets use different videos and questions, and the reason for the difference has not been examined.
+- Only the baseline was scored. Nothing here measures the candidate, the demo default or the reranker on new videos.
+- The labels were checked by a person who did not work on the project, with the team lead sitting with them, watching the originals with sound (custodian's statements; no AI session saw the check).
 
 ## 5. Cost and speed
 
@@ -214,7 +223,7 @@ All 6 strong badges were on the two design videos, so nothing here shows how rel
 
 ## 6. Why it fails
 
-From the saved predictions and the [code review](../EXPERIMENTS.md#root-cause-code-review-of-retrieval-quality-2026-11-27) and [ranking audit](../plans/final-retrieval-ranking-audit.md):
+These are development findings; the held-out misses (4.10) have not been examined. From the saved predictions and the [code review](../EXPERIMENTS.md#root-cause-code-review-of-retrieval-quality-2026-11-27) and [ranking audit](../plans/final-retrieval-ranking-audit.md):
 
 1. **Window length.** Classical windows grow relative to the peak score, giving 1 s windows for frames and windows over a minute for speech.
 2. **Ranking.** In five saved candidate misses a correct window was ranked second to fifth. Three spoken ones preferred the setup or the question's wording over the answer.
@@ -272,10 +281,13 @@ The planned list of differences is in [the project plan, section 12](../video_in
 | Caption settings judged by AI on 24 windows; judging wording settled during the judging, before the key was opened | Not the planned human rating |
 | Demo answers checked by AI; one example question replaced and one demo step chosen because the check found it correct | The demo script shows selected cases and says so |
 | Completeness of the variants reviewed by the working session instead of a fresh reviewer per packet | Blinding is weak |
-| Abstention operating point, demo default and freeze record decided by AI runs | Open to reversal before any held-out run |
+| Abstention operating point, demo default and freeze record decided by AI runs | The held-out run used them |
+| The 27 November plan said the held-out run would not use the baseline with its 0.9908 threshold; the 29 November freeze kept the baseline, with never-abstain primary and that threshold secondary | The final result is for the system that plan had set aside |
+| Held-out inputs prepared with [a new script](../experiments/heldout/prepare_recorded_paths.py) instead of the documented command, because the frame indexes recorded two forms of the media path | Same frozen build function and checks; no frozen file or index changed |
 | Page checked in a headless browser started from the shell, although the queue said to record browser-only checks as not checked | One automated check, no person viewing |
 | A reranker was tried on dev after the release comparison, although the protocol says to stop tuning there; its design was chosen after looking at the dev misses | Exploratory; not adopted, held-out system unchanged |
-| Held-out evaluation not run | No final result |
+| The team lead, who worked on the system, sat with the held-out label verifier | Verification not fully independent of system work |
+| No separate statement is recorded that no search had been run with the held-out questions before scoring | Rests on the confirmation the runner asks for before it scores |
 
 ## 10. Reproducing
 

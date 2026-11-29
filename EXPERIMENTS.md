@@ -1,10 +1,10 @@
 # Experiment log and session handoff
 
-Last updated 2026-11-29.
+Last updated 2026-11-30.
 
 Follow the [active project strategy](video_investigator_plan.md) and [labeling assignments](plans/team-video-labeling.md).
 
-**Next work (updated 2026-11-29):** queue items O1 to O12 are done; see the [morning report](plans/overnight/MORNING.md). Open: the maintainer reviews and commits; a person plays the demo steps with sound; the custodian supplies the held-out label hash and the labels are independently verified; then the held-out input hash is built and O13, the one held-out run, can be done. A change to any frozen file needs a new freeze record. [Reranker attempt 1](#reranker-attempt-1-result-candidate-rerank-fails-criterion-a-default-stays-candidate-2026-11-29) is scored: 12/24 against 9/24 with one candidate hit lost, so it fails its rule and the demo default stays `candidate`.
+**Next work (updated 2026-11-30):** queue items O1 to O12 are done; see the [morning report](plans/overnight/MORNING.md). O13, [the one held-out run, is done](#held-out-evaluation-run-once-no-first-result-hit-on-24-answerable-questions-2026-11-29-about-2349-pkt): the frozen baseline hit 0 of 24 answerable questions at rank one. Open: the maintainer reviews and commits; the team reviews the report; a person plays the demo steps with sound. The held-out result is final. [Reranker attempt 1](#reranker-attempt-1-result-candidate-rerank-fails-criterion-a-default-stays-candidate-2026-11-29) is scored: 12/24 against 9/24 with one candidate hit lost, so it fails its rule and the demo default stays `candidate`.
 
 **Earlier next work (2026-11-27, superseded where it differs):** follow the [two-week plan](video_investigator_plan.md) at the top of the project plan. Build the demo app first, then improve spoken-answer completeness and speech-plus-frame search on dev only, re-freeze, and run the held-out evaluation once. The earlier instruction to run the held-out evaluation with the current baseline and its 0.9908 threshold is withdrawn. The [custodian handoff](plans/final-retrieval-heldout-handoff.md) still governs how the one run is done. The active demo-app plan is [plans/demo-app.md](plans/demo-app.md); its status is in the [implementation milestones entry](#demo-app-implementation-milestones-2026-11-27): the backend, UI and tests are built, confidence bands are being recalibrated, and the next step is the browser end-to-end check and rehearsal (Task 8), then Tasks 9-10 after approval.
 
@@ -12,7 +12,8 @@ The [four-video team transfer plan](plans/team-dev-real-visual-retrieval.md) has
 
 ## Current state
 
-- On 2026-11-29: the demo searches ten dev videos with five selectable variants (default `candidate`), upload is off by default, the [freeze record](plans/freeze-record.md) names the frozen baseline for the held-out run, the held-out evaluation has not been run, and the full suite passed 472 tests (488 after the reranker attempt, which was not adopted). The bullets below describe earlier states.
+- On 2026-11-30: the [one held-out run](#held-out-evaluation-run-once-no-first-result-hit-on-24-answerable-questions-2026-11-29-about-2349-pkt) is done. The frozen baseline hit 0/24 answerable questions at rank one, gave 12/12 false answers when never abstaining, and accepted nothing at its frozen threshold.
+- On 2026-11-29, before the held-out run: the demo searches ten dev videos with five selectable variants (default `candidate`), upload is off by default, the [freeze record](plans/freeze-record.md) names the frozen baseline for the held-out run, the held-out evaluation has not been run, and the full suite passed 472 tests (488 after the reranker attempt, which was not adopted). The bullets below describe earlier states.
 - The team roster contains 30 videos. The saved [manifest](data/tl/manifest.json) splits them into 10 dev, 8 calibration, and 12 test videos. Local media live in `index/team-media/`. The [dev labels](data/tl/queries_dev.jsonl) contain 32 rows. Eight are the original interview judgments on SP-01 and SP-07. The other 24 are the reviewed, AI-assisted labels in the [frozen four-video snapshot](index/team-dev-visual/frozen-queries-dev.jsonl).
 - The spoken-search pilot can return an answer highlight and a longer playback window. On SP-01, the best tested playback pipeline hit 3 of 4 labels at IoU 0.5, versus 0 of 4 for B1 alone. The team used SP-01 to design and inspect the refinements, so this result is exploratory. SP-07 tested the same playback rules on a second interview and also reached 3 of 4 versus 0 of 4 for B1 alone. The revised speech comparison uses the public NMSQA evidence below.
 - A local role-and-name playback experiment improved SP-07 q04 to 0.592 IoU and preserved the seven other windows. It reached 3/4 on SP-01 and 4/4 on SP-07. The candidate awaits a fresh dev check.
@@ -41,6 +42,128 @@ The [paired release report](index/team-final-dev/paired-report.json) and [blinde
 Have an independent reviewer fill the [blinded judgments sheet](index/team-final-dev/review/judgments.csv). The [calibration audit](plans/final-retrieval-calibration-audit.md) records exact public data gaps, route counts and the verified-media handoff. The [ranking audit](plans/final-retrieval-ranking-audit.md) records the five recoverable misses for future diagnostic work. The 30 Charades-STA calibration IDs and 60 test IDs remain reserved.
 
 ## Experiment history
+
+### Held-out evaluation run once: no first-result hit on 24 answerable questions, 2026-11-29 (about 23:49 PKT)
+
+**Run.** The maintainer ran `experiments/heldout/run_heldout.py` and pasted its counts line into the
+AI session; recorded on 2026-11-30. The runner writes the release freeze only after `RUN` is typed at
+a prompt listing three conditions (originals checked with sound by a second person, no search yet run
+with these questions, labels final). No separate statement that no search had been run is recorded.
+Frozen system: baseline, threshold 0.9908270025851997, rank-one IoU at least 0.5, six videos,
+36 questions.
+
+**Counts, as printed:**
+
+```json
+{"primary_never_abstain": {"positives": 24, "negatives": 12, "false_answers": 12, "false_abstentions": 0, "raw_hits": 0, "accepted_hits": 0}, "secondary_at_frozen_threshold": {"false_answers": 0, "false_abstentions": 24, "accepted_correct_hits": 0, "positives": 24, "negatives": 12, "raw_hits": 0}}
+```
+
+| Operating point | First-result hits | Correct answers kept | False answers | False abstentions |
+|---|---:|---:|---:|---:|
+| Primary: never abstain | 0/24 | 0/24 | 12/12 | 0/24 |
+| Secondary: frozen threshold | 0/24 | 0/24 | 0/12 | 24/24 |
+
+**Reading.** The first result matched no answerable question. The 12 false answers and 0 false
+abstentions follow from never abstaining, since every question received a result. The threshold
+accepted none of the 36. The exact 95% interval on 0/24 is 0 to 14% and ignores that questions cluster
+in six videos. For description only, the same system hit 6/24 on dev (6/16 on the four newer videos,
+0/8 on the two interviews). The cause on held-out data has not been examined. Only the baseline was
+scored, so this says nothing measured about the candidate, the demo default or the reranker.
+
+**Final.** One run. No rerun, retuning or label change.
+
+**Artifacts** in `%USERPROFILE%\Documents\vi-heldout\out` (private; the AI session read file hashes,
+sizes and times only):
+
+| File | Saved (PKT) | SHA-256 |
+|---|---|---|
+| `heldout-inputs.json` | 29 Nov, about 23:09 | `4f6ea1ce2ced0c17e5f5ff57eb67fc77293a5e7e254444809191cebae2e7f991` |
+| `release-freeze.json` | 29 Nov 23:47:45 | `949d1c3323d55a77cdddd2b970e00f22a695989bef64f7bc78a776c16c76c6ee` |
+| `heldout-report.json` | 29 Nov 23:49:21 | `ae397c080dce6c4ae25a3172684bc14a72cade1ffbebe812eabc96cc1a9464e6` |
+
+The labels hash is inside `release-freeze.json` and stays with the custodian. The counts are saved in
+`results/heldout/aggregate.json`.
+
+**Next.** Review and commit. Optional: the custodian may print only the route-by-label counts, which
+the handoff lists as shareable, from the private report. Any further diagnosis that reads the report or
+labels needs the maintainer's approval and cannot change this result.
+
+### Held-out prepare finished after a media path mismatch, 2026-11-29 (about 23:09 PKT)
+
+**Failure.** The 15:26 prepare run published the `sp-02` and `sp-04` frame indexes and the `ac-02`
+transcript, then exited 1 at 16:03 with `Visual media or split provenance mismatch` on the `ac-02`
+frame index (`index/overnight/heldout-prepare/prepare-20261129-152639.err.log`).
+
+**Cause.** The frozen check compares the whole video record, path included. The frame indexes for
+`ac-02`, `ac-08` and `mx-03` store `D:/AI Engineering/Project/index/team-media/...` (built by the
+first run); `mx-10`, `sp-02` and `sp-04` store `index/team-media/...`. A read-only comparison of the
+six stored records with current ones showed `path` as the only difference, so media hashes and
+durations match. No single `--media` value fits all six.
+
+**Decision and deviation.** The new `experiments/heldout/prepare_recorded_paths.py` replaced the
+documented `scripts.team_final_holdout prepare` command. It calls the same frozen `build_inputs`
+with `dataset=team`, `split=test` and protocol `index/team-final-dev/protocol.json`, and passes each
+video the path its index recorded. Before writing the write-once file it repeats the scoring stage's
+artifact comparison for B1 and B2. No frozen file or published index was edited, and no frame index
+was rebuilt. The `ac-02` transcript stores the relative path while its frame index stores the
+absolute one; the transcript check compares media hash and duration only. Rebuilding three indexes
+with one path form (about an hour) was the alternative.
+`index/overnight/heldout-prepare/run_prepare.ps1` now launches the new script, so it no longer runs
+the documented command.
+
+**Result.** The run from 22:55:15 to 23:09:07 PKT exited 0, was not stopped by the watchdog (lowest
+logged free commit 2.02 GB), verified B1 and B2 for all six videos and wrote
+`%USERPROFILE%\Documents\vi-heldout\out\heldout-inputs.json`, SHA-256
+`4f6ea1ce2ced0c17e5f5ff57eb67fc77293a5e7e254444809191cebae2e7f991`. Logs:
+`index/overnight/heldout-prepare/prepare-20261129-225515.*.log`. The old `.building-*` directories
+are left in place.
+
+**Checks.** `python -B experiments/heldout/run_heldout.py --check-only` exited 0: 0 differences from
+the freeze record, labels OK (36 rows; the runner reads the file and prints counts only), all six
+media reserved before calibration and unused in it, and the rehearsal reached the model load without
+searching. No release freeze or report exists.
+
+**Next.** The one-time run. The custodian confirms that no search has been run with these questions
+(still missing from the record), then runs `python -B experiments/heldout/run_heldout.py` from the
+repository root in their own terminal and types `RUN`. Record the printed counts here.
+
+### Setup guide, results page and report copies, 2026-11-29 (about 14:50 PKT)
+
+Done while held-out preparation ran. No model was loaded and nothing under `vi/`, `scripts/` or
+`app/` changed.
+
+- `README.md`: setup, data needed, run and test commands. It says a clean-machine setup is untested.
+- `requirements-lock.txt`: 60 packages read from the `index/pilot-venv` metadata; a fresh install is
+  untested.
+- `experiments/dashboard/build_dashboard.py` writes `report/dashboard.html` from `results/` and from
+  report tables 4.1 and 4.2. Aggregate numbers only. Its held-out section reads
+  `results/heldout/aggregate.json` if present. Palette check passed in light and dark. The page has not
+  yet been rendered and viewed.
+- `experiments/report/build_report.py` writes `report/build/report.docx` and `report.html` (run with
+  the base Python, which already has python-docx and markdown-it; nothing installed).
+- Open: render checks, report corrections from the running fact check, PDF copy.
+
+### Held-out prepare restarted, custodian statements and Modal approval, 2026-11-29
+
+**Requests.** The maintainer asked the AI session to finish the remaining work unattended, to run the held-out evaluation itself, allowed Modal runs ("modal runs are allowed for you"), and asked for scheduled reminders if a usage limit interrupts.
+
+**Decision, prepare runs on the laptop.** `scripts/team_final_holdout.py prepare` has no remote path, the frozen frame configuration is CPU (a GPU build changes its hash; GPU reuse is limited to the public calibration set), and the protocol says to build missing frames on CPU. The Modal approval was therefore not used for held-out media.
+
+**Launch, 14:39:42 PKT.** The frozen `prepare` command (protocol `index/team-final-dev/protocol.json`, output `%USERPROFILE%\Documents\vi-heldout\out`, media `index/team-media`) started as a hidden background process through the new local script `index/overnight/heldout-prepare/run_prepare.ps1`, which logs there and stops the job if free commit memory falls below 0.25 GB, or below 0.5 GB on three checks. It opens no labels. A first launch a few seconds earlier was stopped and relaunched so the job does not depend on the AI session's shell. At launch: 7.2 GB free commit, battery 51% and not charging; Windows hibernates at 5%. Published video indexes are skipped, so a rerun is safe. The old `.building-*` directory for `mx-10` is left in place.
+
+**Custodian statements, from chat.** The verifier is Shahzain. The maintainer states that Shahzain watched the original videos with sound and that the labels are final. The maintainer's earlier statements: Shahzain did not work on the project, and the maintainer sat with them during the check. The "yes" answered a question that also named q05, q06 and one answerable question per video. **Still missing:** a statement that no search has been run with these questions. The scoring run waits for it.
+
+**Reminders.** Two session-only one-shot jobs, 29 November 19:37 and 30 November 00:43; they are lost if the app closes.
+
+**Next.** Wait for `heldout-inputs.json`; check it and the media reservation; then the one-time run, only after the missing statement.
+
+### Held-out prepare stopped by an unclean restart, 2026-11-29
+
+**State, checked about 14:25 PKT.** No `prepare` process is running. Windows logged low virtual memory at 10:02 and 10:07 (the prepare process at about 7.9 GB), an unclean shutdown at 11:23:42 and a boot at 11:35 (Kernel-Power 41, bugcheck code 0). The cause is not established. Under `%USERPROFILE%\Documents\vi-heldout\out`, by file names only: frame index directories are published for `ac-02-skate-paris`, `ac-08-farm-drive` and `mx-03-desert-painter`; `mx-10-whiskers` has only a `.building-*` directory; nothing yet for `sp-02` or `sp-04`; no `transcripts` folder, `heldout-inputs.json`, release freeze or report. The published directories were not opened or verified. The label file exists at its default path and was not opened.
+
+**Checks.** The freeze check reported 0 differences. Free then: 1.85 GB RAM, 6.7 GB commit; the battery was discharging at 55%.
+
+**Next.** With the maintainer's approval, restart `prepare` on the laptop CPU as the only heavy process, on mains power with other large applications closed. It keeps published indexes. Then the custodian runs `experiments/heldout/run_heldout.py` once.
 
 ### Frozen code committed; prepare still running, 2026-11-29
 
