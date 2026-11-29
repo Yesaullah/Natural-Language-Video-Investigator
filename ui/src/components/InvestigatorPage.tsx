@@ -11,12 +11,14 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { DropdownMenu, DropdownMenuContent, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { StatusDot, type SystemState } from "./StatusDot";
 import { VideoPicker, VideoPickerSkeleton, QuestionChips } from "./VideoPicker";
+import { UploadTile } from "./UploadTile";
 import { QuestionBox } from "./QuestionBox";
 import { ResultCard, ResultCardSkeleton } from "./ResultCard";
 import { StateBanner } from "./StateBanner";
 import { QueryDiagnostics } from "./DiagnosticsPanel";
 import { PlayerProvider, SharedPlayer, usePlayer } from "./Player";
 import { DevSwitcher } from "./DevSwitcher";
+import { repeatedRanks } from "@/lib/overlap";
 
 type SearchState =
   | { kind: "idle" }
@@ -129,6 +131,11 @@ function Investigator() {
 
   const retryConnection = () => { void qc.invalidateQueries(); };
 
+  const showUpload = async (id: string) => {
+    await qc.invalidateQueries({ queryKey: ["videos"] });
+    selectVideo(id);
+  };
+
   const applyScenario = (s: Scenario) => {
     setScenario(s);
     void qc.invalidateQueries();
@@ -179,10 +186,11 @@ function Investigator() {
           <section aria-labelledby="videos-h">
             <h2 id="videos-h" className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Video</h2>
             {videos.data ? (
-              <VideoPicker videos={videos.data} selectedId={video?.id ?? null} onSelect={selectVideo} showUploadTile={health.data?.modal_upload_enabled === false} />
+              <VideoPicker videos={videos.data} selectedId={video?.id ?? null} onSelect={selectVideo} />
             ) : videos.isError ? (
               <p className="text-sm text-muted-foreground">Videos couldn't be loaded.</p>
             ) : <VideoPickerSkeleton />}
+            {health.data && <UploadTile mode={health.data.upload_mode ?? "off"} onReady={(id) => void showUpload(id)} />}
           </section>
           {video && video.example_questions.length > 0 && (
             <section aria-labelledby="try-h">
@@ -318,6 +326,7 @@ function Results({ search, slow, onCancel, onRetry, onPick, examples, video, fol
   const head = foldExtra ? data.results.slice(0, 3) : data.results;
   const rest = foldExtra ? data.results.slice(3) : [];
   const queryKey = `${search.id}:${data.query}`;
+  const repeats = repeatedRanks(data.results);
   return (
     <>
       {(routeNote || data.notice) && (
@@ -333,7 +342,7 @@ function Results({ search, slow, onCancel, onRetry, onPick, examples, video, fol
         </div>
       ) : video && (
         <>
-          {head.map((r, i) => <ResultCard key={`${queryKey}-${r.rank}`} result={r} video={video} queryKey={queryKey} index={i} />)}
+          {head.map((r, i) => <ResultCard key={`${queryKey}-${r.rank}`} result={r} video={video} queryKey={queryKey} index={i} repeats={repeats[i] ?? null} />)}
           {rest.length > 0 && (
             <Collapsible className="space-y-4">
               <CollapsibleTrigger asChild>
@@ -342,7 +351,7 @@ function Results({ search, slow, onCancel, onRetry, onPick, examples, video, fol
                 </Button>
               </CollapsibleTrigger>
               <CollapsibleContent className="space-y-4">
-                {rest.map((r, i) => <ResultCard key={`${queryKey}-${r.rank}`} result={r} video={video} queryKey={queryKey} index={i} />)}
+                {rest.map((r, i) => <ResultCard key={`${queryKey}-${r.rank}`} result={r} video={video} queryKey={queryKey} index={i} repeats={repeats[head.length + i] ?? null} />)}
               </CollapsibleContent>
             </Collapsible>
           )}

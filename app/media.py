@@ -43,6 +43,14 @@ class FrameStore:
         self._cache: dict[str, tuple[Path, dict[int, tuple[float, str]], list[float], list[int]]] = {}
         self._lock = threading.Lock()
 
+    def register(self, entry) -> None:
+        """Add one more video's frame table (an upload)."""
+        b2 = (entry.get("indexes") or {}).get("B2")
+        if b2:
+            with self._lock:
+                self._dirs[entry["id"]] = _resolve(b2["path"])
+                self._cache.pop(entry["id"], None)
+
     def has_frames(self, video_id: str) -> bool:
         return bool(self._table(video_id)[1]) if video_id in self._dirs else False
 

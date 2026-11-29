@@ -1,4 +1,3 @@
-import { Upload } from "lucide-react";
 import type { VideoInfo } from "@/api/types";
 import { mediaUrl } from "@/api/client";
 import { fmtTime } from "@/lib/format";
@@ -12,7 +11,7 @@ function Badge({ children, muted }: { children: string; muted?: boolean }) {
   );
 }
 
-export function VideoPicker({ videos, selectedId, onSelect, showUploadTile }: { videos: VideoInfo[]; selectedId: string | null; onSelect: (id: string) => void; showUploadTile: boolean }) {
+export function VideoPicker({ videos, selectedId, onSelect }: { videos: VideoInfo[]; selectedId: string | null; onSelect: (id: string) => void }) {
   return (
     <div className="grid gap-3" role="radiogroup" aria-label="Choose a video">
       {videos.map((v) => {
@@ -45,12 +44,6 @@ export function VideoPicker({ videos, selectedId, onSelect, showUploadTile }: { 
           </button>
         );
       })}
-      {showUploadTile && (
-        <div aria-disabled="true" className="flex items-center gap-3 rounded-xl border border-dashed border-border p-3 text-sm text-muted-foreground opacity-70">
-          <Upload className="h-4 w-4" aria-hidden />
-          Upload a clip (coming soon)
-        </div>
-      )}
     </div>
   );
 }

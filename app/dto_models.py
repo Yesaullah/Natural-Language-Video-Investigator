@@ -69,6 +69,7 @@ class Health(_Model):
     eta_s: Finite | None = None
     default_variant: str
     modal_upload_enabled: bool
+    upload_mode: Literal["off", "modal", "local"] = "off"
     message: str | None = None
 
 

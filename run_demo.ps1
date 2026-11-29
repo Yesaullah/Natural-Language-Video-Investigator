@@ -1,5 +1,6 @@
 param(
-    [switch]$AllowModal
+    [switch]$AllowModal,
+    [switch]$LocalUpload
 )
 
 $ErrorActionPreference = "Stop"
@@ -17,6 +18,8 @@ $env:HF_HOME = Join-Path $Repo "index\pilot-model-cache"
 $env:HF_HUB_OFFLINE = "1"
 $env:TRANSFORMERS_OFFLINE = "1"
 $env:DEMO_ALLOW_MODAL = if ($AllowModal) { "1" } else { "0" }
+$env:DEMO_UPLOAD_MODE = if ($LocalUpload) { "local" } else { "" }
+$UploadState = if ($LocalUpload) { "on, indexed on this laptop" } elseif ($AllowModal) { "on, indexed on Modal" } else { "off" }
 
 $freeGb = [math]::Round((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB, 1)
 Write-Host "Free physical memory: $freeGb GB"
@@ -27,7 +30,7 @@ if ($freeGb -lt 6) {
 Write-Host ""
 Write-Host "Starting the demo server. Model loading takes a while on first start."
 Write-Host "Do not open the audience screen until this window prints READY."
-Write-Host "Live upload via Modal: $(if ($AllowModal) { 'ENABLED' } else { 'disabled' })"
+Write-Host "Live upload: $UploadState"
 Write-Host "Press Ctrl+C to stop the server."
 Write-Host ""
 

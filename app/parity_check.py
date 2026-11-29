@@ -7,13 +7,14 @@ import time
 
 T_START = time.perf_counter()
 
+import json  # noqa: E402
 import math  # noqa: E402
 import os  # noqa: E402
 import sys  # noqa: E402
 from pathlib import Path  # noqa: E402
 
 from app.engine import APP_VECTORS, ROOT, Engine  # noqa: E402
-from app.variants import VARIANTS  # noqa: E402
+from app.variants import VARIANTS, run_search  # noqa: E402
 
 TOLERANCE = 1e-9
 
@@ -155,14 +156,25 @@ def parity(engine):
     searches = LocalSearches(protocol, attestation, out)
     searches.speech_encoder = NoCorpus(engine.encoders.speech)
     searches.frame_model = engine.encoders.frame
+    # The extra demo videos are not in the frozen attestation. The same frozen search class runs
+    # on their own inputs.json and builds its sentence vectors under index/demo-extra/.
+    extra_out = Path("index/demo-extra")
+    extra = LocalSearches(protocol, json.loads((extra_out / "inputs.json").read_bytes()), extra_out)
+    extra.speech_encoder = engine.encoders.speech
+    extra.frame_model = engine.encoders.frame
+    repeated = set(attestation["videos"]) & set(extra.videos)
+    if repeated:
+        raise ValueError(f"video listed twice: {sorted(repeated)}")
     before = set(APP_VECTORS.glob("*.npy")) if APP_VECTORS.exists() else set()
     compared = mismatches = 0
     routes = {}
     for vid, entry in engine.entries.items():
+        source = extra if vid in extra.videos else searches
         for question in entry["example_questions"]:
             for key, variant in VARIANTS.items():
                 try:
-                    frozen_result, frozen_audit = searches.open(vid).search(question, variant.release_variant)
+                    # App-side searches and post-processors run on both sides.
+                    frozen_result, frozen_audit = run_search(source.open(vid), variant, question)
                 except CacheMiss as exc:
                     print(f"ABORT {vid} {key}: {exc}")
                     return 2

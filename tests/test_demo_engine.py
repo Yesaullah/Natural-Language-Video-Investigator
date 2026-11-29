@@ -57,11 +57,13 @@ def make_engine(**options):
 # (a) variants
 
 def test_variants_registry_default_and_listing():
-    assert set(VARIANTS) == {"candidate", "baseline", "candidate-compact"}
+    assert set(VARIANTS) == {"candidate", "baseline", "candidate-compact", "candidate-complete",
+                             "candidate-both"}
     assert get_variant(None).key == "candidate"
     assert get_variant("baseline").default is False
     listing = list_variants()
-    assert [v["key"] for v in listing] == ["candidate", "baseline", "candidate-compact"]
+    assert [v["key"] for v in listing] == ["candidate", "baseline", "candidate-compact",
+                                           "candidate-complete", "candidate-both"]
     assert [v["key"] for v in listing if v["default"]] == ["candidate"]
     assert listing[0]["label"] == "Candidate (development)"
     assert get_variant("candidate").release_variant == "candidate"
@@ -334,3 +336,100 @@ def test_default_unknown_and_compact_registration():
     with pytest.raises(UnknownVariant):
         Dup_engine = dup_engine()
         Dup_engine.search("v1", "q", "compact")
+
+
+# (f) candidate-complete variant
+
+from app.variants import prefer_complete  # noqa: E402
+
+
+def spans_of(result):
+    return [(w.start_s, w.end_s) for w in result.results]
+
+
+def test_complete_promotes_best_ranked_container_and_keeps_the_rest():
+    result, audit = pair((111.95, 114.49), (60.0, 70.0), (111.95, 120.57), (105.0, 114.49))
+    new_result, new_audit = prefer_complete(result, audit)
+    assert spans_of(new_result) == [(111.95, 120.57), (111.95, 114.49), (60.0, 70.0), (105.0, 114.49)]
+    assert [a["marker"] for a in new_audit["ranked"]] == [2, 0, 1, 3]
+    assert new_audit["ranked"][0]["promoted_from_rank"] == 3 and new_audit["ranked"][0]["rank"] == 3
+    assert (new_result.confidence, new_result.abstained, new_result.route) == (0.7, False, "spoken")
+    assert new_audit["route_candidates"] is audit["route_candidates"]
+    # inputs untouched
+    assert spans_of(result)[0] == (111.95, 114.49) and "promoted_from_rank" not in audit["ranked"][2]
+
+
+def test_complete_leaves_other_cases_unchanged():
+    # a later end but no earlier or equal start, a disjoint window, and an overlap that ends earlier
+    result, audit = pair((256.9, 267.02), (247.28, 264.28), (258.0, 270.0), (10.0, 20.0))
+    assert prefer_complete(result, audit) == (result, audit)
+    assert prefer_complete(result, audit)[0] is result
+
+
+def test_complete_ignores_frame_windows():
+    result, audit = pair((10.0, 14.0), (8.0, 16.0), modalities=["frame", "transcript"])
+    assert prefer_complete(result, audit)[0] is result
+    result, audit = pair((10.0, 14.0), (8.0, 16.0), modalities=["transcript", "frame"])
+    assert prefer_complete(result, audit)[0] is result
+    empty = SearchResult(abstained=True, confidence=0.0, route="spoken", results=[])
+    assert prefer_complete(empty, {"ranked": []})[0] is empty
+
+
+def test_complete_variant_runs_the_candidate_search():
+    variant = get_variant("candidate-complete")
+    assert variant.release_variant == "candidate" and variant.postprocess == "complete"
+    assert not variant.default
+    with pytest.raises(ValueError):
+        prefer_complete(pair((0.0, 1.0))[0], {"ranked": []})
+
+
+# (g) candidate-both variant
+
+from app import uncertain as unsure  # noqa: E402
+from app.variants import run_search  # noqa: E402
+
+
+class Routed:
+    """Just enough of a searcher: which indexes exist and what the candidate was asked."""
+
+    def __init__(self, speech=True, frames=True):
+        self.transcript = SimpleNamespace(index=SimpleNamespace(passages=[1] if speech else []))
+        self.frames = SimpleNamespace(index=SimpleNamespace(frames=[1] if frames else []))
+        self.captions = ()
+        self.calls = []
+
+    def search(self, query, variant):
+        self.calls.append(variant)
+        return pair((0.0, 5.0))
+
+    def candidate_speech(self, query):
+        return []
+
+
+def test_uncertain_needs_no_cue_and_both_indexes():
+    assert unsure.uncertain(Routed(), "When does the dog jump?")
+    assert not unsure.uncertain(Routed(), "What does the narrator say?")
+    assert not unsure.uncertain(Routed(), "When is the dog shown?")
+    assert not unsure.uncertain(Routed(speech=False), "When does the dog jump?")
+    assert not unsure.uncertain(Routed(frames=False), "When does the dog jump?")
+
+
+def test_certain_query_is_the_candidate_search_unchanged():
+    searcher = Routed()
+    result, audit = run_search(searcher, get_variant("candidate-both"), "When is the dog shown?")
+    assert searcher.calls == ["candidate"] and "route_uncertain" not in audit
+    assert [(w.start_s, w.end_s) for w in result.results] == [(0.0, 5.0)]
+
+
+def test_uncertain_query_takes_the_mixed_path(monkeypatch):
+    window = cw(8.0, 16.0)
+    item = SimpleNamespace(window=window, modality="frame", confidence=0.4,
+                           audit=lambda: {"modality": "frame"})
+    monkeypatch.setattr(unsure, "frame_candidates", lambda *args: [item])
+    monkeypatch.setattr(unsure, "mix_candidates", lambda speech, frames: speech + frames)
+    searcher = Routed()
+    result, audit = run_search(searcher, get_variant("candidate-both"), "When does the dog jump?")
+    assert searcher.calls == []
+    assert result.route == "mixed" and result.confidence == 0.4 and not result.abstained
+    assert audit["route_uncertain"] and audit["winning_modality"] == "frame"
+    assert len(audit["ranked"]) == len(result.results) == 1

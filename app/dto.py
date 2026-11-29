@@ -16,6 +16,7 @@ from app.variants import get_variant
 NO_SPEECH_NOTE = "This video has no speech, so only the picture was searched."
 EMPTY_REASON = "No moment found. The index has no usable speech or frames for this question."
 MIXED_NOTE = "Both speech and frames were searched."
+UNCERTAIN_NOTE = "The question did not say whether to search speech or picture, so both were searched."
 _ROUTES = {"spoken", "visual", "mixed", "empty"}
 _ROUTE_OF = {"transcript": "transcript", "frame": "frame"}
 
@@ -76,6 +77,8 @@ def _why(modality, audit, frame: FrameEvidence | None, anchor) -> str:
         return (f"Frame at {format_timestamp(t)} matched your question." if t is not None
                 else "A frame matched your question.")
     why = "Speech passage matched your question."
+    if audit.get("promoted_from_rank"):
+        why += " Shown first because it contains the top match and a neighbouring sentence."
     if audit.get("playback_word_range"):
         why += " The next sentence was included because the question asks why."
     return why
@@ -139,7 +142,7 @@ def to_response(engine_result, frames: FrameStore, catalog_entry: dict, query: s
     if requested != used and not catalog_entry.get("has_speech", True):
         note = notice = NO_SPEECH_NOTE
     elif used == "mixed":
-        note = MIXED_NOTE
+        note = UNCERTAIN_NOTE if audit.get("route_uncertain") else MIXED_NOTE
     timings = {str(k): float(v) for k, v in (engine_result.timings_ms or {}).items() if _finite(v) is not None}
     variant = get_variant(engine_result.variant_key)
     return SearchResponse(

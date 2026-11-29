@@ -294,6 +294,16 @@
             },
             "title": "Steps",
             "type": "array"
+          },
+          "upload_mode": {
+            "default": "off",
+            "enum": [
+              "off",
+              "modal",
+              "local"
+            ],
+            "title": "Upload Mode",
+            "type": "string"
           }
         },
         "required": [
@@ -991,7 +1001,19 @@
     },
     "/api/uploads": {
       "post": {
+        "description": "Off unless the server was started with uploads enabled.",
         "operationId": "createUpload",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Demo-Upload",
+            "required": true,
+            "schema": {
+              "const": "1",
+              "type": "string"
+            }
+          }
+        ],
         "requestBody": {
           "content": {
             "multipart/form-data": {
@@ -1032,6 +1054,16 @@
             },
             "description": "Uploads disabled (code uploads_disabled)"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Another upload is running (code upload_busy)"
+          },
           "422": {
             "content": {
               "application/json": {
@@ -1040,11 +1072,20 @@
                 }
               }
             },
-            "description": "Unsupported or too large file"
+            "description": "Unsupported, reserved or too large file"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Engine not ready"
           }
         },
-        "summary": "Upload a clip for indexing",
-        "x-status": "planned, disabled by default"
+        "summary": "Upload a clip for indexing"
       }
     },
     "/api/uploads/{job_id}": {
@@ -1071,6 +1112,16 @@
             },
             "description": "Job state"
           },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Uploads disabled (code uploads_disabled)"
+          },
           "404": {
             "content": {
               "application/json": {
@@ -1082,8 +1133,7 @@
             "description": "Unknown job"
           }
         },
-        "summary": "Upload job status",
-        "x-status": "planned, disabled by default"
+        "summary": "Upload job status"
       }
     },
     "/api/variants": {

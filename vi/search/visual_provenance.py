@@ -67,7 +67,7 @@ def check_real_metadata(raw: dict, meta: IndexMeta, config: VisualConfig) -> int
 def check_real_video(raw: dict, video: VideoMetadata, expected: VideoMetadata | None = None,
                      *, allow_reserved: bool = False) -> None:
     source = video.dataset, video.split
-    dev = source in {("charades-sta", "dev"), ("team", "dev")}
+    dev = source in {("charades-sta", "dev"), ("team", "dev"), ("demo", "upload")}
     reserved = allow_reserved and expected is not None and source in {
         ("team", "test"), ("charades-sta", "cal"), ("tvr", "cal"), ("ytcommentqa", "cal"),
     }

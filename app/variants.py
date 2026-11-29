@@ -18,6 +18,7 @@ class Variant:
     default: bool = False
     release_variant: str = ""
     postprocess: str = ""  # name of an app-side result post-processor; "" = none
+    search: str = ""  # name of an app-side search that replaces ReleaseSearch.search; "" = none
 
     def __post_init__(self):
         if not self.release_variant:
@@ -67,7 +68,34 @@ def compact_duplicates(result, audit):
             {**audit, "ranked": [ranked[i] for i in keep]})
 
 
-POSTPROCESSORS = {"compact": compact_duplicates}
+def prefer_complete(result, audit):
+    """Move the best-ranked transcript window that contains a transcript rank one to rank one.
+
+    Speech candidates are single sentences and adjacent pairs, so a container adds the sentence
+    before or after. The other windows keep their order. ``confidence`` and ``abstained`` stay
+    those of the original rank one, and no window is added, changed or removed. Inputs are not
+    mutated; each audit entry keeps its original ``rank``.
+    """
+    windows = result.results
+    ranked = audit.get("ranked", [])
+    if len(windows) != len(ranked):
+        raise ValueError("result windows and audit entries differ in length")
+    if not windows or ranked[0]["modality"] != "transcript":
+        return result, audit
+    first = windows[0]
+    found = next((i for i in range(1, len(windows))
+                  if ranked[i]["modality"] == "transcript"
+                  and windows[i].start_s <= first.start_s and windows[i].end_s >= first.end_s), None)
+    if found is None:
+        return result, audit
+    order = [found, *(i for i in range(len(windows)) if i != found)]
+    entries = [ranked[i] for i in order]
+    entries[0] = {**entries[0], "promoted_from_rank": found + 1}
+    return (result.model_copy(update={"results": [windows[i] for i in order]}),
+            {**audit, "ranked": entries})
+
+
+POSTPROCESSORS = {"compact": compact_duplicates, "complete": prefer_complete}
 
 
 VARIANTS = {
@@ -84,6 +112,16 @@ VARIANTS = {
         description="The candidate ranking with nested near-duplicate windows merged "
                     "(overlap above 80% of the shorter window); may return fewer than five.",
         default=False, release_variant="candidate", postprocess="compact"),
+    "candidate-complete": Variant(
+        "candidate-complete", label="Candidate, fuller spoken answers (development)",
+        description="The candidate ranking, but a longer spoken result that contains the top "
+                    "match and a neighbouring sentence is shown first.",
+        default=False, release_variant="candidate", postprocess="complete"),
+    "candidate-both": Variant(
+        "candidate-both", label="Candidate, search both when unsure (development)",
+        description="The candidate, but a question that does not say whether to search speech "
+                    "or picture searches both.",
+        default=False, release_variant="candidate", search="both-when-uncertain"),
 }
 
 
@@ -91,6 +129,24 @@ def apply_postprocess(variant, result, audit):
     if not variant.postprocess:
         return result, audit
     return POSTPROCESSORS[variant.postprocess](result, audit)
+
+
+def _both_when_uncertain(searcher, query):
+    from app.uncertain import search_both_when_uncertain  # loads the retrieval modules
+
+    return search_both_when_uncertain(searcher, query)
+
+
+SEARCHERS = {"both-when-uncertain": _both_when_uncertain}
+
+
+def run_search(searcher, variant, query):
+    """One variant's search over one video's searcher, including any post-processor."""
+    if variant.search:
+        result, audit = SEARCHERS[variant.search](searcher, query)
+    else:
+        result, audit = searcher.search(query, variant.release_variant)
+    return apply_postprocess(variant, result, audit)
 
 
 def default_variant():

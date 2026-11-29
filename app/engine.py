@@ -16,7 +16,7 @@ from tempfile import TemporaryDirectory  # noqa: E402
 
 import numpy as np  # noqa: E402
 
-from app.variants import UnknownVariant, apply_postprocess, get_variant  # noqa: E402,F401
+from app.variants import UnknownVariant, get_variant, run_search  # noqa: E402,F401
 from vi.schema import SearchResult, VideoMetadata  # noqa: E402
 from vi.search.caption_index import load_caption_index  # noqa: E402
 from vi.search.dense import QwenQueryEncoder  # noqa: E402
@@ -52,6 +52,9 @@ def resolve(path):
     return path if path.is_absolute() else ROOT / path
 
 
+QUERY_CACHE_SIZE = 1024  # query text comes from requests, so both caches stay bounded
+
+
 def read_json(path):
     return json.loads(Path(path).read_bytes())
 
@@ -68,7 +71,7 @@ class SpeechEncoder(QwenQueryEncoder):
             self._model.default_prompt_name = None
         return self._model
 
-    @lru_cache(maxsize=None)
+    @lru_cache(maxsize=QUERY_CACHE_SIZE)
     def __call__(self, text):
         return self.load().encode(text, prompt_name=self.identity.query_prompt, normalize_embeddings=True)
 
@@ -90,7 +93,7 @@ class Encoders:
         self.speech = SpeechEncoder(fits["encoders"]["text_embed"])
         self._frame = None
         self._lock = threading.Lock()
-        self.frame_query = lru_cache(maxsize=None)(self._frame_query)
+        self.frame_query = lru_cache(maxsize=QUERY_CACHE_SIZE)(self._frame_query)
 
     def load_speech(self):
         return self.speech.load()
@@ -230,6 +233,17 @@ class Engine:
     def videos(self):
         return list(self.entries.values())
 
+    def add_video(self, entry):
+        """Make one more indexed video (an upload) searchable. Nothing changes if a check fails."""
+        with self._lock:
+            if entry["id"] in self.entries:
+                raise ValueError(f"Video id already in use: {entry['id']}")
+            searcher = self._make(entry)
+            if entry.get("has_speech"):
+                searcher.search("warm up", "candidate")  # computes the sentence vectors now
+            self._searchers[entry["id"]] = searcher
+            self.entries = {**self.entries, entry["id"]: entry}  # swapped, never mutated in place
+
     def get(self, video_id):
         entry = self.entries.get(video_id)
         if entry is None:
@@ -252,8 +266,7 @@ class Engine:
             loading = time.perf_counter()
             searcher = self.get(video_id)
             opened = time.perf_counter()
-            result, audit = searcher.search(query, variant.release_variant)
-            result, audit = apply_postprocess(variant, result, audit)
+            result, audit = run_search(searcher, variant, query)
             done = time.perf_counter()
         return EngineResult(result, audit, self.entries[video_id], variant.key, {
             "load": (opened - loading) * 1000, "encode_and_search": (done - opened) * 1000,

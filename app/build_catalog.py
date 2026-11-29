@@ -1,8 +1,10 @@
 """Build app/catalog.json and app/fits.json from the frozen dev attestation.
 
 Run from the repo root:  python -m app.build_catalog
-Reads only inputs.json (videos mapping), protocol.json (encoders and reference
-pointers) and the two public reference reports. Never opens labels or queries.
+Reads only the two inputs.json files (videos mapping: the frozen six-video
+attestation and the four extra demo videos), protocol.json (encoders and
+reference pointers) and the two public reference reports. Never opens labels or
+queries. The extra videos do not change the fits.
 """
 import hashlib
 import json
@@ -13,20 +15,25 @@ ROOT = Path(__file__).resolve().parent.parent
 APP = ROOT / "app"
 INPUTS = ROOT / "index/team-final-dev/inputs.json"
 PROTOCOL = ROOT / "index/team-final-dev/protocol.json"
+EXTRA_INPUTS = ROOT / "index/demo-extra/inputs.json"
 ALLOW = ["ac-03-lacemaking", "ac-09-origami", "mx-02-motion-capture",
          "mx-09-fantasy-art", "sp-01-jane-goodall", "sp-07-noam-chomsky"]
+EXTRA = ["ac-01-bmx", "mx-08-outreach-dashboard", "sp-03-alyssa-wright", "sp-06-david-suzuki"]
 TITLES = {"ac-03-lacemaking": "Lacemaking", "ac-09-origami": "Origami crane",
           "mx-02-motion-capture": "Motion capture in Blender",
           "mx-09-fantasy-art": "Fantasy art with Midjourney",
-          "sp-01-jane-goodall": "Jane Goodall interview", "sp-07-noam-chomsky": "Noam Chomsky on NATO"}
+          "sp-01-jane-goodall": "Jane Goodall interview", "sp-07-noam-chomsky": "Noam Chomsky on NATO",
+          "ac-01-bmx": "Bicycle ride", "mx-08-outreach-dashboard": "Outreach Dashboard tutorial",
+          "sp-03-alyssa-wright": "Alyssa Wright interview", "sp-06-david-suzuki": "David Suzuki interview"}
 EXPOSED = {"sp-01-jane-goodall", "sp-07-noam-chomsky"}
 NOTE = "Previously exposed during design; do not cite as evidence of performance."
+EXTRA_NOTE = "Added for the demo. Answers for this video have not been evaluated."
 QUESTIONS = {
     "ac-03-lacemaking": [
         "When does she adjust the wooden bobbins wound with silver thread?",
         "When does she hold up a piece of cream-coloured lace?",
         "When are the thread spools arranged in front of the patterned backdrop?",
-        "When does someone cut open a round cheese in floral paper?",
+        "When does she cut the threads with scissors?",
         "When does the narrator explain the price of the lace?"],
     "ac-09-origami": [
         "When does a hand first lift the golden paper off the table?",
@@ -58,6 +65,30 @@ QUESTIONS = {
         "Why does he say there is no defence against Soviet aggression?",
         "What does he say about the collapse of the Soviet Union?",
         "What does he say about the war in Iraq?"],
+    "ac-01-bmx": [
+        "When is a hand holding the handlebar visible?",
+        "When is tall corn shown close up?",
+        "When is a car shown on the road ahead?",
+        "When does the view show only the asphalt surface?",
+        "When are houses visible beyond the end of the road?"],
+    "mx-08-outreach-dashboard": [
+        "When is the Art+Feminism logo shown on screen?",
+        "When is the form to create a new program shown?",
+        "When is a calendar for picking dates visible?",
+        "What does the narrator say about meetup pages?",
+        "What does the narrator say about using a plus sign in the URL?"],
+    "sp-03-alyssa-wright": [
+        "Which open source mapping tools does she say she helps to support?",
+        "What does she say about female participation in these communities?",
+        "What does she say about using humour?",
+        "When is a caption with the speaker's name visible?",
+        "When is a question written on a card shown?"],
+    "sp-06-david-suzuki": [
+        "What does he say about the economy?",
+        "Why does he say young people are not voting?",
+        "What does he say corporations exist for?",
+        "When are crowds of marchers shown?",
+        "When is a statue wearing a mask visible?"],
 }
 
 
@@ -107,6 +138,12 @@ def main():
         fail(f"allow-listed ids missing from inputs.json: {missing}")
     if extra:
         fail(f"id(s) not in allow-list: {extra}")
+    if not EXTRA_INPUTS.exists():
+        fail(f"missing {EXTRA_INPUTS}")
+    extra_videos = load_json(EXTRA_INPUTS)["videos"]
+    if sorted(extra_videos) != sorted(EXTRA):
+        fail(f"extra demo ids {sorted(extra_videos)} differ from the extra allow-list")
+    all_videos = {**inputs_videos, **extra_videos}
     protocol = load_json(PROTOCOL)
     speech_path = ROOT / protocol["speech_reference"]
     visual_path = ROOT / protocol["visual_reference"]
@@ -125,8 +162,8 @@ def main():
 
     playback = existing_playback()
     entries = []
-    for vid in ALLOW:
-        row = inputs_videos[vid]
+    for vid in ALLOW + EXTRA:
+        row = all_videos[vid]
         meta = row["video"]
         if meta["video_id"] != vid:
             fail(f"video id mismatch for {vid}")
@@ -159,7 +196,7 @@ def main():
             "has_frames": row["inputs"]["B2"]["status"] == "indexed",
             "has_captions": indexes["B3"] is not None and row["inputs"]["B3"]["status"] == "indexed",
             "speech_status": b1["status"], "indexes": indexes,
-            "note": NOTE if vid in EXPOSED else None,
+            "note": NOTE if vid in EXPOSED else EXTRA_NOTE if vid in EXTRA else None,
             "example_questions": QUESTIONS[vid], "dataset": "team", "split": "dev"})
 
     fits_path = APP / "fits.json"

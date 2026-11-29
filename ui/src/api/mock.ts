@@ -102,7 +102,7 @@ function err(status: number, code: string, message: string, retryable: boolean) 
 
 function health(): Health {
   if (scenario !== "warming") {
-    return { state: "ready", steps: STEPS.map((name) => ({ name, done: true })), eta_s: null, default_variant: "hybrid_rrf", modal_upload_enabled: false, message: null };
+    return { state: "ready", steps: STEPS.map((name) => ({ name, done: true })), eta_s: null, default_variant: "hybrid_rrf", modal_upload_enabled: false, upload_mode: "off", message: null };
   }
   const elapsed = (Date.now() - warmStart) / 1000;
   const done = Math.min(STEPS.length, Math.floor(elapsed / 2.2));
@@ -111,7 +111,7 @@ function health(): Health {
     steps: STEPS.map((name, i) => ({ name, done: i < done })),
     eta_s: done >= STEPS.length ? null : Math.max(1, Math.round(STEPS.length * 2.2 - elapsed)),
     default_variant: "hybrid_rrf",
-    modal_upload_enabled: false,
+    modal_upload_enabled: false, upload_mode: "off",
     message: done >= STEPS.length ? null : "Loading models",
   };
 }

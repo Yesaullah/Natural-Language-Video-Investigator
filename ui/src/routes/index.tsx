@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { ClientOnly, createFileRoute } from "@tanstack/react-router";
 import { InvestigatorPage } from "@/components/InvestigatorPage";
 
 export const Route = createFileRoute("/")({
@@ -12,9 +12,17 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
+  wrapInSuspense: true,
   component: Index,
 });
 
+// LOCAL FIX (see LOCAL_CHANGES.md): the prerendered shell holds an empty Suspense boundary here.
+// The router can finish loading this route while React is still hydrating, so the boundary and the
+// empty first render must not depend on the load state (otherwise React error #418).
 function Index() {
-  return <InvestigatorPage />;
+  return (
+    <ClientOnly fallback={null}>
+      <InvestigatorPage />
+    </ClientOnly>
+  );
 }

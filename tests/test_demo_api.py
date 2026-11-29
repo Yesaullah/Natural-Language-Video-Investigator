@@ -103,7 +103,7 @@ def test_videos(client):
     r = client.get("/api/videos")
     assert r.status == 200
     items = [VideoInfo.model_validate(v) for v in r.json()]
-    assert [v.id for v in items] == IDS and len(items) == 6
+    assert [v.id for v in items] == IDS and len(items) == 10
     for v in items:
         assert v.playback_url == f"/api/media/{v.id}"
         assert v.poster_url.startswith(f"/api/frames/{v.id}/")
@@ -115,7 +115,8 @@ def test_variants(client):
     r = client.get("/api/variants")
     assert r.status == 200
     assert [(v["key"], v["default"]) for v in r.json()] == [
-        ("candidate", True), ("baseline", False), ("candidate-compact", False)]
+        ("candidate", True), ("baseline", False), ("candidate-compact", False),
+        ("candidate-complete", False), ("candidate-both", False)]
     assert sum(v["default"] for v in r.json()) == 1
 
 
@@ -272,8 +273,7 @@ def test_uploads_disabled_and_enabled(frames):
         e = err(r, 403, "uploads_disabled")
         assert e["message"] == "Live upload is disabled in this session." and e["retryable"] is False
     on = client_for(StubEngine(), frames, allow_modal=True)
-    assert on.post("/api/uploads", content=b"x").status == 501
-    assert on.get("/api/uploads/job-1").status == 501
+    err(on.get("/api/uploads/job-1"), 404, "unknown_job")  # enabled behaviour: test_demo_uploads
 
 
 def test_cors(client):

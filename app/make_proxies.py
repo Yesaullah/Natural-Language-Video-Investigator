@@ -18,7 +18,8 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "app/catalog.json"
 MEDIA = ROOT / "app/media"
 ALLOW = ["ac-03-lacemaking", "ac-09-origami", "mx-02-motion-capture",
-         "mx-09-fantasy-art", "sp-01-jane-goodall", "sp-07-noam-chomsky"]
+         "mx-09-fantasy-art", "sp-01-jane-goodall", "sp-07-noam-chomsky",
+         "ac-01-bmx", "mx-08-outreach-dashboard", "sp-03-alyssa-wright", "sp-06-david-suzuki"]
 PIXEL_BOUND = 12.0
 
 

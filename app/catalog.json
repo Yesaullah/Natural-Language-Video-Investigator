@@ -32,7 +32,7 @@
         "When does she adjust the wooden bobbins wound with silver thread?",
         "When does she hold up a piece of cream-coloured lace?",
         "When are the thread spools arranged in front of the patterned backdrop?",
-        "When does someone cut open a round cheese in floral paper?",
+        "When does she cut the threads with scissors?",
         "When does the narrator explain the price of the lace?"
       ],
       "dataset": "team",
@@ -213,6 +213,154 @@
         "Why does he say there is no defence against Soviet aggression?",
         "What does he say about the collapse of the Soviet Union?",
         "What does he say about the war in Iraq?"
+      ],
+      "dataset": "team",
+      "split": "dev"
+    },
+    {
+      "id": "ac-01-bmx",
+      "title": "Bicycle ride",
+      "duration_s": 250.054,
+      "media_path": "index/team-media/ac-01-bmx.webm",
+      "media_sha256": "71f274d39e4032295c4c2155f16b6a0d671b345fee709022b01a277a138234f1",
+      "playback_path": "app/media/ac-01-bmx.mp4",
+      "playback_sha256": "fe657dee6ff13f9e9dfd89288bb3ae25478fbae40f8cd1167b09025800483836",
+      "has_speech": false,
+      "has_frames": true,
+      "has_captions": true,
+      "speech_status": "no_speech",
+      "indexes": {
+        "B1": {
+          "path": "index/demo-extra/transcripts/ac-01-bmx",
+          "index_video_id": "ac-01-bmx"
+        },
+        "B2": {
+          "path": "index/demo-extra/indexes/ac-01-bmx/B2/9ee91bb38636b2a8e0829e41",
+          "index_video_id": "ac-01-bmx"
+        },
+        "B3": {
+          "path": "index/demo-extra/indexes/ac-01-bmx/B3/767f6c1109a5ae64a5f0f8d4",
+          "index_video_id": "ac-01-bmx"
+        }
+      },
+      "note": "Added for the demo. Answers for this video have not been evaluated.",
+      "example_questions": [
+        "When is a hand holding the handlebar visible?",
+        "When is tall corn shown close up?",
+        "When is a car shown on the road ahead?",
+        "When does the view show only the asphalt surface?",
+        "When are houses visible beyond the end of the road?"
+      ],
+      "dataset": "team",
+      "split": "dev"
+    },
+    {
+      "id": "mx-08-outreach-dashboard",
+      "title": "Outreach Dashboard tutorial",
+      "duration_s": 258.0,
+      "media_path": "index/team-media/mx-08-outreach-dashboard.webm",
+      "media_sha256": "875668ba78a771352e9dc46bf5312771a738672d703084683c9baacf4b41d61d",
+      "playback_path": "app/media/mx-08-outreach-dashboard.mp4",
+      "playback_sha256": "813a0d0740b6dafc2d28cb18570cc923362b5dfb13e08ad54e58bbe6bb9eff7a",
+      "has_speech": true,
+      "has_frames": true,
+      "has_captions": true,
+      "speech_status": "speech",
+      "indexes": {
+        "B1": {
+          "path": "index/demo-extra/transcripts/mx-08-outreach-dashboard",
+          "index_video_id": "mx-08-outreach-dashboard"
+        },
+        "B2": {
+          "path": "index/demo-extra/indexes/mx-08-outreach-dashboard/B2/ccceefecbffb4e0a11d3ab35",
+          "index_video_id": "mx-08-outreach-dashboard"
+        },
+        "B3": {
+          "path": "index/demo-extra/indexes/mx-08-outreach-dashboard/B3/a2b6120f77bb9ecaf3d85fa2",
+          "index_video_id": "mx-08-outreach-dashboard"
+        }
+      },
+      "note": "Added for the demo. Answers for this video have not been evaluated.",
+      "example_questions": [
+        "When is the Art+Feminism logo shown on screen?",
+        "When is the form to create a new program shown?",
+        "When is a calendar for picking dates visible?",
+        "What does the narrator say about meetup pages?",
+        "What does the narrator say about using a plus sign in the URL?"
+      ],
+      "dataset": "team",
+      "split": "dev"
+    },
+    {
+      "id": "sp-03-alyssa-wright",
+      "title": "Alyssa Wright interview",
+      "duration_s": 251.453,
+      "media_path": "index/demo-extra/media/sp-03-alyssa-wright.mkv",
+      "media_sha256": "42b4e1ce84ebf6bc98ddfbe24b10f25a3113e1cd2c0bf444fe2eaae9387204f0",
+      "playback_path": "app/media/sp-03-alyssa-wright.mp4",
+      "playback_sha256": "32a01d0c472595306f50fe0b9a98ad7133eb545964174ef8e072884c107e7a92",
+      "has_speech": true,
+      "has_frames": true,
+      "has_captions": true,
+      "speech_status": "speech",
+      "indexes": {
+        "B1": {
+          "path": "index/demo-extra/transcripts/sp-03-alyssa-wright",
+          "index_video_id": "sp-03-alyssa-wright"
+        },
+        "B2": {
+          "path": "index/demo-extra/indexes/sp-03-alyssa-wright/B2/cf39200cdd17cd1b12335526",
+          "index_video_id": "sp-03-alyssa-wright"
+        },
+        "B3": {
+          "path": "index/demo-extra/indexes/sp-03-alyssa-wright/B3/269dec6530a8b523d8bea11f",
+          "index_video_id": "sp-03-alyssa-wright"
+        }
+      },
+      "note": "Added for the demo. Answers for this video have not been evaluated.",
+      "example_questions": [
+        "Which open source mapping tools does she say she helps to support?",
+        "What does she say about female participation in these communities?",
+        "What does she say about using humour?",
+        "When is a caption with the speaker's name visible?",
+        "When is a question written on a card shown?"
+      ],
+      "dataset": "team",
+      "split": "dev"
+    },
+    {
+      "id": "sp-06-david-suzuki",
+      "title": "David Suzuki interview",
+      "duration_s": 184.601,
+      "media_path": "index/team-media/sp-06-david-suzuki.webm",
+      "media_sha256": "0ca726fb1b8c159e09011f0a7eca953e906d1a3319070f9bdff0a563ed68d652",
+      "playback_path": "app/media/sp-06-david-suzuki.mp4",
+      "playback_sha256": "98e781dc3b237a6713f56c1d9a87d8e66b330475519f4442d5a664c287775418",
+      "has_speech": true,
+      "has_frames": true,
+      "has_captions": true,
+      "speech_status": "speech",
+      "indexes": {
+        "B1": {
+          "path": "index/demo-extra/transcripts/sp-06-david-suzuki",
+          "index_video_id": "sp-06-david-suzuki"
+        },
+        "B2": {
+          "path": "index/demo-extra/indexes/sp-06-david-suzuki/B2/1ebdc6155ee44f774feb593a",
+          "index_video_id": "sp-06-david-suzuki"
+        },
+        "B3": {
+          "path": "index/demo-extra/indexes/sp-06-david-suzuki/B3/2bc6b8a19b9d0f52e7cb747b",
+          "index_video_id": "sp-06-david-suzuki"
+        }
+      },
+      "note": "Added for the demo. Answers for this video have not been evaluated.",
+      "example_questions": [
+        "What does he say about the economy?",
+        "Why does he say young people are not voting?",
+        "What does he say corporations exist for?",
+        "When are crowds of marchers shown?",
+        "When is a statue wearing a mask visible?"
       ],
       "dataset": "team",
       "split": "dev"

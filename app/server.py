@@ -9,16 +9,20 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, Request
+from fastapi.concurrency import run_in_threadpool
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.datastructures import UploadFile
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.dto import to_response
 from app.dto_models import (ErrorResponse, Health, HealthStep, SearchRequest, SearchResponse,
                             UploadJob, VariantInfo, VideoInfo)
 from app.media import FrameStore, range_response
+from app.uploads import (MAX_BYTES, UploadError, UploadManager, local_indexer, modal_indexer,
+                         upload_mode as choose_upload_mode)
 from app.variants import UnknownVariant, default_variant, get_variant, list_variants
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -26,6 +30,8 @@ CATALOG = ROOT / "app" / "catalog.json"
 DEFAULT_STATIC = ROOT / "ui" / "dist"
 CORS_ORIGINS = ["http://localhost:5173", "http://127.0.0.1:5173"]
 NO_STORE_PATHS = {"/api/search", "/api/health"}
+LOCAL_HOSTS = {"127.0.0.1", "localhost", "[::1]"}
+UPLOAD_HEADER = "x-demo-upload"  # a custom header, so other web pages cannot post without a preflight
 log = logging.getLogger("demo.server")
 ERR = {"model": ErrorResponse}
 
@@ -84,14 +90,14 @@ class SPAStaticFiles(StaticFiles):
         return response
 
 
-def create_app(engine=None, catalog=None, frames=None, static_dir=None, allow_modal=None) -> FastAPI:
+def create_app(engine=None, catalog=None, frames=None, static_dir=None, allow_modal=None,
+               uploads=None) -> FastAPI:
     if catalog is None:
         catalog = json.loads(CATALOG.read_bytes())
     videos = catalog["videos"] if isinstance(catalog, dict) else list(catalog)
     entries = {v["id"]: v for v in videos}
     frame_store = frames if frames is not None else FrameStore(videos)
-    if allow_modal is None:
-        allow_modal = os.environ.get("DEMO_ALLOW_MODAL") == "1"
+    mode = choose_upload_mode(allow_modal)
     static_path = Path(static_dir) if static_dir is not None else DEFAULT_STATIC
 
     @asynccontextmanager
@@ -101,14 +107,20 @@ def create_app(engine=None, catalog=None, frames=None, static_dir=None, allow_mo
 
             real = Engine()
             app.state.engine = real
-            threading.Thread(target=real.warm, name="engine-warm", daemon=True).start()
+
+            def warm():
+                real.warm()
+                if mode != "off" and real.state == "ready":
+                    manager().load_saved()  # after warm-up, so a broken upload cannot stop the demo
+
+            threading.Thread(target=warm, name="engine-warm", daemon=True).start()
         yield
 
     app = FastAPI(title="Natural-Language Video Investigator demo", lifespan=lifespan,
                   separate_input_output_schemas=False)
     app.state.engine = engine
     app.add_middleware(CORSMiddleware, allow_origins=CORS_ORIGINS, allow_methods=["GET", "HEAD", "POST"],
-                       allow_headers=["Content-Type", "Range"],
+                       allow_headers=["Content-Type", "Range", "X-Demo-Upload"],
                        expose_headers=["Content-Range", "Accept-Ranges", "Content-Length"])
     app.add_middleware(NoStoreMiddleware)
 
@@ -151,6 +163,28 @@ def create_app(engine=None, catalog=None, frames=None, static_dir=None, allow_mo
             return ""
         return f"/api/frames/{video_id}/{fid}"
 
+    def register(entry: dict) -> None:
+        current_engine().add_video(entry)
+        frame_store.register(entry)  # frames first, so a listed video always has a poster
+        entries[entry["id"]] = entry
+
+    created = [uploads] if uploads is not None else []
+    manager_lock = threading.Lock()
+
+    def index_upload(*job):
+        eng = current_engine()
+        build = (local_indexer(eng.fits, lambda: eng.encoders) if mode == "local"
+                 else modal_indexer(eng.fits))
+        return build(*job)
+
+    def manager() -> UploadManager:
+        with manager_lock:
+            if not created:
+                created.append(UploadManager(register, index_upload))
+            return created[0]
+
+    app.state.register_video = register
+
     def video_info(entry: dict) -> VideoInfo:
         vid = entry["id"]
         return VideoInfo(
@@ -174,11 +208,11 @@ def create_app(engine=None, catalog=None, frames=None, static_dir=None, allow_mo
                 log.error("engine failed to start: %s", getattr(eng, "error", None))
                 message = "The search engine failed to start. Check the server console for details."
         return Health(state=state, steps=steps, eta_s=None, default_variant=default_variant().key,
-                      modal_upload_enabled=bool(allow_modal), message=message)
+                      modal_upload_enabled=mode == "modal", upload_mode=mode, message=message)
 
     @app.get("/api/videos", response_model=list[VideoInfo], operation_id="listVideos")
     def list_videos():
-        return [video_info(e) for e in entries.values()]
+        return [video_info(e) for e in list(entries.values())]
 
     @app.get("/api/variants", response_model=list[VariantInfo], operation_id="listVariants")
     def variants():
@@ -235,19 +269,53 @@ def create_app(engine=None, catalog=None, frames=None, static_dir=None, allow_mo
             return _error(404, "unknown_frame", "That frame does not exist.")
         return range_response(path, request, "image/jpeg")
 
-    def uploads_unavailable():
-        if not allow_modal:
-            return _error(403, "uploads_disabled", "Live upload is disabled in this session.")
-        return _error(501, "not_implemented", "Live upload is not implemented yet.")
+    def uploads_disabled():
+        return _error(403, "uploads_disabled", "Live upload is disabled in this session.")
+
+    def job_response(job):
+        entry = job.get("entry")
+        return UploadJob(job_id=job["job_id"], state=job["state"], progress=job["progress"],
+                         message=job["message"], video=video_info(entry) if entry else None)
 
     @app.post("/api/uploads", status_code=202, response_model=UploadJob, operation_id="createUpload",
-              responses={403: ERR, 422: ERR})
-    def create_upload():
-        return uploads_unavailable()
+              responses={403: ERR, 409: ERR, 422: ERR, 503: ERR})
+    async def create_upload(request: Request):
+        if mode == "off":
+            return uploads_disabled()
+        if request.url.hostname not in LOCAL_HOSTS and f"[{request.url.hostname}]" not in LOCAL_HOSTS:
+            return _error(403, "uploads_disabled", "Uploads are accepted from this computer only.")
+        if request.headers.get(UPLOAD_HEADER) != "1":
+            return _error(422, "invalid_request", "The request was not valid.")
+        length = request.headers.get("content-length", "")
+        if not length.isdigit() or int(length) > MAX_BYTES + (1 << 20):
+            return _error(422, "file_too_large",
+                          f"The file is larger than {MAX_BYTES // 1024 ** 2} MB.")
+        eng = current_engine()
+        if eng is None or eng.state != "ready":
+            return _error(503, "engine_not_ready",
+                          "The search engine is still starting up. Try again in a few seconds.", True)
+        try:
+            async with request.form(max_files=1, max_fields=0) as form:
+                part = form.get("file")
+                if not isinstance(part, UploadFile):
+                    return _error(422, "invalid_request", "Choose one video file to upload.")
+                job = await run_in_threadpool(manager().create, part.filename, part.file)
+        except UploadError as error:
+            status = 409 if error.code == "upload_busy" else 422
+            return _error(status, error.code, error.message, status == 409)
+        except StarletteHTTPException:
+            return _error(422, "invalid_request", "Choose one video file to upload.")
+        return job_response(job)
 
-    @app.get("/api/uploads/{job_id}", response_model=UploadJob, operation_id="getUpload", responses={404: ERR})
+    @app.get("/api/uploads/{job_id}", response_model=UploadJob, operation_id="getUpload",
+             responses={403: ERR, 404: ERR})
     def get_upload(job_id: str):
-        return uploads_unavailable()
+        if mode == "off":
+            return uploads_disabled()
+        job = manager().status(job_id)
+        if job is None:
+            return _error(404, "unknown_job", "That upload does not exist.")
+        return job_response(job)
 
     # ---- static UI last, so /api routes win
     if static_path.is_dir():

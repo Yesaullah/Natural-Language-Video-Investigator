@@ -102,7 +102,9 @@ def build() -> dict:
         }},
         "/api/uploads": {"post": {
             "operationId": "createUpload", "summary": "Upload a clip for indexing",
-            "x-status": "planned, disabled by default",
+            "description": "Off unless the server was started with uploads enabled.",
+            "parameters": [{"name": "X-Demo-Upload", "in": "header", "required": True,
+                            "schema": {"type": "string", "const": "1"}}],
             "requestBody": {"required": True, "content": {"multipart/form-data": {"schema": {
                 "type": "object", "required": ["file"],
                 "properties": {"file": {"type": "string", "format": "binary"}},
@@ -110,15 +112,17 @@ def build() -> dict:
             "responses": {
                 "202": {"description": "Job accepted", "content": json_content(ref("UploadJob"))},
                 "403": err("Uploads disabled (code uploads_disabled)"),
-                "422": err("Unsupported or too large file"),
+                "409": err("Another upload is running (code upload_busy)"),
+                "422": err("Unsupported, reserved or too large file"),
+                "503": err("Engine not ready"),
             },
         }},
         "/api/uploads/{job_id}": {"get": {
             "operationId": "getUpload", "summary": "Upload job status",
-            "x-status": "planned, disabled by default",
             "parameters": [{"name": "job_id", "in": "path", "required": True, "schema": {"type": "string"}}],
             "responses": {
                 "200": {"description": "Job state", "content": json_content(ref("UploadJob"))},
+                "403": err("Uploads disabled (code uploads_disabled)"),
                 "404": err("Unknown job"),
             },
         }},

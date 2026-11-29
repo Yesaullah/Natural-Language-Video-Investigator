@@ -7,8 +7,10 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG = json.loads((ROOT / "app/catalog.json").read_text(encoding="utf-8"))
 FITS = json.loads((ROOT / "app/fits.json").read_text(encoding="utf-8"))
 VIDEOS = {v["id"]: v for v in CATALOG["videos"]}
-ALLOW = ["ac-03-lacemaking", "ac-09-origami", "mx-02-motion-capture",
-         "mx-09-fantasy-art", "sp-01-jane-goodall", "sp-07-noam-chomsky"]
+ORIGINAL = ["ac-03-lacemaking", "ac-09-origami", "mx-02-motion-capture",
+            "mx-09-fantasy-art", "sp-01-jane-goodall", "sp-07-noam-chomsky"]
+EXTRA = ["ac-01-bmx", "mx-08-outreach-dashboard", "sp-03-alyssa-wright", "sp-06-david-suzuki"]
+ALLOW = ORIGINAL + EXTRA
 NOTE = "Previously exposed during design; do not cite as evidence of performance."
 
 
@@ -60,6 +62,24 @@ def test_playback_files():
         path = ROOT / entry["playback_path"]
         assert path.is_file(), path
         assert entry["playback_sha256"] == hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def test_all_videos_are_manifest_dev():
+    records = json.loads((ROOT / "data/tl/manifest.json").read_text(encoding="utf-8"))["records"]
+    splits = {row["video_id"]: row["split"] for row in records}
+    assert {splits[vid] for vid in VIDEOS} == {"dev"}
+
+
+def test_extra_videos():
+    for vid in EXTRA:
+        entry = VIDEOS[vid]
+        assert entry["has_frames"] and entry["has_captions"]
+        assert entry["note"].startswith("Added for the demo.")
+        for item in entry["indexes"].values():
+            assert item["path"].startswith("index/demo-extra/"), (vid, item["path"])
+    for vid in ORIGINAL:
+        for item in VIDEOS[vid]["indexes"].values():
+            assert item is None or not item["path"].startswith("index/demo-extra/")
 
 
 def test_fits():

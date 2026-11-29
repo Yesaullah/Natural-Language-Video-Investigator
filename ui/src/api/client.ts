@@ -1,5 +1,5 @@
 // The only module that talks to the API. Mock vs real is decided here; nothing else changes.
-import type { Health, SearchRequest, SearchResponse, Variant, VideoInfo } from "./types";
+import type { Health, SearchRequest, SearchResponse, UploadJob, Variant, VideoInfo } from "./types";
 import { mockFetch, mockMediaUrl } from "./mock";
 
 const env = import.meta.env;
@@ -23,6 +23,7 @@ function isAbort(e: unknown) {
 }
 
 async function request<T>(method: "GET" | "POST", path: string, body?: unknown, signal?: AbortSignal): Promise<T> {
+  const form = typeof FormData !== "undefined" && body instanceof FormData;
   let status: number;
   let json: unknown;
   try {
@@ -30,7 +31,11 @@ async function request<T>(method: "GET" | "POST", path: string, body?: unknown, 
       ({ status, json } = await mockFetch(method, path, body, signal));
     } else {
       const init: RequestInit = { method, signal: signal ?? null };
-      if (body !== undefined) {
+      if (form) {
+        // The custom header is required by the server; the browser sets the multipart boundary.
+        init.headers = { "X-Demo-Upload": "1" };
+        init.body = body as FormData;
+      } else if (body !== undefined) {
         init.headers = { "Content-Type": "application/json" };
         init.body = JSON.stringify(body);
       }
@@ -71,6 +76,12 @@ export const api = {
     (await request<Array<Partial<VideoInfo> & { id: string }>>("GET", "/api/videos", undefined, signal)).map(normalizeVideo),
   getVariants: (signal?: AbortSignal) => request<Variant[]>("GET", "/api/variants", undefined, signal),
   search: (body: SearchRequest, signal?: AbortSignal) => request<SearchResponse>("POST", "/api/search", body, signal),
+  createUpload: (file: File) => {
+    const body = new FormData();
+    body.append("file", file);
+    return request<UploadJob>("POST", "/api/uploads", body);
+  },
+  getUpload: (jobId: string) => request<UploadJob>("GET", `/api/uploads/${encodeURIComponent(jobId)}`),
 };
 
 /** Resolve a media/frame URL from an API response into something the browser can load. */

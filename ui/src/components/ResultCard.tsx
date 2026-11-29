@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 
 const MATCHED: Record<Result["matched_on"], string> = { speech: "Matched on speech", frames: "Matched on frames", both: "Matched on both" };
 
-export function ResultCard({ result, video, queryKey, index }: { result: Result; video: VideoInfo; queryKey: string; index: number }) {
+export function ResultCard({ result, video, queryKey, index, repeats = null }: { result: Result; video: VideoInfo; queryKey: string; index: number; repeats?: number | null }) {
   const player = usePlayer();
   const key = `${queryKey}#${result.rank}`;
   const active = player.moment?.key === key;
@@ -37,6 +37,9 @@ export function ResultCard({ result, video, queryKey, index }: { result: Result;
         <span className="ml-auto"><ConfidenceBadge band={result.band} label={result.band_label} /></span>
       </header>
       <div className="mt-3"><StrengthBar band={result.band} value={result.relative_strength} /></div>
+      {repeats != null && (
+        <p className="mt-3 text-xs text-muted-foreground">Mostly the same moment as #{repeats}: their times overlap by more than 80% of the shorter one.</p>
+      )}
 
       <div className={cn("mt-4 grid gap-5", thumb && "md:grid-cols-[220px_minmax(0,1fr)]")}>
         {thumb && result.frame && (

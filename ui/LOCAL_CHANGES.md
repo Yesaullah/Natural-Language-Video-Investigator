@@ -18,10 +18,13 @@ Re-apply these after every Lovable pull. Everything else under `ui/` is Lovable'
 3b. `src/routes/__root.tsx`: added `{ rel: "icon", href: "/favicon.svg", type: "image/svg+xml" }`
     to `head().links`. Why: avoids a /favicon.ico 404 in the console.
 3c. `public/favicon.svg` (new, 285 bytes): the icon referenced above.
-3d. Hydration error (React #418, "HTML") on first load: NOT fixed. Cause not trivial
-    (static SPA shell vs client render); the app recovers by client rendering and works.
-    Tried `suppressHydrationWarning` on `<body>` (html already had it): no effect, reverted.
-    Candidate for a Lovable follow-up (render the root client-only).
+3d. `src/routes/index.tsx` (fixed 2026-11-29): `wrapInSuspense: true` on the `/` route and
+    the page rendered inside `<ClientOnly>`. Why: React error #418 on every production load.
+    The prerendered SPA shell holds an empty Suspense boundary for the route, and the router
+    can finish loading the route while React is still hydrating, which swaps the page in
+    without that boundary. `ssr: false` does not work here (the build drops it from the client
+    bundle). Checked in headless Edge on the built app (3 loads, no React error; the old
+    build showed it). `npm run dev` never showed the error. No automated test covers this.
 3e. `src/components/InvestigatorPage.tsx` (~line 325): the warning banner shows `data.notice`
     as body text only when it differs from `route.note` (the real API sends the same
     sentence in both, which rendered twice).
@@ -33,6 +36,14 @@ Re-apply these after every Lovable pull. Everything else under `ui/` is Lovable'
 3h. `src/components/Player.tsx` (~line 204): empty player is a 120px strip; it becomes the
     16:9 box once a moment is loaded. Keeps the first result's Play button above the fold at
     1280x800.
+3i. Upload (2026-11-28): new `src/components/UploadTile.tsx` and
+    `src/test/upload-tile.test.tsx`; `createUpload`/`getUpload` and multipart handling in
+    `src/api/client.ts`; `UploadMode`, `UploadJob` and `Health.upload_mode` in
+    `src/api/types.ts`; `upload_mode: "off"` in `src/api/mock.ts`; the disabled "coming soon"
+    tile removed from `src/components/VideoPicker.tsx`.
+3j. Repeated moments (2026-11-29): new `src/lib/overlap.ts` and `src/test/overlap.test.ts`;
+    `ResultCard` says when a result's times mostly repeat a higher result (more than 80% of
+    the shorter one, the rule in `app/variants.py`). Display only; results are unchanged.
 Checked and not a defect: the Developer menu is one Radix menu (earlier "duplicate" was my
 selector matching `menu` and `menuitemradio`).
 Note: the static server sends no Cache-Control for index.html, so a browser can keep an old

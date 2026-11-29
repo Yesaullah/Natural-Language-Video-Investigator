@@ -7,7 +7,17 @@ export interface Health {
   eta_s: number | null;
   default_variant: string;
   modal_upload_enabled: boolean;
+  upload_mode?: UploadMode;
   message: string | null;
+}
+
+export type UploadMode = "off" | "modal" | "local";
+export interface UploadJob {
+  job_id: string;
+  state: "queued" | "running" | "ready" | "failed";
+  progress: number;
+  message: string | null;
+  video: VideoInfo | null;
 }
 
 export interface VideoInfo {
