@@ -1,0 +1,133 @@
+{
+ "source": "index/team-final-dev/paired-report.json",
+ "source_sha256": "b6bf979851d06afe2b1a13a0e25e6636aa331faf0d458c641d9645baec19f59a",
+ "threshold": 0.9908270025851997,
+ "split": "dev",
+ "note": "Question types come from the dev labels. The router has no temporal route.",
+ "by_type": {
+  "mixed": {
+   "baseline": {
+    "rows": 2,
+    "raw_hits": 1,
+    "accepted_hits": 0,
+    "false_answers_raw": 0,
+    "false_answers_at_threshold": 0,
+    "false_abstentions_at_threshold": 1,
+    "routes": {
+     "visual": 2
+    }
+   },
+   "candidate": {
+    "rows": 2,
+    "raw_hits": 1,
+    "accepted_hits": 0,
+    "false_answers_raw": 0,
+    "false_answers_at_threshold": 0,
+    "false_abstentions_at_threshold": 1,
+    "routes": {
+     "visual": 2
+    }
+   }
+  },
+  "spoken": {
+   "baseline": {
+    "rows": 11,
+    "raw_hits": 1,
+    "accepted_hits": 0,
+    "false_answers_raw": 0,
+    "false_answers_at_threshold": 0,
+    "false_abstentions_at_threshold": 11,
+    "routes": {
+     "spoken": 11
+    }
+   },
+   "candidate": {
+    "rows": 11,
+    "raw_hits": 4,
+    "accepted_hits": 0,
+    "false_answers_raw": 0,
+    "false_answers_at_threshold": 0,
+    "false_abstentions_at_threshold": 11,
+    "routes": {
+     "spoken": 11
+    }
+   }
+  },
+  "temporal": {
+   "baseline": {
+    "rows": 7,
+    "raw_hits": 2,
+    "accepted_hits": 1,
+    "false_answers_raw": 0,
+    "false_answers_at_threshold": 0,
+    "false_abstentions_at_threshold": 4,
+    "routes": {
+     "spoken": 1,
+     "visual": 6
+    }
+   },
+   "candidate": {
+    "rows": 7,
+    "raw_hits": 2,
+    "accepted_hits": 1,
+    "false_answers_raw": 0,
+    "false_answers_at_threshold": 0,
+    "false_abstentions_at_threshold": 4,
+    "routes": {
+     "spoken": 1,
+     "visual": 6
+    }
+   }
+  },
+  "unanswerable": {
+   "baseline": {
+    "rows": 8,
+    "raw_hits": 0,
+    "accepted_hits": 0,
+    "false_answers_raw": 8,
+    "false_answers_at_threshold": 0,
+    "false_abstentions_at_threshold": 0,
+    "routes": {
+     "spoken": 3,
+     "visual": 5
+    }
+   },
+   "candidate": {
+    "rows": 8,
+    "raw_hits": 0,
+    "accepted_hits": 0,
+    "false_answers_raw": 8,
+    "false_answers_at_threshold": 0,
+    "false_abstentions_at_threshold": 0,
+    "routes": {
+     "spoken": 3,
+     "visual": 5
+    }
+   }
+  },
+  "visual": {
+   "baseline": {
+    "rows": 4,
+    "raw_hits": 2,
+    "accepted_hits": 1,
+    "false_answers_raw": 0,
+    "false_answers_at_threshold": 0,
+    "false_abstentions_at_threshold": 2,
+    "routes": {
+     "visual": 4
+    }
+   },
+   "candidate": {
+    "rows": 4,
+    "raw_hits": 2,
+    "accepted_hits": 1,
+    "false_answers_raw": 0,
+    "false_answers_at_threshold": 0,
+    "false_abstentions_at_threshold": 2,
+    "routes": {
+     "visual": 4
+    }
+   }
+  }
+ }
+}

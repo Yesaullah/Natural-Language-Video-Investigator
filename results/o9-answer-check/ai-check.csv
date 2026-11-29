@@ -1,0 +1,33 @@
+set,video,number,question,used_for_design,route,start_s,end_s,band,verdict,evidence
+original,ac-03-lacemaking,1,When does she adjust the wooden bobbins wound with silver thread?,no,visual,126.0,134.0,possible,partly correct,"Pins at 126-128; bobbins move only about 129-130, hand at 134, static 131-133. Sustained bobbin work about 135-246. Thread looks white."
+original,ac-03-lacemaking,2,When does she hold up a piece of cream-coloured lace?,no,visual,330.0,338.0,possible,correct,Cream-coloured lace held up at 333-335 and 338.
+original,ac-03-lacemaking,3,When are the thread spools arranged in front of the patterned backdrop?,no,visual,32.0,40.0,weak,wrong,Window shows pin work and bobbins. Arranged shot about 9-14 and 131-133.
+original,ac-03-lacemaking,4,When does someone cut open a round cheese in floral paper?,no,visual,51.0,59.0,possible,false confident,No cheese in the sampled frames; it is a floral lace pillow. Replaced.
+original,ac-03-lacemaking,5,When does the narrator explain the price of the lace?,no,visual,339.0,347.0,weak,correctly weak,"No speech about price; the on-screen card gives the time to make the piece, no price."
+original,ac-09-origami,1,When does a hand first lift the golden paper off the table?,no,visual,0.0,8.0,weak,correct,"Hands at 3 s, paper flipped between 5 and 6 s."
+original,ac-09-origami,2,When is the paper folded into a triangle?,no,visual,61.03,69.03,weak,wrong,Triangle folds about 36-57; window shows a creased square opening and collapsing.
+original,ac-09-origami,3,When is a crease pressed along the diagonal?,no,visual,61.03,69.03,weak,wrong,No diagonal crease in the window; about 36-42 and 72-78.
+original,ac-09-origami,4,When is the finished model shaped into a small bird?,no,visual,307.01,315.01,weak,partly correct,"Bird shape appears 311-315; head fold about 321-325, finished crane about 327-335."
+original,ac-09-origami,5,When does he stir a cup of tea?,no,visual,269.01,277.01,weak,correctly weak,No tea in the sampled frames.
+original,mx-02-motion-capture,1,What does the narrator say about downloading the add-on?,no,spoken,73.57,76.01,weak,wrong,Window says only 'Make sure to be in the add-on.' Answer at 30.3-44.5.
+original,mx-02-motion-capture,2,Where does the narrator say the data gets sent to the armature?,no,mixed,36.01,44.01,weak,wrong,Window is download talk. Answer at 145.5-156.2.
+original,mx-02-motion-capture,3,When does the node tree appear on screen?,no,visual,94.01,102.01,possible,wrong,Window shows add-on preferences only; the node editor first appears at 130 s.
+original,mx-02-motion-capture,4,When does he open the mocap layout and explain the node structure?,no,spoken,125.4,133.88,possible,correct,Window opens the layout and explains the nodes.
+original,mx-02-motion-capture,5,What does the narrator say about exporting to Unity?,no,spoken,175.11,187.09,weak,correctly weak,No Unity in the transcript.
+original,mx-09-fantasy-art,1,Who does he thank for the ideas behind this method?,no,spoken,48.99,54.01,possible,partly correct,Window starts 'He wrote a medium.com article'; the name Paul Del Senor is spoken just before.
+original,mx-09-fantasy-art,2,What does he say the prompt formula should depict?,no,spoken,62.76,71.32,weak,wrong,Answer at about 88.5-95.2.
+original,mx-09-fantasy-art,3,When does a Discord chat window appear?,no,spoken,101.49,103.81,weak,wrong,"Planned as a picture question, routed to speech. Discord is on screen from 0.5 to about 58 s and from about 186 s; window shows ChatGPT."
+original,mx-09-fantasy-art,4,When does he paste the formula into a new chat?,no,spoken,98.37,103.81,possible,partly correct,"Window has the copy step (100-103, 'let's start a new chat'); new chat at 104, pasted text at 108."
+original,mx-09-fantasy-art,5,What does he say about subscription pricing?,no,spoken,111.95,114.49,weak,correctly weak,No subscription pricing in the transcript.
+original,sp-01-jane-goodall,1,What is her second reason for hope?,yes,spoken,325.02,331.58,strong,correct,'Second reason is the resilience of nature' is inside.
+original,sp-01-jane-goodall,2,What does she compare to cracks in a brick wall?,yes,spoken,219.48,222.72,strong,partly correct,"The comparison to the problems, about 224-230, is outside the window."
+original,sp-01-jane-goodall,3,What happened when she began studying chimpanzees in 1960?,yes,spoken,20.82,31.22,strong,correct,'She broke all the rules' is inside.
+original,sp-01-jane-goodall,4,Who formed groups at universities and schools?,yes,spoken,160.78,163.76,weak,correct,'More and more adults forming groups' is inside.
+original,sp-01-jane-goodall,5,What does she say about elephants?,yes,spoken,267.28,271.52,weak,correctly weak,No elephants in the transcript.
+original,sp-07-noam-chomsky,1,What was the agreement between Gorbachev and the US about NATO?,yes,spoken,53.86,62.93,strong,partly correct,Window has only 'There had been an agreement ... between Gorbachev. the U.S.'; the substance starts about 63.
+original,sp-07-noam-chomsky,2,What did Clinton do after taking office?,yes,spoken,138.87,141.81,strong,partly correct,Ends at 'What did he do?'; the answer follows.
+original,sp-07-noam-chomsky,3,Why does he say there is no defence against Soviet aggression?,yes,spoken,41.57,44.75,strong,partly correct,"The reason, the collapse, is at 50.9, after the window."
+original,sp-07-noam-chomsky,4,What does he say about the collapse of the Soviet Union?,yes,spoken,50.9,52.56,possible,correct,The statement is inside this 1.7 s window.
+original,sp-07-noam-chomsky,5,What does he say about the war in Iraq?,yes,spoken,223.82,236.38,weak,correctly weak,"The transcript mentions Iranian missiles, not the war in Iraq."
+replacement,ac-03-lacemaking,4,When does she cut the threads with scissors?,no,visual,311.0,319.0,weak,correct,Scissors at the threads about 314-316. Chosen by the reviewer from frames already seen; baseline returns the same first window and badge.
+demo step 6 (baseline),sp-01-jane-goodall,3,What happened when she began studying chimpanzees in 1960?,yes,spoken,20.0,43.0,strong,correct,Includes 'opened a whole new window'.

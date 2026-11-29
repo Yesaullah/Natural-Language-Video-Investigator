@@ -1,0 +1,306 @@
+{
+ "arms": {
+  "A": {},
+  "B": {
+   "max_new_tokens": 128
+  },
+  "C": {
+   "max_new_tokens": 128,
+   "long_side": 672
+  },
+  "D": {
+   "max_new_tokens": 128,
+   "prompt": "These frames are consecutive moments from a video, in order. In one sentence, describe what happens: who or what is present, what they do, and what changes. Then write \"Text:\" and copy the readable on-screen words exactly as shown, such as titles, menu items and button labels. If no words are readable, write \"Text: none\". Do not guess words you cannot read."
+  },
+  "E": {
+   "max_new_tokens": 128,
+   "long_side": 672,
+   "prompt": "These frames are consecutive moments from a video, in order. In one sentence, describe what happens: who or what is present, what they do, and what changes. Then write \"Text:\" and copy the readable on-screen words exactly as shown, such as titles, menu items and button labels. If no words are readable, write \"Text: none\". Do not guess words you cannot read."
+  }
+ },
+ "summary": {
+  "A": {
+   "windows": 538,
+   "truncated": 297,
+   "truncated_by_video": {
+    "mx-02-motion-capture": [
+     76,
+     133
+    ],
+    "mx-09-fantasy-art": [
+     124,
+     234
+    ],
+    "mx-08-outreach-dashboard": [
+     97,
+     171
+    ]
+   },
+   "empty": 0,
+   "generation_s": 506.1,
+   "seconds_per_window": 0.941,
+   "peak_allocated_gib": 9.76,
+   "batch": [
+    12
+   ],
+   "median_words": 35.0,
+   "ocr_windows": 522,
+   "ocr_recall_mean": 0.079,
+   "ocr_words_found": [
+    1598,
+    46159
+   ]
+  },
+  "B": {
+   "windows": 538,
+   "truncated": 0,
+   "truncated_by_video": {
+    "mx-02-motion-capture": [
+     0,
+     133
+    ],
+    "mx-09-fantasy-art": [
+     0,
+     234
+    ],
+    "mx-08-outreach-dashboard": [
+     0,
+     171
+    ]
+   },
+   "empty": 0,
+   "generation_s": 587.5,
+   "seconds_per_window": 1.092,
+   "peak_allocated_gib": 9.77,
+   "batch": [
+    12
+   ],
+   "median_words": 37.5,
+   "ocr_windows": 522,
+   "ocr_recall_mean": 0.082,
+   "ocr_words_found": [
+    1717,
+    46159
+   ]
+  },
+  "C": {
+   "windows": 270,
+   "truncated": 0,
+   "truncated_by_video": {
+    "mx-02-motion-capture": [
+     0,
+     67
+    ],
+    "mx-09-fantasy-art": [
+     0,
+     117
+    ],
+    "mx-08-outreach-dashboard": [
+     0,
+     86
+    ]
+   },
+   "empty": 0,
+   "generation_s": 929.3,
+   "seconds_per_window": 3.343,
+   "peak_allocated_gib": 11.8,
+   "batch": [
+    6
+   ],
+   "median_words": 40.0,
+   "ocr_windows": 262,
+   "ocr_recall_mean": 0.133,
+   "ocr_words_found": [
+    1641,
+    23313
+   ]
+  },
+  "D": {
+   "windows": 538,
+   "truncated": 93,
+   "truncated_by_video": {
+    "mx-02-motion-capture": [
+     6,
+     133
+    ],
+    "mx-09-fantasy-art": [
+     4,
+     234
+    ],
+    "mx-08-outreach-dashboard": [
+     83,
+     171
+    ]
+   },
+   "empty": 0,
+   "generation_s": 815.7,
+   "seconds_per_window": 1.516,
+   "peak_allocated_gib": 9.97,
+   "batch": [
+    12
+   ],
+   "median_words": 39.0,
+   "ocr_windows": 522,
+   "ocr_recall_mean": 0.107,
+   "ocr_words_found": [
+    2526,
+    46159
+   ]
+  },
+  "E": {
+   "windows": 270,
+   "truncated": 165,
+   "truncated_by_video": {
+    "mx-02-motion-capture": [
+     15,
+     67
+    ],
+    "mx-09-fantasy-art": [
+     79,
+     117
+    ],
+    "mx-08-outreach-dashboard": [
+     71,
+     86
+    ]
+   },
+   "empty": 0,
+   "generation_s": 1345.5,
+   "seconds_per_window": 4.84,
+   "peak_allocated_gib": 11.99,
+   "batch": [
+    6
+   ],
+   "median_words": 68.0,
+   "ocr_windows": 262,
+   "ocr_recall_mean": 0.242,
+   "ocr_words_found": [
+    3562,
+    23313
+   ]
+  }
+ },
+ "a_matches_sealed_[same,stored,rerun]": {
+  "mx-02-motion-capture": [
+   133,
+   133,
+   133
+  ],
+  "mx-09-fantasy-art": [
+   234,
+   234,
+   234
+  ],
+  "mx-08-outreach-dashboard": [
+   171,
+   171,
+   171
+  ]
+ },
+ "ai_check": {
+  "A": {
+   "correct": 19,
+   "invented": 13,
+   "unverifiable": 0
+  },
+  "B": {
+   "correct": 19,
+   "invented": 14,
+   "unverifiable": 0
+  },
+  "C": {
+   "correct": 24,
+   "invented": 12,
+   "unverifiable": 0
+  },
+  "D": {
+   "correct": 14,
+   "invented": 10,
+   "unverifiable": 0
+  },
+  "E": {
+   "correct": 22,
+   "invented": 14,
+   "unverifiable": 0
+  }
+ },
+ "sample_windows": 24,
+ "rule": {
+  "failed": {
+   "B": [
+    "on-screen detail",
+    "invented text"
+   ],
+   "C": [
+    "time"
+   ],
+   "D": [
+    "truncation",
+    "on-screen detail"
+   ],
+   "E": [
+    "truncation",
+    "time",
+    "on-screen detail",
+    "invented text"
+   ]
+  },
+  "passing": [],
+  "recommended": "A"
+ },
+ "sensitivity_strict_correct": {
+  "ai_check": {
+   "A": {
+    "correct": 9,
+    "invented": 13,
+    "unverifiable": 0
+   },
+   "B": {
+    "correct": 8,
+    "invented": 14,
+    "unverifiable": 0
+   },
+   "C": {
+    "correct": 12,
+    "invented": 12,
+    "unverifiable": 0
+   },
+   "D": {
+    "correct": 5,
+    "invented": 10,
+    "unverifiable": 0
+   },
+   "E": {
+    "correct": 8,
+    "invented": 14,
+    "unverifiable": 0
+   }
+  },
+  "rule": {
+   "failed": {
+    "B": [
+     "on-screen detail",
+     "invented text"
+    ],
+    "C": [
+     "time",
+     "on-screen detail"
+    ],
+    "D": [
+     "truncation",
+     "on-screen detail"
+    ],
+    "E": [
+     "truncation",
+     "time",
+     "on-screen detail",
+     "invented text"
+    ]
+   },
+   "passing": [],
+   "recommended": "A"
+  },
+  "decides": false
+ },
+ "label": "AI check from frames, blinding weak, not the plan's two-member rating"
+}

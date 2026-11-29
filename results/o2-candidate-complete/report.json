@@ -1,0 +1,1314 @@
+{
+ "variant": "candidate-complete",
+ "iou_cutoff": 0.5,
+ "public_threshold": 0.9908270025851997,
+ "built_by": [
+  "engine",
+  "saved"
+ ],
+ "engine_candidate_matches_saved": true,
+ "inputs_sha256": {
+  "index/team-final-dev/baseline-predictions.json": "8a9531d047ea833e7783fea4713b5b3da41213cbc3a6ba5726e7cb6124cf70ea",
+  "index/team-final-dev/candidate-predictions.json": "8ef076f1abbd533d57ec0aa516654f65c0ae4bb7a76ab546ce8969e90c414126",
+  "data/tl/queries_dev.jsonl": "788255199bfe45da8a45da0317a9f8eba9a1bc3e5db52cdd378924d6f70d535a",
+  "index/public-calibration/ytcommentqa/calibration.json": "25a7a8b092027e6e1decf78670d5504ed001403f543e14689183eae813629b4e",
+  "app/variants.py": "d0c4322680aec5f02cc715ab1c6165594571ba53dc85a3b3670403e4a46fc414"
+ },
+ "summary": {
+  "baseline": {
+   "answerable": 24,
+   "unanswerable": 8,
+   "rank_one_hits": 6,
+   "mean_iou": 0.2506377587141277,
+   "top_five_hits": 6,
+   "raw": {
+    "accepted_correct_hits": 6,
+    "false_answers": 8,
+    "false_abstentions": 0
+   },
+   "public_threshold": {
+    "accepted_correct_hits": 2,
+    "false_answers": 0,
+    "false_abstentions": 18
+   },
+   "all_rank_one_window_s": {
+    "mean": 27.8125,
+    "median": 8.0,
+    "min": 5.0,
+    "max": 199.0,
+    "count": 32
+   },
+   "speech_rank_one_window_s": {
+    "mean": 50.266666666666666,
+    "median": 29.0,
+    "min": 5.0,
+    "max": 199.0,
+    "count": 15
+   }
+  },
+  "candidate": {
+   "answerable": 24,
+   "unanswerable": 8,
+   "rank_one_hits": 9,
+   "mean_iou": 0.319884452811002,
+   "top_five_hits": 14,
+   "raw": {
+    "accepted_correct_hits": 9,
+    "false_answers": 8,
+    "false_abstentions": 0
+   },
+   "public_threshold": {
+    "accepted_correct_hits": 2,
+    "false_answers": 0,
+    "false_abstentions": 18
+   },
+   "all_rank_one_window_s": {
+    "mean": 8.031562500000001,
+    "median": 8.0,
+    "min": 0.5999999999999943,
+    "max": 16.579999999999984,
+    "count": 32
+   },
+   "speech_rank_one_window_s": {
+    "mean": 8.067333333333336,
+    "median": 9.07,
+    "min": 0.5999999999999943,
+    "max": 16.579999999999984,
+    "count": 15
+   }
+  },
+  "candidate-complete": {
+   "answerable": 24,
+   "unanswerable": 8,
+   "rank_one_hits": 8,
+   "mean_iou": 0.29539467977547884,
+   "top_five_hits": 14,
+   "raw": {
+    "accepted_correct_hits": 8,
+    "false_answers": 8,
+    "false_abstentions": 0
+   },
+   "public_threshold": {
+    "accepted_correct_hits": 2,
+    "false_answers": 0,
+    "false_abstentions": 18
+   },
+   "all_rank_one_window_s": {
+    "mean": 9.465625000000001,
+    "median": 8.0,
+    "min": 4.039999999999992,
+    "max": 18.720000000000006,
+    "count": 32
+   },
+   "speech_rank_one_window_s": {
+    "mean": 11.126666666666669,
+    "median": 13.439999999999998,
+    "min": 4.039999999999992,
+    "max": 18.720000000000006,
+    "count": 15
+   }
+  }
+ },
+ "paired": {
+  "candidate": {
+   "gained": [],
+   "lost": [
+    "sp-07-noam-chomsky q01"
+   ]
+  },
+  "baseline": {
+   "gained": [
+    "mx-09-fantasy-art q02",
+    "sp-01-jane-goodall q02"
+   ],
+   "lost": []
+  }
+ },
+ "changed_rank_one": 8,
+ "rows": [
+  {
+   "video_id": "ac-03-lacemaking",
+   "qid": "q01",
+   "qtype": "visual",
+   "answerable": true,
+   "baseline": {
+    "route": "visual",
+    "window": [
+     7.0,
+     15.0
+    ],
+    "confidence": 0.9999960555598333,
+    "iou": 0.5625,
+    "hit": true
+   },
+   "candidate": {
+    "route": "visual",
+    "window": [
+     7.0,
+     15.0
+    ],
+    "confidence": 0.9999960555598333,
+    "iou": 0.5625,
+    "hit": true
+   },
+   "candidate-complete": {
+    "route": "visual",
+    "window": [
+     7.0,
+     15.0
+    ],
+    "confidence": 0.9999960555598333,
+    "iou": 0.5625,
+    "hit": true
+   },
+   "changed_from_candidate": false
+  },
+  {
+   "video_id": "ac-03-lacemaking",
+   "qid": "q02",
+   "qtype": "temporal",
+   "answerable": true,
+   "baseline": {
+    "route": "visual",
+    "window": [
+     281.0,
+     289.0
+    ],
+    "confidence": 0.9979157141064133,
+    "iou": 0.0,
+    "hit": false
+   },
+   "candidate": {
+    "route": "visual",
+    "window": [
+     281.0,
+     289.0
+    ],
+    "confidence": 0.9979157141064133,
+    "iou": 0.0,
+    "hit": false
+   },
+   "candidate-complete": {
+    "route": "visual",
+    "window": [
+     281.0,
+     289.0
+    ],
+    "confidence": 0.9979157141064133,
+    "iou": 0.0,
+    "hit": false
+   },
+   "changed_from_candidate": false
+  },
+  {
+   "video_id": "ac-03-lacemaking",
+   "qid": "q03",
+   "qtype": "temporal",
+   "answerable": true,
+   "baseline": {
+    "route": "visual",
+    "window": [
+     319.0,
+     327.0
+    ],
+    "confidence": 0.9994253712844408,
+    "iou": 0.5487804878048788,
+    "hit": true
+   },
+   "candidate": {
+    "route": "visual",
+    "window": [
+     319.0,
+     327.0
+    ],
+    "confidence": 0.9994253712844408,
+    "iou": 0.5487804878048788,
+    "hit": true
+   },
+   "candidate-complete": {
+    "route": "visual",
+    "window": [
+     319.0,
+     327.0
+    ],
+    "confidence": 0.9994253712844408,
+    "iou": 0.5487804878048788,
+    "hit": true
+   },
+   "changed_from_candidate": false
+  },
+  {
+   "video_id": "ac-03-lacemaking",
+   "qid": "q04",
+   "qtype": "temporal",
+   "answerable": true,
+   "baseline": {
+    "route": "visual",
+    "window": [
+     331.0,
+     339.0
+    ],
+    "confidence": 0.9999228041335015,
+    "iou": 0.4899999999999977,
+    "hit": false
+   },
+   "candidate": {
+    "route": "visual",
+    "window": [
+     331.0,
+     339.0
+    ],
+    "confidence": 0.9999228041335015,
+    "iou": 0.4899999999999977,
+    "hit": false
+   },
+   "candidate-complete": {
+    "route": "visual",
+    "window": [
+     331.0,
+     339.0
+    ],
+    "confidence": 0.9999228041335015,
+    "iou": 0.4899999999999977,
+    "hit": false
+   },
+   "changed_from_candidate": false
+  },
+  {
+   "video_id": "ac-03-lacemaking",
+   "qid": "q05",
+   "qtype": null,
+   "answerable": false,
+   "baseline": {
+    "route": "visual",
+    "window": [
+     338.0,
+     346.0
+    ],
+    "confidence": 0.9866867620528846,
+    "iou": null,
+    "hit": null
+   },
+   "candidate": {
+    "route": "visual",
+    "window": [
+     338.0,
+     346.0
+    ],
+    "confidence": 0.9866867620528846,
+    "iou": null,
+    "hit": null
+   },
+   "candidate-complete": {
+    "route": "visual",
+    "window": [
+     338.0,
+     346.0
+    ],
+    "confidence": 0.9866867620528846,
+    "iou": null,
+    "hit": null
+   },
+   "changed_from_candidate": false
+  },
+  {
+   "video_id": "ac-03-lacemaking",
+   "qid": "q06",
+   "qtype": null,
+   "answerable": false,
+   "baseline": {
+    "route": "visual",
+    "window": [
+     333.0,
+     341.0
+    ],
+    "confidence": 0.0009288827567007674,
+    "iou": null,
+    "hit": null
+   },
+   "candidate": {
+    "route": "visual",
+    "window": [
+     333.0,
+     341.0
+    ],
+    "confidence": 0.0009288827567007674,
+    "iou": null,
+    "hit": null
+   },
+   "candidate-complete": {
+    "route": "visual",
+    "window": [
+     333.0,
+     341.0
+    ],
+    "confidence": 0.0009288827567007674,
+    "iou": null,
+    "hit": null
+   },
+   "changed_from_candidate": false
+  },
+  {
+   "video_id": "ac-09-origami",
+   "qid": "q01",
+   "qtype": "visual",
+   "answerable": true,
+   "baseline": {
+    "route": "visual",
+    "window": [
+     61.031633,
+     69.031633
+    ],
+    "confidence": 0.9362420647296821,
+    "iou": 0.5,
+    "hit": true
+   },
+   "candidate": {
+    "route": "visual",
+    "window": [
+     61.031633,
+     69.031633
+    ],
+    "confidence": 0.9362420647296821,
+    "iou": 0.5,
+    "hit": true
+   },
+   "candidate-complete": {
+    "route": "visual",
+    "window": [
+     61.031633,
+     69.031633
+    ],
+    "confidence": 0.9362420647296821,
+    "iou": 0.5,
+    "hit": true
+   },
+   "changed_from_candidate": false
+  },
+  {
+   "video_id": "ac-09-origami",
+   "qid": "q02",
+   "qtype": "temporal",
+   "answerable": true,
+   "baseline": {
+    "route": "visual",
+    "window": [
+     61.031633,
+     69.031633
+    ],
+    "confidence": 0.03959336711654022,
+    "iou": 0.18985241258545718,
+    "hit": false
+   },
+   "candidate": {
+    "route": "visual",
+    "window": [
+     61.031633,
+     69.031633
+    ],
+    "confidence": 0.03959336711654022,
+    "iou": 0.18985241258545718,
+    "hit": false
+   },
+   "candidate-complete": {
+    "route": "visual",
+    "window": [
+     61.031633,
+     69.031633
+    ],
+    "confidence": 0.03959336711654022,
+    "iou": 0.18985241258545718,
+    "hit": false
+   },
+   "changed_from_candidate": false
+  },
+  {
+   "video_id": "ac-09-origami",
+   "qid": "q03",
+   "qtype": "temporal",
+   "answerable": true,
+   "baseline": {
+    "route": "visual",
+    "window": [
+     3.0069999999999997,
+     11.007
+    ],
+    "confidence": 0.8973113698045301,
+    "iou": 0.0,
+    "hit": false
+   },
+   "candidate": {
+    "route": "visual",
+    "window": [
+     3.0069999999999997,
+     11.007
+    ],
+    "confidence": 0.8973113698045301,
+    "iou": 0.0,
+    "hit": false
+   },
+   "candidate-complete": {
+    "route": "visual",
+    "window": [
+     3.0069999999999997,
+     11.007
+    ],
+    "confidence": 0.8973113698045301,
+    "iou": 0.0,
+    "hit": false
+   },
+   "changed_from_candidate": false
+  },
+  {
+   "video_id": "ac-09-origami",
+   "qid": "q04",
+   "qtype": "temporal",
+   "answerable": true,
+   "baseline": {
+    "route": "visual",
+    "window": [
+     323.0267,
+     331.0267
+    ],
+    "confidence": 0.8413429381979322,
+    "iou": 0.5517241379310345,
+    "hit": true
+   },
+   "candidate": {
+    "route": "visual",
+    "window": [
+     323.0267,
+     331.0267
+    ],
+    "confidence": 0.8413429381979322,
+    "iou": 0.5517241379310345,
+    "hit": true
+   },
+   "candidate-complete": {
+    "route": "visual",
+    "window": [
+     323.0267,
+     331.0267
+    ],
+    "confidence": 0.8413429381979322,
+    "iou": 0.5517241379310345,
+    "hit": true
+   },
+   "changed_from_candidate": false
+  },
+  {
+   "video_id": "ac-09-origami",
+   "qid": "q05",
+   "qtype": null,
+   "answerable": false,
+   "baseline": {
+    "route": "visual",
+    "window": [
+     323.0267,
+     331.0267
+    ],
+    "confidence": 0.1817191573000367,
+    "iou": null,
+    "hit": null
+   },
+   "candidate": {
+    "route": "visual",
+    "window": [
+     323.0267,
+     331.0267
+    ],
+    "confidence": 0.1817191573000367,
+    "iou": null,
+    "hit": null
+   },
+   "candidate-complete": {
+    "route": "visual",
+    "window": [
+     323.0267,
+     331.0267
+    ],
+    "confidence": 0.1817191573000367,
+    "iou": null,
+    "hit": null
+   },
+   "changed_from_candidate": false
+  },
+  {
+   "video_id": "ac-09-origami",
+   "qid": "q06",
+   "qtype": null,
+   "answerable": false,
+   "baseline": {
+    "route": "visual",
+    "window": [
+     327.0,
+     335.0
+    ],
+    "confidence": 0.4410274788656802,
+    "iou": null,
+    "hit": null
+   },
+   "candidate": {
+    "route": "visual",
+    "window": [
+     327.0,
+     335.0
+    ],
+    "confidence": 0.4410274788656802,
+    "iou": null,
+    "hit": null
+   },
+   "candidate-complete": {
+    "route": "visual",
+    "window": [
+     327.0,
+     335.0
+    ],
+    "confidence": 0.4410274788656802,
+    "iou": null,
+    "hit": null
+   },
+   "changed_from_candidate": false
+  },
+  {
+   "video_id": "mx-02-motion-capture",
+   "qid": "q01",
+   "qtype": "visual",
+   "answerable": true,
+   "baseline": {
+    "route": "visual",
+    "window": [
+     35.007,
+     43.007
+    ],
+    "confidence": 0.976474928931175,
+    "iou": 0.0,
+    "hit": false
+   },
+   "candidate": {
+    "route": "visual",
+    "window": [
+     35.007,
+     43.007
+    ],
+    "confidence": 0.976474928931175,
+    "iou": 0.0,
+    "hit": false
+   },
+   "candidate-complete": {
+    "route": "visual",
+    "window": [
+     35.007,
+     43.007
+    ],
+    "confidence": 0.976474928931175,
+    "iou": 0.0,
+    "hit": false
+   },
+   "changed_from_candidate": false
+  },
+  {
+   "video_id": "mx-02-motion-capture",
+   "qid": "q02",
+   "qtype": "spoken",
+   "answerable": true,
+   "baseline": {
+    "route": "spoken",
+    "window": [
+     54.0,
+     61.0
+    ],
+    "confidence": 0.6375327546549707,
+    "iou": 0.5826086956521742,
+    "hit": true
+   },
+   "candidate": {
+    "route": "spoken",
+    "window": [
+     54.03,
+     65.26
+    ],
+    "confidence": 0.639671171108017,
+    "iou": 0.9555361813426337,
+    "hit": true
+   },
+   "candidate-complete": {
+    "route": "spoken",
+    "window": [
+     46.54,
+     65.26
+    ],
+    "confidence": 0.639671171108017,
+    "iou": 0.5780590717299582,
+    "hit": true
+   },
+   "changed_from_candidate": true
+  },
+  {
+   "video_id": "mx-02-motion-capture",
+   "qid": "q03",
+   "qtype": "temporal",
+   "answerable": true,
+   "baseline": {
+    "route": "spoken",
+    "window": [
+     40.0,
+     45.0
+    ],
+    "confidence": 0.6023041502467229,
+    "iou": 0.0,
+    "hit": false
+   },
+   "candidate": {
+    "route": "spoken",
+    "window": [
+     40.01,
+     44.55
+    ],
+    "confidence": 0.6028291046209046,
+    "iou": 0.0,
+    "hit": false
+   },
+   "candidate-complete": {
+    "route": "spoken",
+    "window": [
+     30.29,
+     44.55
+    ],
+    "confidence": 0.6028291046209046,
+    "iou": 0.0,
+    "hit": false
+   },
+   "changed_from_candidate": true
+  },
+  {
+   "video_id": "mx-02-motion-capture",
+   "qid": "q04",
+   "qtype": "mixed",
+   "answerable": true,
+   "baseline": {
+    "route": "visual",
+    "window": [
+     171.007,
+     179.007
+    ],
+    "confidence": 0.9989111096506388,
+    "iou": 0.0,
+    "hit": false
+   },
+   "candidate": {
+    "route": "visual",
+    "window": [
+     171.007,
+     179.007
+    ],
+    "confidence": 0.9989111096506388,
+    "iou": 0.0,
+    "hit": false
+   },
+   "candidate-complete": {
+    "route": "visual",
+    "window": [
+     171.007,
+     179.007
+    ],
+    "confidence": 0.9989111096506388,
+    "iou": 0.0,
+    "hit": false
+   },
+   "changed_from_candidate": false
+  },
+  {
+   "video_id": "mx-02-motion-capture",
+   "qid": "q05",
+   "qtype": null,
+   "answerable": false,
+   "baseline": {
+    "route": "spoken",
+    "window": [
+     40.0,
+     45.0
+    ],
+    "confidence": 0.5685948955329204,
+    "iou": null,
+    "hit": null
+   },
+   "candidate": {
+    "route": "spoken",
+    "window": [
+     40.01,
+     44.55
+    ],
+    "confidence": 0.5693232518449006,
+    "iou": null,
+    "hit": null
+   },
+   "candidate-complete": {
+    "route": "spoken",
+    "window": [
+     30.29,
+     44.55
+    ],
+    "confidence": 0.5693232518449006,
+    "iou": null,
+    "hit": null
+   },
+   "changed_from_candidate": true
+  },
+  {
+   "video_id": "mx-02-motion-capture",
+   "qid": "q06",
+   "qtype": null,
+   "answerable": false,
+   "baseline": {
+    "route": "visual",
+    "window": [
+     128.007,
+     136.007
+    ],
+    "confidence": 0.9681079824564708,
+    "iou": null,
+    "hit": null
+   },
+   "candidate": {
+    "route": "visual",
+    "window": [
+     128.007,
+     136.007
+    ],
+    "confidence": 0.9681079824564708,
+    "iou": null,
+    "hit": null
+   },
+   "candidate-complete": {
+    "route": "visual",
+    "window": [
+     128.007,
+     136.007
+    ],
+    "confidence": 0.9681079824564708,
+    "iou": null,
+    "hit": null
+   },
+   "changed_from_candidate": false
+  },
+  {
+   "video_id": "mx-09-fantasy-art",
+   "qid": "q01",
+   "qtype": "visual",
+   "answerable": true,
+   "baseline": {
+    "route": "visual",
+    "window": [
+     161.007,
+     169.007
+    ],
+    "confidence": 0.9988082402002374,
+    "iou": 0.0,
+    "hit": false
+   },
+   "candidate": {
+    "route": "visual",
+    "window": [
+     161.007,
+     169.007
+    ],
+    "confidence": 0.9988082402002374,
+    "iou": 0.0,
+    "hit": false
+   },
+   "candidate-complete": {
+    "route": "visual",
+    "window": [
+     161.007,
+     169.007
+    ],
+    "confidence": 0.9988082402002374,
+    "iou": 0.0,
+    "hit": false
+   },
+   "changed_from_candidate": false
+  },
+  {
+   "video_id": "mx-09-fantasy-art",
+   "qid": "q02",
+   "qtype": "spoken",
+   "answerable": true,
+   "baseline": {
+    "route": "spoken",
+    "window": [
+     39.0,
+     238.0
+    ],
+    "confidence": 0.5786905004415963,
+    "iou": 0.03768844221105527,
+    "hit": false
+   },
+   "candidate": {
+    "route": "spoken",
+    "window": [
+     201.1,
+     210.11
+    ],
+    "confidence": 0.5950492119584605,
+    "iou": 0.812294182217343,
+    "hit": true
+   },
+   "candidate-complete": {
+    "route": "spoken",
+    "window": [
+     201.1,
+     210.11
+    ],
+    "confidence": 0.5950492119584605,
+    "iou": 0.812294182217343,
+    "hit": true
+   },
+   "changed_from_candidate": false
+  },
+  {
+   "video_id": "mx-09-fantasy-art",
+   "qid": "q03",
+   "qtype": "spoken",
+   "answerable": true,
+   "baseline": {
+    "route": "spoken",
+    "window": [
+     111.0,
+     137.0
+    ],
+    "confidence": 0.5901848959491093,
+    "iou": 0.3595505617977526,
+    "hit": false
+   },
+   "candidate": {
+    "route": "spoken",
+    "window": [
+     111.95,
+     114.49
+    ],
+    "confidence": 0.6248360501367365,
+    "iou": 0.2466019417475721,
+    "hit": false
+   },
+   "candidate-complete": {
+    "route": "spoken",
+    "window": [
+     110.45,
+     114.49
+    ],
+    "confidence": 0.6248360501367365,
+    "iou": 0.3922330097087372,
+    "hit": false
+   },
+   "changed_from_candidate": true
+  },
+  {
+   "video_id": "mx-09-fantasy-art",
+   "qid": "q04",
+   "qtype": "mixed",
+   "answerable": true,
+   "baseline": {
+    "route": "visual",
+    "window": [
+     301.007,
+     309.007
+    ],
+    "confidence": 0.9736209256881655,
+    "iou": 0.5760744214653643,
+    "hit": true
+   },
+   "candidate": {
+    "route": "visual",
+    "window": [
+     301.007,
+     309.007
+    ],
+    "confidence": 0.9736209256881655,
+    "iou": 0.5760744214653643,
+    "hit": true
+   },
+   "candidate-complete": {
+    "route": "visual",
+    "window": [
+     301.007,
+     309.007
+    ],
+    "confidence": 0.9736209256881655,
+    "iou": 0.5760744214653643,
+    "hit": true
+   },
+   "changed_from_candidate": false
+  },
+  {
+   "video_id": "mx-09-fantasy-art",
+   "qid": "q05",
+   "qtype": null,
+   "answerable": false,
+   "baseline": {
+    "route": "spoken",
+    "window": [
+     137.0,
+     184.0
+    ],
+    "confidence": 0.6113268575353156,
+    "iou": null,
+    "hit": null
+   },
+   "candidate": {
+    "route": "spoken",
+    "window": [
+     148.29,
+     153.29
+    ],
+    "confidence": 0.6234137281350713,
+    "iou": null,
+    "hit": null
+   },
+   "candidate-complete": {
+    "route": "spoken",
+    "window": [
+     148.29,
+     153.29
+    ],
+    "confidence": 0.6234137281350713,
+    "iou": null,
+    "hit": null
+   },
+   "changed_from_candidate": false
+  },
+  {
+   "video_id": "mx-09-fantasy-art",
+   "qid": "q06",
+   "qtype": null,
+   "answerable": false,
+   "baseline": {
+    "route": "spoken",
+    "window": [
+     183.0,
+     305.0
+    ],
+    "confidence": 0.5669035148490355,
+    "iou": null,
+    "hit": null
+   },
+   "candidate": {
+    "route": "spoken",
+    "window": [
+     271.52,
+     276.62
+    ],
+    "confidence": 0.5748686666126532,
+    "iou": null,
+    "hit": null
+   },
+   "candidate-complete": {
+    "route": "spoken",
+    "window": [
+     271.52,
+     276.62
+    ],
+    "confidence": 0.5748686666126532,
+    "iou": null,
+    "hit": null
+   },
+   "changed_from_candidate": false
+  },
+  {
+   "video_id": "sp-01-jane-goodall",
+   "qid": "q01",
+   "qtype": "spoken",
+   "answerable": true,
+   "baseline": {
+    "route": "spoken",
+    "window": [
+     20.0,
+     71.0
+    ],
+    "confidence": 0.6611545342765139,
+    "iou": 0.09803921568627451,
+    "hit": false
+   },
+   "candidate": {
+    "route": "spoken",
+    "window": [
+     43.23,
+     53.47
+    ],
+    "confidence": 0.6788778998541681,
+    "iou": 0.19342208300704763,
+    "hit": false
+   },
+   "candidate-complete": {
+    "route": "spoken",
+    "window": [
+     39.88,
+     53.47
+    ],
+    "confidence": 0.6788778998541681,
+    "iou": 0.15322580645161285,
+    "hit": false
+   },
+   "changed_from_candidate": true
+  },
+  {
+   "video_id": "sp-01-jane-goodall",
+   "qid": "q02",
+   "qtype": "spoken",
+   "answerable": true,
+   "baseline": {
+    "route": "spoken",
+    "window": [
+     43.0,
+     71.0
+    ],
+    "confidence": 0.5967125916624614,
+    "iou": 0.39285714285714285,
+    "hit": false
+   },
+   "candidate": {
+    "route": "spoken",
+    "window": [
+     60.91,
+     70.47
+    ],
+    "confidence": 0.6267276661604793,
+    "iou": 0.8690909090909092,
+    "hit": true
+   },
+   "candidate-complete": {
+    "route": "spoken",
+    "window": [
+     57.03,
+     70.47
+    ],
+    "confidence": 0.6267276661604793,
+    "iou": 0.7494631352899069,
+    "hit": true
+   },
+   "changed_from_candidate": true
+  },
+  {
+   "video_id": "sp-01-jane-goodall",
+   "qid": "q03",
+   "qtype": "spoken",
+   "answerable": true,
+   "baseline": {
+    "route": "spoken",
+    "window": [
+     20.0,
+     101.0
+    ],
+    "confidence": 0.6236977063973412,
+    "iou": 0.0,
+    "hit": false
+   },
+   "candidate": {
+    "route": "spoken",
+    "window": [
+     256.9,
+     267.02
+    ],
+    "confidence": 0.6401992931164028,
+    "iou": 0.2408930669800251,
+    "hit": false
+   },
+   "candidate-complete": {
+    "route": "spoken",
+    "window": [
+     256.9,
+     267.02
+    ],
+    "confidence": 0.6401992931164028,
+    "iou": 0.2408930669800251,
+    "hit": false
+   },
+   "changed_from_candidate": false
+  },
+  {
+   "video_id": "sp-01-jane-goodall",
+   "qid": "q04",
+   "qtype": "spoken",
+   "answerable": true,
+   "baseline": {
+    "route": "spoken",
+    "window": [
+     20.0,
+     101.0
+    ],
+    "confidence": 0.603030807979586,
+    "iou": 0.0,
+    "hit": false
+   },
+   "candidate": {
+    "route": "spoken",
+    "window": [
+     43.23,
+     56.77
+    ],
+    "confidence": 0.619000484188697,
+    "iou": 0.0,
+    "hit": false
+   },
+   "candidate-complete": {
+    "route": "spoken",
+    "window": [
+     43.23,
+     56.77
+    ],
+    "confidence": 0.619000484188697,
+    "iou": 0.0,
+    "hit": false
+   },
+   "changed_from_candidate": false
+  },
+  {
+   "video_id": "sp-07-noam-chomsky",
+   "qid": "q01",
+   "qtype": "spoken",
+   "answerable": true,
+   "baseline": {
+    "route": "spoken",
+    "window": [
+     16.0,
+     37.0
+    ],
+    "confidence": 0.6049988989684473,
+    "iou": 0.2857142857142857,
+    "hit": false
+   },
+   "candidate": {
+    "route": "spoken",
+    "window": [
+     27.64,
+     36.98
+    ],
+    "confidence": 0.6067468041954023,
+    "iou": 0.6388888888888886,
+    "hit": true
+   },
+   "candidate-complete": {
+    "route": "spoken",
+    "window": [
+     27.64,
+     41.19
+    ],
+    "confidence": 0.6067468041954023,
+    "iou": 0.44280442804428055,
+    "hit": false
+   },
+   "changed_from_candidate": true
+  },
+  {
+   "video_id": "sp-07-noam-chomsky",
+   "qid": "q02",
+   "qtype": "spoken",
+   "answerable": true,
+   "baseline": {
+    "route": "spoken",
+    "window": [
+     61.0,
+     90.0
+    ],
+    "confidence": 0.6139071258929638,
+    "iou": 0.3793103448275862,
+    "hit": false
+   },
+   "candidate": {
+    "route": "spoken",
+    "window": [
+     53.86,
+     62.93
+    ],
+    "confidence": 0.6123288113444604,
+    "iou": 0.0,
+    "hit": false
+   },
+   "candidate-complete": {
+    "route": "spoken",
+    "window": [
+     53.86,
+     62.93
+    ],
+    "confidence": 0.6123288113444604,
+    "iou": 0.0,
+    "hit": false
+   },
+   "changed_from_candidate": false
+  },
+  {
+   "video_id": "sp-07-noam-chomsky",
+   "qid": "q03",
+   "qtype": "spoken",
+   "answerable": true,
+   "baseline": {
+    "route": "spoken",
+    "window": [
+     118.0,
+     148.0
+    ],
+    "confidence": 0.643419939061819,
+    "iou": 0.23333333333333334,
+    "hit": false
+   },
+   "candidate": {
+    "route": "spoken",
+    "window": [
+     141.21,
+     141.81
+    ],
+    "confidence": 0.6400029077371205,
+    "iou": 0.0,
+    "hit": false
+   },
+   "candidate-complete": {
+    "route": "spoken",
+    "window": [
+     141.21,
+     147.83
+    ],
+    "confidence": 0.6400029077371205,
+    "iou": 0.0,
+    "hit": false
+   },
+   "changed_from_candidate": true
+  },
+  {
+   "video_id": "sp-07-noam-chomsky",
+   "qid": "q04",
+   "qtype": "spoken",
+   "answerable": true,
+   "baseline": {
+    "route": "spoken",
+    "window": [
+     233.0,
+     255.0
+    ],
+    "confidence": 0.638934788030828,
+    "iou": 0.22727272727272727,
+    "hit": false
+   },
+   "candidate": {
+    "route": "spoken",
+    "window": [
+     233.74,
+     250.32
+    ],
+    "confidence": 0.6417869080392166,
+    "iou": 0.30156815440289536,
+    "hit": false
+   },
+   "candidate-complete": {
+    "route": "spoken",
+    "window": [
+     233.74,
+     250.32
+    ],
+    "confidence": 0.6417869080392166,
+    "iou": 0.30156815440289536,
+    "hit": false
+   },
+   "changed_from_candidate": false
+  }
+ ]
+}

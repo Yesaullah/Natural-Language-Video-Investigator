@@ -1,0 +1,85 @@
+{
+ "options": {
+  "baseline": {
+   "0_single_threshold": {
+    "positives": 24,
+    "negatives": 8,
+    "raw_hits": 6,
+    "accepted_hits": 2,
+    "false_answers": 0,
+    "false_abstentions": 18
+   },
+   "1_per_source": {
+    "positives": 24,
+    "negatives": 8,
+    "raw_hits": 6,
+    "accepted_hits": 3,
+    "false_answers": 3,
+    "false_abstentions": 6
+   },
+   "2_never_abstain": {
+    "positives": 24,
+    "negatives": 8,
+    "raw_hits": 6,
+    "accepted_hits": 6,
+    "false_answers": 8,
+    "false_abstentions": 0
+   }
+  },
+  "candidate": {
+   "0_single_threshold": {
+    "positives": 24,
+    "negatives": 8,
+    "raw_hits": 9,
+    "accepted_hits": 2,
+    "false_answers": 0,
+    "false_abstentions": 18
+   },
+   "1_per_source": {
+    "positives": 24,
+    "negatives": 8,
+    "raw_hits": 9,
+    "accepted_hits": 6,
+    "false_answers": 1,
+    "false_abstentions": 6
+   },
+   "2_never_abstain": {
+    "positives": 24,
+    "negatives": 8,
+    "raw_hits": 9,
+    "accepted_hits": 9,
+    "false_answers": 8,
+    "false_abstentions": 0
+   }
+  }
+ },
+ "per_source": {
+  "baseline": {
+   "thresholds": {
+    "speech": 0.5563930428234631,
+    "frame": 0.9908270025851997
+   },
+   "public_negatives": {
+    "speech": 1,
+    "frame": 2
+   }
+  },
+  "candidate": {
+   "thresholds": {
+    "speech": 0.5840645842642851,
+    "frame": 0.9908270025851997
+   },
+   "public_negatives": {
+    "speech": 1,
+    "frame": 2
+   }
+  }
+ },
+ "choice": "2_never_abstain",
+ "sources_sha256": {
+  "index/public-calibration/ytcommentqa/calibration.json": "25a7a8b092027e6e1decf78670d5504ed001403f543e14689183eae813629b4e",
+  "index/public-calibration/ytcommentqa/verified-review.csv": "1babf3133f38d2fa2f9b8e1cbf301082dac3956366d5e2196aaa6dd62711b1c6",
+  "index/team-final-dev/paired-report.json": "b6bf979851d06afe2b1a13a0e25e6636aa331faf0d458c641d9645baec19f59a"
+ },
+ "note": "Dev counts describe the options; they do not decide the choice."
+}

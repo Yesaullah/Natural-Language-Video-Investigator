@@ -1,0 +1,157 @@
+{
+ "label": "AI review, not independent, audio not heard",
+ "o2": {
+  "new_arm": "candidate-complete",
+  "rows": [
+   {
+    "review_id": "R01",
+    "video": "mx-02-motion-capture",
+    "query": "q05",
+    "candidate": "incomplete",
+    "candidate-complete": "incomplete"
+   },
+   {
+    "review_id": "R02",
+    "video": "sp-01-jane-goodall",
+    "query": "q02",
+    "candidate-complete": "complete",
+    "candidate": "complete"
+   },
+   {
+    "review_id": "R03",
+    "video": "mx-09-fantasy-art",
+    "query": "q03",
+    "candidate": "incomplete",
+    "candidate-complete": "incomplete"
+   },
+   {
+    "review_id": "R04",
+    "video": "mx-02-motion-capture",
+    "query": "q03",
+    "candidate": "incomplete",
+    "candidate-complete": "incomplete"
+   },
+   {
+    "review_id": "R05",
+    "video": "sp-01-jane-goodall",
+    "query": "q01",
+    "candidate-complete": "incomplete",
+    "candidate": "incomplete"
+   },
+   {
+    "review_id": "R06",
+    "video": "mx-02-motion-capture",
+    "query": "q02",
+    "candidate-complete": "complete",
+    "candidate": "complete"
+   },
+   {
+    "review_id": "R07",
+    "video": "sp-07-noam-chomsky",
+    "query": "q01",
+    "candidate": "complete",
+    "candidate-complete": "complete"
+   },
+   {
+    "review_id": "R08",
+    "video": "sp-07-noam-chomsky",
+    "query": "q03",
+    "candidate": "incomplete",
+    "candidate-complete": "incomplete"
+   }
+  ],
+  "counts": {
+   "candidate": {
+    "complete": 3,
+    "incomplete": 5,
+    "uncertain": 0
+   },
+   "candidate-complete": {
+    "complete": 3,
+    "incomplete": 5,
+    "uncertain": 0
+   }
+  },
+  "complete_for_candidate_only": [],
+  "complete_for_new_arm_only": []
+ },
+ "o3": {
+  "new_arm": "candidate-both",
+  "rows": [
+   {
+    "review_id": "R01",
+    "video": "sp-01-jane-goodall",
+    "query": "q02",
+    "candidate-both": "incomplete",
+    "candidate": "complete"
+   },
+   {
+    "review_id": "R02",
+    "video": "sp-07-noam-chomsky",
+    "query": "q02",
+    "candidate-both": "incomplete",
+    "candidate": "incomplete"
+   },
+   {
+    "review_id": "R03",
+    "video": "sp-07-noam-chomsky",
+    "query": "q01",
+    "candidate": "complete",
+    "candidate-both": "incomplete"
+   },
+   {
+    "review_id": "R04",
+    "video": "sp-07-noam-chomsky",
+    "query": "q04",
+    "candidate": "complete",
+    "candidate-both": "incomplete"
+   },
+   {
+    "review_id": "R05",
+    "video": "sp-01-jane-goodall",
+    "query": "q04",
+    "candidate": "incomplete",
+    "candidate-both": "incomplete"
+   },
+   {
+    "review_id": "R06",
+    "video": "sp-01-jane-goodall",
+    "query": "q01",
+    "candidate": "incomplete",
+    "candidate-both": "incomplete"
+   },
+   {
+    "review_id": "R07",
+    "video": "mx-09-fantasy-art",
+    "query": "q06",
+    "candidate": "incomplete",
+    "candidate-both": "incomplete"
+   },
+   {
+    "review_id": "R08",
+    "video": "mx-02-motion-capture",
+    "query": "q05",
+    "candidate": "incomplete",
+    "candidate-both": "incomplete"
+   }
+  ],
+  "counts": {
+   "candidate": {
+    "complete": 3,
+    "incomplete": 5,
+    "uncertain": 0
+   },
+   "candidate-both": {
+    "complete": 0,
+    "incomplete": 8,
+    "uncertain": 0
+   }
+  },
+  "complete_for_candidate_only": [
+   "R01",
+   "R03",
+   "R04"
+  ],
+  "complete_for_new_arm_only": []
+ }
+}

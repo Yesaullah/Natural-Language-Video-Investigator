@@ -1,0 +1,1766 @@
+{
+ "searches": 60,
+ "problems": [],
+ "rows": [
+  {
+   "video_id": "ac-01-bmx",
+   "variant": "candidate",
+   "question": "When is a hand holding the handlebar visible?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     203.03,
+     211.03
+    ],
+    [
+     96.0,
+     104.0
+    ],
+    [
+     90.01,
+     98.01
+    ],
+    [
+     86.0,
+     94.0
+    ],
+    [
+     173.0,
+     181.0
+    ]
+   ],
+   "top_score": 9.397028349394544
+  },
+  {
+   "video_id": "ac-01-bmx",
+   "variant": "baseline",
+   "question": "When is a hand holding the handlebar visible?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     203.03,
+     211.03
+    ],
+    [
+     100.0,
+     101.0
+    ],
+    [
+     94.0,
+     95.0
+    ],
+    [
+     90.0,
+     91.0
+    ],
+    [
+     177.0,
+     178.0
+    ]
+   ],
+   "top_score": 9.397028349394544
+  },
+  {
+   "video_id": "ac-01-bmx",
+   "variant": "candidate-compact",
+   "question": "When is a hand holding the handlebar visible?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     203.03,
+     211.03
+    ],
+    [
+     96.0,
+     104.0
+    ],
+    [
+     90.01,
+     98.01
+    ],
+    [
+     86.0,
+     94.0
+    ],
+    [
+     173.0,
+     181.0
+    ]
+   ],
+   "top_score": 9.397028349394544
+  },
+  {
+   "video_id": "ac-01-bmx",
+   "variant": "candidate",
+   "question": "When is tall corn shown close up?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     152.03,
+     160.03
+    ],
+    [
+     126.03,
+     134.03
+    ],
+    [
+     242.05,
+     250.05
+    ],
+    [
+     121.02,
+     129.02
+    ],
+    [
+     134.01,
+     142.01
+    ]
+   ],
+   "top_score": 8.481909931734195
+  },
+  {
+   "video_id": "ac-01-bmx",
+   "variant": "baseline",
+   "question": "When is tall corn shown close up?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     152.03,
+     160.03
+    ],
+    [
+     129.0,
+     131.0
+    ],
+    [
+     249.0,
+     250.0
+    ],
+    [
+     125.0,
+     126.0
+    ],
+    [
+     138.0,
+     139.0
+    ]
+   ],
+   "top_score": 8.481909931734195
+  },
+  {
+   "video_id": "ac-01-bmx",
+   "variant": "candidate-compact",
+   "question": "When is tall corn shown close up?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     152.03,
+     160.03
+    ],
+    [
+     126.03,
+     134.03
+    ],
+    [
+     242.05,
+     250.05
+    ],
+    [
+     121.02,
+     129.02
+    ],
+    [
+     134.01,
+     142.01
+    ]
+   ],
+   "top_score": 8.481909931734195
+  },
+  {
+   "video_id": "ac-01-bmx",
+   "variant": "candidate",
+   "question": "When is a car shown on the road ahead?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     160.0,
+     168.0
+    ],
+    [
+     147.01,
+     155.01
+    ],
+    [
+     149.03,
+     157.03
+    ],
+    [
+     241.01,
+     249.01
+    ],
+    [
+     44.02,
+     52.02
+    ]
+   ],
+   "top_score": 4.134003303787238
+  },
+  {
+   "video_id": "ac-01-bmx",
+   "variant": "baseline",
+   "question": "When is a car shown on the road ahead?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     160.0,
+     168.0
+    ],
+    [
+     151.0,
+     152.0
+    ],
+    [
+     153.0,
+     154.0
+    ],
+    [
+     245.0,
+     246.0
+    ],
+    [
+     48.0,
+     50.0
+    ]
+   ],
+   "top_score": 4.134003303787238
+  },
+  {
+   "video_id": "ac-01-bmx",
+   "variant": "candidate-compact",
+   "question": "When is a car shown on the road ahead?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     160.0,
+     168.0
+    ],
+    [
+     147.01,
+     155.01
+    ],
+    [
+     149.03,
+     157.03
+    ],
+    [
+     241.01,
+     249.01
+    ],
+    [
+     44.02,
+     52.02
+    ]
+   ],
+   "top_score": 4.134003303787238
+  },
+  {
+   "video_id": "ac-01-bmx",
+   "variant": "candidate",
+   "question": "When does the view show only the asphalt surface?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     97.01,
+     105.01
+    ],
+    [
+     91.02,
+     99.02
+    ],
+    [
+     177.01,
+     185.01
+    ],
+    [
+     17.01,
+     25.01
+    ],
+    [
+     0.0,
+     8.0
+    ]
+   ],
+   "top_score": 9.185621322106078
+  },
+  {
+   "video_id": "ac-01-bmx",
+   "variant": "baseline",
+   "question": "When does the view show only the asphalt surface?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     97.01,
+     105.01
+    ],
+    [
+     95.0,
+     97.0
+    ],
+    [
+     179.0,
+     183.0
+    ],
+    [
+     21.0,
+     22.0
+    ],
+    [
+     0.0,
+     4.0
+    ]
+   ],
+   "top_score": 9.185621322106078
+  },
+  {
+   "video_id": "ac-01-bmx",
+   "variant": "candidate-compact",
+   "question": "When does the view show only the asphalt surface?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     97.01,
+     105.01
+    ],
+    [
+     91.02,
+     99.02
+    ],
+    [
+     177.01,
+     185.01
+    ],
+    [
+     17.01,
+     25.01
+    ],
+    [
+     0.0,
+     8.0
+    ]
+   ],
+   "top_score": 9.185621322106078
+  },
+  {
+   "video_id": "ac-01-bmx",
+   "variant": "candidate",
+   "question": "When are houses visible beyond the end of the road?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     239.03,
+     247.03
+    ],
+    [
+     214.01,
+     222.01
+    ],
+    [
+     210.0,
+     218.0
+    ],
+    [
+     185.02,
+     193.02
+    ],
+    [
+     217.01,
+     225.01
+    ]
+   ],
+   "top_score": 4.5552478318347704
+  },
+  {
+   "video_id": "ac-01-bmx",
+   "variant": "baseline",
+   "question": "When are houses visible beyond the end of the road?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     239.03,
+     247.03
+    ],
+    [
+     218.0,
+     219.0
+    ],
+    [
+     214.0,
+     215.0
+    ],
+    [
+     189.0,
+     190.0
+    ],
+    [
+     221.0,
+     222.0
+    ]
+   ],
+   "top_score": 4.5552478318347704
+  },
+  {
+   "video_id": "ac-01-bmx",
+   "variant": "candidate-compact",
+   "question": "When are houses visible beyond the end of the road?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     239.03,
+     247.03
+    ],
+    [
+     214.01,
+     222.01
+    ],
+    [
+     210.0,
+     218.0
+    ],
+    [
+     185.02,
+     193.02
+    ],
+    [
+     217.01,
+     225.01
+    ]
+   ],
+   "top_score": 4.5552478318347704
+  },
+  {
+   "video_id": "mx-08-outreach-dashboard",
+   "variant": "candidate",
+   "question": "When is the Art+Feminism logo shown on screen?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     38.0,
+     46.0
+    ],
+    [
+     60.0,
+     68.0
+    ],
+    [
+     250.0,
+     258.0
+    ],
+    [
+     226.0,
+     234.0
+    ],
+    [
+     111.0,
+     119.0
+    ]
+   ],
+   "top_score": 9.544885508429452
+  },
+  {
+   "video_id": "mx-08-outreach-dashboard",
+   "variant": "baseline",
+   "question": "When is the Art+Feminism logo shown on screen?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     38.0,
+     46.0
+    ],
+    [
+     61.0,
+     109.0
+    ],
+    [
+     248.0,
+     258.0
+    ],
+    [
+     216.0,
+     246.0
+    ],
+    [
+     113.0,
+     118.0
+    ]
+   ],
+   "top_score": 9.544885508429452
+  },
+  {
+   "video_id": "mx-08-outreach-dashboard",
+   "variant": "candidate-compact",
+   "question": "When is the Art+Feminism logo shown on screen?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     38.0,
+     46.0
+    ],
+    [
+     60.0,
+     68.0
+    ],
+    [
+     250.0,
+     258.0
+    ],
+    [
+     226.0,
+     234.0
+    ],
+    [
+     111.0,
+     119.0
+    ]
+   ],
+   "top_score": 9.544885508429452
+  },
+  {
+   "video_id": "mx-08-outreach-dashboard",
+   "variant": "candidate",
+   "question": "When is the form to create a new program shown?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     115.0,
+     123.0
+    ],
+    [
+     241.0,
+     249.0
+    ],
+    [
+     112.0,
+     120.0
+    ],
+    [
+     227.0,
+     235.0
+    ],
+    [
+     96.0,
+     104.0
+    ]
+   ],
+   "top_score": 9.357703421101357
+  },
+  {
+   "video_id": "mx-08-outreach-dashboard",
+   "variant": "baseline",
+   "question": "When is the form to create a new program shown?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     115.0,
+     123.0
+    ],
+    [
+     245.0,
+     246.0
+    ],
+    [
+     116.0,
+     117.0
+    ],
+    [
+     230.0,
+     233.0
+    ],
+    [
+     100.0,
+     101.0
+    ]
+   ],
+   "top_score": 9.357703421101357
+  },
+  {
+   "video_id": "mx-08-outreach-dashboard",
+   "variant": "candidate-compact",
+   "question": "When is the form to create a new program shown?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     115.0,
+     123.0
+    ],
+    [
+     241.0,
+     249.0
+    ],
+    [
+     112.0,
+     120.0
+    ],
+    [
+     227.0,
+     235.0
+    ],
+    [
+     96.0,
+     104.0
+    ]
+   ],
+   "top_score": 9.357703421101357
+  },
+  {
+   "video_id": "mx-08-outreach-dashboard",
+   "variant": "candidate",
+   "question": "When is a calendar for picking dates visible?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     185.0,
+     193.0
+    ],
+    [
+     194.0,
+     202.0
+    ],
+    [
+     188.0,
+     196.0
+    ],
+    [
+     190.0,
+     198.0
+    ],
+    [
+     40.0,
+     48.0
+    ]
+   ],
+   "top_score": 3.2265574441354925
+  },
+  {
+   "video_id": "mx-08-outreach-dashboard",
+   "variant": "baseline",
+   "question": "When is a calendar for picking dates visible?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     185.0,
+     193.0
+    ],
+    [
+     198.0,
+     199.0
+    ],
+    [
+     189.0,
+     193.0
+    ],
+    [
+     194.0,
+     195.0
+    ],
+    [
+     44.0,
+     45.0
+    ]
+   ],
+   "top_score": 3.2265574441354925
+  },
+  {
+   "video_id": "mx-08-outreach-dashboard",
+   "variant": "candidate-compact",
+   "question": "When is a calendar for picking dates visible?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     185.0,
+     193.0
+    ],
+    [
+     194.0,
+     202.0
+    ],
+    [
+     188.0,
+     196.0
+    ],
+    [
+     190.0,
+     198.0
+    ],
+    [
+     40.0,
+     48.0
+    ]
+   ],
+   "top_score": 3.2265574441354925
+  },
+  {
+   "video_id": "mx-08-outreach-dashboard",
+   "variant": "candidate",
+   "question": "What does the narrator say about meetup pages?",
+   "route": "spoken",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     63.85,
+     69.47
+    ],
+    [
+     63.85,
+     72.37
+    ],
+    [
+     32.8,
+     38.46
+    ],
+    [
+     56.71,
+     69.47
+    ],
+    [
+     32.8,
+     42.7
+    ]
+   ],
+   "top_score": 0.48721056127094253
+  },
+  {
+   "video_id": "mx-08-outreach-dashboard",
+   "variant": "baseline",
+   "question": "What does the narrator say about meetup pages?",
+   "route": "spoken",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     6.0,
+     70.0
+    ],
+    [
+     84.0,
+     100.0
+    ],
+    [
+     229.0,
+     247.0
+    ],
+    [
+     205.0,
+     227.0
+    ],
+    [
+     0.0,
+     4.0
+    ]
+   ],
+   "top_score": 0.45530524134645456
+  },
+  {
+   "video_id": "mx-08-outreach-dashboard",
+   "variant": "candidate-compact",
+   "question": "What does the narrator say about meetup pages?",
+   "route": "spoken",
+   "abstained": false,
+   "result_count": 2,
+   "windows": [
+    [
+     63.85,
+     69.47
+    ],
+    [
+     32.8,
+     38.46
+    ]
+   ],
+   "top_score": 0.48721056127094253
+  },
+  {
+   "video_id": "mx-08-outreach-dashboard",
+   "variant": "candidate",
+   "question": "What does the narrator say about using a plus sign in the URL?",
+   "route": "spoken",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     133.16,
+     136.58
+    ],
+    [
+     133.16,
+     135.58
+    ],
+    [
+     126.3,
+     135.58
+    ],
+    [
+     215.15,
+     226.95
+    ],
+    [
+     215.15,
+     219.13
+    ]
+   ],
+   "top_score": 0.4188279114050494
+  },
+  {
+   "video_id": "mx-08-outreach-dashboard",
+   "variant": "baseline",
+   "question": "What does the narrator say about using a plus sign in the URL?",
+   "route": "spoken",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     205.0,
+     227.0
+    ],
+    [
+     122.0,
+     144.0
+    ],
+    [
+     6.0,
+     70.0
+    ],
+    [
+     84.0,
+     100.0
+    ],
+    [
+     164.0,
+     183.0
+    ]
+   ],
+   "top_score": 0.30534878422251244
+  },
+  {
+   "video_id": "mx-08-outreach-dashboard",
+   "variant": "candidate-compact",
+   "question": "What does the narrator say about using a plus sign in the URL?",
+   "route": "spoken",
+   "abstained": false,
+   "result_count": 3,
+   "windows": [
+    [
+     133.16,
+     136.58
+    ],
+    [
+     126.3,
+     135.58
+    ],
+    [
+     215.15,
+     226.95
+    ]
+   ],
+   "top_score": 0.4188279114050494
+  },
+  {
+   "video_id": "sp-03-alyssa-wright",
+   "variant": "candidate",
+   "question": "Which open source mapping tools does she say she helps to support?",
+   "route": "spoken",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     47.43,
+     77.07
+    ],
+    [
+     47.43,
+     62.01
+    ],
+    [
+     46.41,
+     62.01
+    ],
+    [
+     33.07,
+     47.11
+    ],
+    [
+     33.07,
+     46.41
+    ]
+   ],
+   "top_score": 0.4375646633766412
+  },
+  {
+   "video_id": "sp-03-alyssa-wright",
+   "variant": "baseline",
+   "question": "Which open source mapping tools does she say she helps to support?",
+   "route": "spoken",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     33.0,
+     63.0
+    ],
+    [
+     6.0,
+     30.0
+    ],
+    [
+     65.0,
+     82.0
+    ],
+    [
+     113.0,
+     141.0
+    ],
+    [
+     187.0,
+     224.0
+    ]
+   ],
+   "top_score": 0.4511242441950672
+  },
+  {
+   "video_id": "sp-03-alyssa-wright",
+   "variant": "candidate-compact",
+   "question": "Which open source mapping tools does she say she helps to support?",
+   "route": "spoken",
+   "abstained": false,
+   "result_count": 2,
+   "windows": [
+    [
+     47.43,
+     77.07
+    ],
+    [
+     33.07,
+     47.11
+    ]
+   ],
+   "top_score": 0.4375646633766412
+  },
+  {
+   "video_id": "sp-03-alyssa-wright",
+   "variant": "candidate",
+   "question": "What does she say about female participation in these communities?",
+   "route": "spoken",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     65.93,
+     77.07
+    ],
+    [
+     65.93,
+     81.97
+    ],
+    [
+     104.33,
+     116.41
+    ],
+    [
+     92.79,
+     112.47
+    ],
+    [
+     104.33,
+     112.47
+    ]
+   ],
+   "top_score": 0.46934338373024254
+  },
+  {
+   "video_id": "sp-03-alyssa-wright",
+   "variant": "baseline",
+   "question": "What does she say about female participation in these communities?",
+   "route": "spoken",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     65.0,
+     113.0
+    ],
+    [
+     6.0,
+     30.0
+    ],
+    [
+     187.0,
+     224.0
+    ],
+    [
+     243.0,
+     251.45
+    ],
+    [
+     225.0,
+     242.0
+    ]
+   ],
+   "top_score": 0.4334980436165083
+  },
+  {
+   "video_id": "sp-03-alyssa-wright",
+   "variant": "candidate-compact",
+   "question": "What does she say about female participation in these communities?",
+   "route": "spoken",
+   "abstained": false,
+   "result_count": 3,
+   "windows": [
+    [
+     65.93,
+     77.07
+    ],
+    [
+     104.33,
+     116.41
+    ],
+    [
+     92.79,
+     112.47
+    ]
+   ],
+   "top_score": 0.46934338373024254
+  },
+  {
+   "video_id": "sp-03-alyssa-wright",
+   "variant": "candidate",
+   "question": "What does she say about using humour?",
+   "route": "spoken",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     159.51,
+     171.85
+    ],
+    [
+     168.11,
+     171.85
+    ],
+    [
+     151.91,
+     168.11
+    ],
+    [
+     168.11,
+     183.19
+    ],
+    [
+     159.51,
+     168.11
+    ]
+   ],
+   "top_score": 0.3354263429035068
+  },
+  {
+   "video_id": "sp-03-alyssa-wright",
+   "variant": "baseline",
+   "question": "What does she say about using humour?",
+   "route": "spoken",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     159.0,
+     187.0
+    ],
+    [
+     6.0,
+     30.0
+    ],
+    [
+     225.0,
+     242.0
+    ],
+    [
+     92.0,
+     224.0
+    ],
+    [
+     243.0,
+     251.45
+    ]
+   ],
+   "top_score": 0.30458711574758457
+  },
+  {
+   "video_id": "sp-03-alyssa-wright",
+   "variant": "candidate-compact",
+   "question": "What does she say about using humour?",
+   "route": "spoken",
+   "abstained": false,
+   "result_count": 3,
+   "windows": [
+    [
+     159.51,
+     171.85
+    ],
+    [
+     151.91,
+     168.11
+    ],
+    [
+     168.11,
+     183.19
+    ]
+   ],
+   "top_score": 0.3354263429035068
+  },
+  {
+   "video_id": "sp-03-alyssa-wright",
+   "variant": "candidate",
+   "question": "When is a caption with the speaker's name visible?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     53.0,
+     61.0
+    ],
+    [
+     9.0,
+     17.0
+    ],
+    [
+     12.0,
+     20.0
+    ],
+    [
+     7.0,
+     15.0
+    ],
+    [
+     35.0,
+     43.0
+    ]
+   ],
+   "top_score": 2.779660926071446
+  },
+  {
+   "video_id": "sp-03-alyssa-wright",
+   "variant": "baseline",
+   "question": "When is a caption with the speaker's name visible?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     53.0,
+     61.0
+    ],
+    [
+     13.0,
+     15.0
+    ],
+    [
+     16.0,
+     17.0
+    ],
+    [
+     11.0,
+     12.0
+    ],
+    [
+     39.0,
+     40.0
+    ]
+   ],
+   "top_score": 2.779660926071446
+  },
+  {
+   "video_id": "sp-03-alyssa-wright",
+   "variant": "candidate-compact",
+   "question": "When is a caption with the speaker's name visible?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     53.0,
+     61.0
+    ],
+    [
+     9.0,
+     17.0
+    ],
+    [
+     12.0,
+     20.0
+    ],
+    [
+     7.0,
+     15.0
+    ],
+    [
+     35.0,
+     43.0
+    ]
+   ],
+   "top_score": 2.779660926071446
+  },
+  {
+   "video_id": "sp-03-alyssa-wright",
+   "variant": "candidate",
+   "question": "When is a question written on a card shown?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     61.08,
+     69.08
+    ],
+    [
+     221.0,
+     229.0
+    ],
+    [
+     27.0,
+     35.0
+    ],
+    [
+     1.0,
+     9.0
+    ],
+    [
+     30.8,
+     38.8
+    ]
+   ],
+   "top_score": -0.23767265563949638
+  },
+  {
+   "video_id": "sp-03-alyssa-wright",
+   "variant": "baseline",
+   "question": "When is a question written on a card shown?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     61.08,
+     69.08
+    ],
+    [
+     225.0,
+     226.0
+    ],
+    [
+     31.0,
+     32.0
+    ],
+    [
+     5.0,
+     6.0
+    ],
+    [
+     34.0,
+     35.0
+    ]
+   ],
+   "top_score": -0.23767265563949638
+  },
+  {
+   "video_id": "sp-03-alyssa-wright",
+   "variant": "candidate-compact",
+   "question": "When is a question written on a card shown?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     61.08,
+     69.08
+    ],
+    [
+     221.0,
+     229.0
+    ],
+    [
+     27.0,
+     35.0
+    ],
+    [
+     1.0,
+     9.0
+    ],
+    [
+     30.8,
+     38.8
+    ]
+   ],
+   "top_score": -0.23767265563949638
+  },
+  {
+   "video_id": "sp-06-david-suzuki",
+   "variant": "candidate",
+   "question": "What does he say about the economy?",
+   "route": "spoken",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     47.43,
+     52.47
+    ],
+    [
+     51.01,
+     55.48
+    ],
+    [
+     51.01,
+     52.47
+    ],
+    [
+     47.43,
+     50.65
+    ],
+    [
+     52.9,
+     55.48
+    ]
+   ],
+   "top_score": 0.43546745405473836
+  },
+  {
+   "video_id": "sp-06-david-suzuki",
+   "variant": "baseline",
+   "question": "What does he say about the economy?",
+   "route": "spoken",
+   "abstained": false,
+   "result_count": 3,
+   "windows": [
+    [
+     47.0,
+     65.0
+    ],
+    [
+     75.0,
+     171.0
+    ],
+    [
+     12.0,
+     21.0
+    ]
+   ],
+   "top_score": 0.3893423944155957
+  },
+  {
+   "video_id": "sp-06-david-suzuki",
+   "variant": "candidate-compact",
+   "question": "What does he say about the economy?",
+   "route": "spoken",
+   "abstained": false,
+   "result_count": 2,
+   "windows": [
+    [
+     47.43,
+     52.47
+    ],
+    [
+     51.01,
+     55.48
+    ]
+   ],
+   "top_score": 0.43546745405473836
+  },
+  {
+   "video_id": "sp-06-david-suzuki",
+   "variant": "candidate",
+   "question": "Why does he say young people are not voting?",
+   "route": "spoken",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     134.05,
+     136.39
+    ],
+    [
+     134.05,
+     142.11
+    ],
+    [
+     132.43,
+     136.39
+    ],
+    [
+     75.43,
+     84.67
+    ],
+    [
+     75.43,
+     83.35
+    ]
+   ],
+   "top_score": 0.5475311742860254
+  },
+  {
+   "video_id": "sp-06-david-suzuki",
+   "variant": "baseline",
+   "question": "Why does he say young people are not voting?",
+   "route": "spoken",
+   "abstained": false,
+   "result_count": 3,
+   "windows": [
+    [
+     114.0,
+     143.0
+    ],
+    [
+     29.0,
+     65.0
+    ],
+    [
+     12.0,
+     21.0
+    ]
+   ],
+   "top_score": 0.4323371973832733
+  },
+  {
+   "video_id": "sp-06-david-suzuki",
+   "variant": "candidate-compact",
+   "question": "Why does he say young people are not voting?",
+   "route": "spoken",
+   "abstained": false,
+   "result_count": 2,
+   "windows": [
+    [
+     134.05,
+     136.39
+    ],
+    [
+     75.43,
+     84.67
+    ]
+   ],
+   "top_score": 0.5475311742860254
+  },
+  {
+   "video_id": "sp-06-david-suzuki",
+   "variant": "candidate",
+   "question": "What does he say corporations exist for?",
+   "route": "spoken",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     104.12,
+     108.48
+    ],
+    [
+     104.12,
+     105.5
+    ],
+    [
+     102.96,
+     105.5
+    ],
+    [
+     98.34,
+     100.98
+    ],
+    [
+     98.34,
+     102.88
+    ]
+   ],
+   "top_score": 0.6593054120338186
+  },
+  {
+   "video_id": "sp-06-david-suzuki",
+   "variant": "baseline",
+   "question": "What does he say corporations exist for?",
+   "route": "spoken",
+   "abstained": false,
+   "result_count": 4,
+   "windows": [
+    [
+     75.0,
+     115.0
+    ],
+    [
+     29.0,
+     65.0
+    ],
+    [
+     75.0,
+     171.0
+    ],
+    [
+     12.0,
+     21.0
+    ]
+   ],
+   "top_score": 0.48290539152849965
+  },
+  {
+   "video_id": "sp-06-david-suzuki",
+   "variant": "candidate-compact",
+   "question": "What does he say corporations exist for?",
+   "route": "spoken",
+   "abstained": false,
+   "result_count": 3,
+   "windows": [
+    [
+     104.12,
+     108.48
+    ],
+    [
+     102.96,
+     105.5
+    ],
+    [
+     98.34,
+     100.98
+    ]
+   ],
+   "top_score": 0.6593054120338186
+  },
+  {
+   "video_id": "sp-06-david-suzuki",
+   "variant": "candidate",
+   "question": "When are crowds of marchers shown?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     24.01,
+     32.01
+    ],
+    [
+     165.02,
+     173.02
+    ],
+    [
+     63.01,
+     71.01
+    ],
+    [
+     20.0,
+     28.0
+    ],
+    [
+     131.01,
+     139.01
+    ]
+   ],
+   "top_score": 8.27998637367902
+  },
+  {
+   "video_id": "sp-06-david-suzuki",
+   "variant": "baseline",
+   "question": "When are crowds of marchers shown?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     24.01,
+     32.01
+    ],
+    [
+     165.0,
+     170.0
+    ],
+    [
+     65.0,
+     68.0
+    ],
+    [
+     23.0,
+     25.0
+    ],
+    [
+     134.0,
+     136.0
+    ]
+   ],
+   "top_score": 8.27998637367902
+  },
+  {
+   "video_id": "sp-06-david-suzuki",
+   "variant": "candidate-compact",
+   "question": "When are crowds of marchers shown?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     24.01,
+     32.01
+    ],
+    [
+     165.02,
+     173.02
+    ],
+    [
+     63.01,
+     71.01
+    ],
+    [
+     20.0,
+     28.0
+    ],
+    [
+     131.01,
+     139.01
+    ]
+   ],
+   "top_score": 8.27998637367902
+  },
+  {
+   "video_id": "sp-06-david-suzuki",
+   "variant": "candidate",
+   "question": "When is a statue wearing a mask visible?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     95.01,
+     103.01
+    ],
+    [
+     86.0,
+     94.0
+    ],
+    [
+     89.01,
+     97.01
+    ],
+    [
+     18.0,
+     26.0
+    ],
+    [
+     32.02,
+     40.02
+    ]
+   ],
+   "top_score": 8.798117210531979
+  },
+  {
+   "video_id": "sp-06-david-suzuki",
+   "variant": "baseline",
+   "question": "When is a statue wearing a mask visible?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     95.01,
+     103.01
+    ],
+    [
+     90.0,
+     91.0
+    ],
+    [
+     92.0,
+     94.0
+    ],
+    [
+     22.0,
+     23.0
+    ],
+    [
+     36.0,
+     37.0
+    ]
+   ],
+   "top_score": 8.798117210531979
+  },
+  {
+   "video_id": "sp-06-david-suzuki",
+   "variant": "candidate-compact",
+   "question": "When is a statue wearing a mask visible?",
+   "route": "visual",
+   "abstained": false,
+   "result_count": 5,
+   "windows": [
+    [
+     95.01,
+     103.01
+    ],
+    [
+     86.0,
+     94.0
+    ],
+    [
+     89.01,
+     97.01
+    ],
+    [
+     18.0,
+     26.0
+    ],
+    [
+     32.02,
+     40.02
+    ]
+   ],
+   "top_score": 8.798117210531979
+  }
+ ]
+}

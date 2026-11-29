@@ -1,0 +1,61 @@
+{
+ "video_id": "ac-03-lacemaking",
+ "question": "When does she cut the threads with scissors?",
+ "note": "Second identical in-process search, run only to read the badge.",
+ "searches": [
+  {
+   "variant": "candidate",
+   "route": "visual",
+   "results": [
+    {
+     "rank": 1,
+     "start_s": 311.0,
+     "end_s": 319.0,
+     "band": "weak",
+     "standardized_score": 3.1404260808065287
+    },
+    {
+     "rank": 2,
+     "start_s": 135.0,
+     "end_s": 143.0,
+     "band": "weak",
+     "standardized_score": 2.8628050769374176
+    },
+    {
+     "rank": 3,
+     "start_s": 100.0,
+     "end_s": 108.0,
+     "band": "weak",
+     "standardized_score": 2.0213214362004823
+    }
+   ]
+  },
+  {
+   "variant": "baseline",
+   "route": "visual",
+   "results": [
+    {
+     "rank": 1,
+     "start_s": 311.0,
+     "end_s": 319.0,
+     "band": "weak",
+     "standardized_score": 3.1404260808065287
+    },
+    {
+     "rank": 2,
+     "start_s": 139.0,
+     "end_s": 140.0,
+     "band": "weak",
+     "standardized_score": 2.8628050769374176
+    },
+    {
+     "rank": 3,
+     "start_s": 104.0,
+     "end_s": 105.0,
+     "band": "weak",
+     "standardized_score": 2.0213214362004823
+    }
+   ]
+  }
+ ]
+}
