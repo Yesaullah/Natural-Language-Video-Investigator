@@ -1,0 +1,355 @@
+{
+  "note": "Computed after the held-out run from saved predictions. No search was repeated and no system, threshold or label changed. Thresholds are ignored: every returned window counts.",
+  "iou_cutoff": 0.5,
+  "dev": {
+    "systems": {
+      "baseline": {
+        "rows": 32,
+        "unanswerable": 8,
+        "all_answerable": {
+          "answerable": 24,
+          "hits_at_1": 6,
+          "hits_at_3": 6,
+          "hits_at_5": 6,
+          "mrr_at_5": 0.25,
+          "mean_top_window_iou": 0.2506,
+          "start_time_error_s": {
+            "overlapping_first_results": 16,
+            "median": 4.26,
+            "q25": 1.75,
+            "q75": 9.75
+          }
+        },
+        "by_type": {
+          "mixed": {
+            "rows": 2,
+            "unanswerable": 0,
+            "routes": {
+              "visual": 2
+            },
+            "answerable": 2,
+            "hits_at_1": 1,
+            "hits_at_3": 1,
+            "hits_at_5": 1,
+            "mrr_at_5": 0.5,
+            "mean_top_window_iou": 0.288,
+            "start_time_error_s": {
+              "overlapping_first_results": 1,
+              "median": 5.01,
+              "q25": 5.01,
+              "q75": 5.01
+            }
+          },
+          "spoken": {
+            "rows": 11,
+            "unanswerable": 0,
+            "routes": {
+              "spoken": 11
+            },
+            "answerable": 11,
+            "hits_at_1": 1,
+            "hits_at_3": 1,
+            "hits_at_5": 1,
+            "mrr_at_5": 0.0909,
+            "mean_top_window_iou": 0.236,
+            "start_time_error_s": {
+              "overlapping_first_results": 9,
+              "median": 8.0,
+              "q25": 3.0,
+              "q75": 17.0
+            }
+          },
+          "temporal": {
+            "rows": 7,
+            "unanswerable": 0,
+            "routes": {
+              "spoken": 1,
+              "visual": 6
+            },
+            "answerable": 7,
+            "hits_at_1": 2,
+            "hits_at_3": 2,
+            "hits_at_5": 2,
+            "mrr_at_5": 0.2857,
+            "mean_top_window_iou": 0.2543,
+            "start_time_error_s": {
+              "overlapping_first_results": 4,
+              "median": 4.01,
+              "q25": 3.12,
+              "q75": 4.64
+            }
+          },
+          "visual": {
+            "rows": 4,
+            "unanswerable": 0,
+            "routes": {
+              "visual": 4
+            },
+            "answerable": 4,
+            "hits_at_1": 2,
+            "hits_at_3": 2,
+            "hits_at_5": 2,
+            "mrr_at_5": 0.5,
+            "mean_top_window_iou": 0.2656,
+            "start_time_error_s": {
+              "overlapping_first_results": 2,
+              "median": 0.98,
+              "q25": 0.98,
+              "q75": 0.99
+            }
+          },
+          "no_type": {
+            "rows": 8,
+            "unanswerable": 8,
+            "routes": {
+              "spoken": 3,
+              "visual": 5
+            },
+            "answerable": 0
+          }
+        },
+        "routing": {
+          "rows_with_a_matching_route": 17,
+          "routed_to_it": 15,
+          "temporal_rows_without_a_route": 7
+        }
+      },
+      "candidate": {
+        "rows": 32,
+        "unanswerable": 8,
+        "all_answerable": {
+          "answerable": 24,
+          "hits_at_1": 9,
+          "hits_at_3": 14,
+          "hits_at_5": 14,
+          "mrr_at_5": 0.4653,
+          "mean_top_window_iou": 0.3199,
+          "start_time_error_s": {
+            "overlapping_first_results": 15,
+            "median": 2.26,
+            "q25": 0.98,
+            "q75": 4.75
+          }
+        },
+        "by_type": {
+          "mixed": {
+            "rows": 2,
+            "unanswerable": 0,
+            "routes": {
+              "visual": 2
+            },
+            "answerable": 2,
+            "hits_at_1": 1,
+            "hits_at_3": 1,
+            "hits_at_5": 1,
+            "mrr_at_5": 0.5,
+            "mean_top_window_iou": 0.288,
+            "start_time_error_s": {
+              "overlapping_first_results": 1,
+              "median": 5.01,
+              "q25": 5.01,
+              "q75": 5.01
+            }
+          },
+          "spoken": {
+            "rows": 11,
+            "unanswerable": 0,
+            "routes": {
+              "spoken": 11
+            },
+            "answerable": 11,
+            "hits_at_1": 4,
+            "hits_at_3": 7,
+            "hits_at_5": 7,
+            "mrr_at_5": 0.4697,
+            "mean_top_window_iou": 0.3871,
+            "start_time_error_s": {
+              "overlapping_first_results": 8,
+              "median": 1.95,
+              "q25": 0.75,
+              "q75": 4.24
+            }
+          },
+          "temporal": {
+            "rows": 7,
+            "unanswerable": 0,
+            "routes": {
+              "spoken": 1,
+              "visual": 6
+            },
+            "answerable": 7,
+            "hits_at_1": 2,
+            "hits_at_3": 3,
+            "hits_at_5": 3,
+            "mrr_at_5": 0.3571,
+            "mean_top_window_iou": 0.2543,
+            "start_time_error_s": {
+              "overlapping_first_results": 4,
+              "median": 4.01,
+              "q25": 3.12,
+              "q75": 4.64
+            }
+          },
+          "visual": {
+            "rows": 4,
+            "unanswerable": 0,
+            "routes": {
+              "visual": 4
+            },
+            "answerable": 4,
+            "hits_at_1": 2,
+            "hits_at_3": 3,
+            "hits_at_5": 3,
+            "mrr_at_5": 0.625,
+            "mean_top_window_iou": 0.2656,
+            "start_time_error_s": {
+              "overlapping_first_results": 2,
+              "median": 0.98,
+              "q25": 0.98,
+              "q75": 0.99
+            }
+          },
+          "no_type": {
+            "rows": 8,
+            "unanswerable": 8,
+            "routes": {
+              "spoken": 3,
+              "visual": 5
+            },
+            "answerable": 0
+          }
+        },
+        "routing": {
+          "rows_with_a_matching_route": 17,
+          "routed_to_it": 15,
+          "temporal_rows_without_a_route": 7
+        }
+      }
+    },
+    "inputs_sha256": {
+      "labels": "788255199bfe45da8a45da0317a9f8eba9a1bc3e5db52cdd378924d6f70d535a",
+      "baseline_predictions": "8a9531d047ea833e7783fea4713b5b3da41213cbc3a6ba5726e7cb6124cf70ea",
+      "candidate_predictions": "8ef076f1abbd533d57ec0aa516654f65c0ae4bb7a76ab546ce8969e90c414126"
+    }
+  },
+  "held_out": {
+    "systems": {
+      "baseline": {
+        "rows": 36,
+        "unanswerable": 12,
+        "all_answerable": {
+          "answerable": 24,
+          "hits_at_1": 0,
+          "hits_at_3": 2,
+          "hits_at_5": 2,
+          "mrr_at_5": 0.0417,
+          "mean_top_window_iou": 0.1071,
+          "start_time_error_s": {
+            "overlapping_first_results": 11,
+            "median": 9.0,
+            "q25": 5.0,
+            "q75": 15.0
+          }
+        },
+        "by_type": {
+          "mixed": {
+            "rows": 1,
+            "unanswerable": 0,
+            "routes": {
+              "spoken": 1
+            },
+            "answerable": 1,
+            "hits_at_1": 0,
+            "hits_at_3": 0,
+            "hits_at_5": 0,
+            "mrr_at_5": 0.0,
+            "mean_top_window_iou": 0.1412,
+            "start_time_error_s": {
+              "overlapping_first_results": 1,
+              "median": 18.0,
+              "q25": 18.0,
+              "q75": 18.0
+            }
+          },
+          "spoken": {
+            "rows": 11,
+            "unanswerable": 0,
+            "routes": {
+              "spoken": 11
+            },
+            "answerable": 11,
+            "hits_at_1": 0,
+            "hits_at_3": 0,
+            "hits_at_5": 0,
+            "mrr_at_5": 0.0,
+            "mean_top_window_iou": 0.1805,
+            "start_time_error_s": {
+              "overlapping_first_results": 9,
+              "median": 9.0,
+              "q25": 6.0,
+              "q75": 12.0
+            }
+          },
+          "temporal": {
+            "rows": 2,
+            "unanswerable": 0,
+            "routes": {
+              "visual": 2
+            },
+            "answerable": 2,
+            "hits_at_1": 0,
+            "hits_at_3": 0,
+            "hits_at_5": 0,
+            "mrr_at_5": 0.0,
+            "mean_top_window_iou": 0.0,
+            "start_time_error_s": {
+              "overlapping_first_results": 0,
+              "median": null,
+              "q25": null,
+              "q75": null
+            }
+          },
+          "visual": {
+            "rows": 10,
+            "unanswerable": 0,
+            "routes": {
+              "mixed": 1,
+              "spoken": 7,
+              "visual": 2
+            },
+            "answerable": 10,
+            "hits_at_1": 0,
+            "hits_at_3": 2,
+            "hits_at_5": 2,
+            "mrr_at_5": 0.1,
+            "mean_top_window_iou": 0.0444,
+            "start_time_error_s": {
+              "overlapping_first_results": 1,
+              "median": 0.0,
+              "q25": 0.0,
+              "q75": 0.0
+            }
+          },
+          "no_type": {
+            "rows": 12,
+            "unanswerable": 12,
+            "routes": {
+              "spoken": 9,
+              "visual": 3
+            },
+            "answerable": 0
+          }
+        },
+        "routing": {
+          "rows_with_a_matching_route": 22,
+          "routed_to_it": 13,
+          "temporal_rows_without_a_route": 2
+        }
+      }
+    },
+    "inputs_sha256": {
+      "labels": "7dd83a478e9fc33ace94c232d5d7ebad95703bbf157ecbdf99dd1e55c69fab49",
+      "report": "ae397c080dce6c4ae25a3172684bc14a72cade1ffbebe812eabc96cc1a9464e6"
+    }
+  }
+}

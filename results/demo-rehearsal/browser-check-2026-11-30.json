@@ -1,0 +1,694 @@
+{
+  "date": "2026-11-30",
+  "run_note": "Incomplete run, note added afterwards. It was stopped part way because the laptop was critically low on memory. The recording, playback of all 10 videos and 30 questions on the six checklist videos finished. The 20 questions on the four added videos and the kill-and-restart check did not run. No demo process was left and port 8000 was free when checked afterwards.",
+  "browser": "Chrome 158.0.8127.37, headless, 1440x900",
+  "server": [
+    {
+      "free_gb_at_start": 2.28,
+      "ready_after_s": 86.25
+    }
+  ],
+  "videos": [
+    {
+      "id": "ac-03-lacemaking",
+      "has_speech": false,
+      "plays_from_start": true
+    },
+    {
+      "id": "ac-09-origami",
+      "has_speech": false,
+      "plays_from_start": true
+    },
+    {
+      "id": "mx-02-motion-capture",
+      "has_speech": true,
+      "plays_from_start": true
+    },
+    {
+      "id": "mx-09-fantasy-art",
+      "has_speech": true,
+      "plays_from_start": true
+    },
+    {
+      "id": "sp-01-jane-goodall",
+      "has_speech": true,
+      "plays_from_start": true
+    },
+    {
+      "id": "sp-07-noam-chomsky",
+      "has_speech": true,
+      "plays_from_start": true
+    },
+    {
+      "id": "ac-01-bmx",
+      "has_speech": false,
+      "plays_from_start": true
+    },
+    {
+      "id": "mx-08-outreach-dashboard",
+      "has_speech": true,
+      "plays_from_start": true
+    },
+    {
+      "id": "sp-03-alyssa-wright",
+      "has_speech": true,
+      "plays_from_start": true
+    },
+    {
+      "id": "sp-06-david-suzuki",
+      "has_speech": true,
+      "plays_from_start": true
+    }
+  ],
+  "questions": [
+    {
+      "video": "ac-03-lacemaking",
+      "question": "When does she adjust the wooden bobbins wound with silver thread?",
+      "results": 5,
+      "route": "visual",
+      "route_note": null,
+      "band": "possible",
+      "first_window_s": [
+        126,
+        134
+      ],
+      "took_ms": 41,
+      "thumbnail_loads": true,
+      "start_offset_s": 0,
+      "stop_offset_s": -0.04,
+      "paused": true,
+      "diagnostics_open": true
+    },
+    {
+      "video": "ac-03-lacemaking",
+      "question": "When does she hold up a piece of cream-coloured lace?",
+      "results": 5,
+      "route": "visual",
+      "route_note": null,
+      "band": "possible",
+      "first_window_s": [
+        330,
+        338
+      ],
+      "took_ms": 9,
+      "thumbnail_loads": true,
+      "start_offset_s": 0,
+      "stop_offset_s": -0.06,
+      "paused": true,
+      "diagnostics_open": true
+    },
+    {
+      "video": "ac-03-lacemaking",
+      "question": "When are the thread spools arranged in front of the patterned backdrop?",
+      "results": 5,
+      "route": "visual",
+      "route_note": null,
+      "band": "weak",
+      "first_window_s": [
+        32,
+        40
+      ],
+      "took_ms": 779,
+      "thumbnail_loads": true,
+      "start_offset_s": 0.01,
+      "stop_offset_s": -0.05,
+      "paused": true,
+      "diagnostics_open": true
+    },
+    {
+      "video": "ac-03-lacemaking",
+      "question": "When does she cut the threads with scissors?",
+      "results": 5,
+      "route": "visual",
+      "route_note": null,
+      "band": "weak",
+      "first_window_s": [
+        311,
+        319
+      ],
+      "took_ms": 824,
+      "thumbnail_loads": true,
+      "start_offset_s": 0,
+      "stop_offset_s": -0.05,
+      "paused": true,
+      "diagnostics_open": true
+    },
+    {
+      "video": "ac-03-lacemaking",
+      "question": "When does the narrator explain the price of the lace?",
+      "results": 5,
+      "route": "visual",
+      "route_note": "This video has no speech, so only the picture was searched.",
+      "band": "weak",
+      "first_window_s": [
+        339,
+        347
+      ],
+      "took_ms": 4,
+      "note_shown": true,
+      "thumbnail_loads": true,
+      "start_offset_s": 0.02,
+      "stop_offset_s": -0.05,
+      "paused": true,
+      "diagnostics_open": true
+    },
+    {
+      "video": "ac-09-origami",
+      "question": "When does a hand first lift the golden paper off the table?",
+      "results": 4,
+      "route": "visual",
+      "route_note": null,
+      "band": "weak",
+      "first_window_s": [
+        0,
+        8
+      ],
+      "took_ms": 878,
+      "thumbnail_loads": true,
+      "start_offset_s": 0,
+      "stop_offset_s": -0.04,
+      "paused": true,
+      "diagnostics_open": true
+    },
+    {
+      "video": "ac-09-origami",
+      "question": "When is the paper folded into a triangle?",
+      "results": 5,
+      "route": "visual",
+      "route_note": null,
+      "band": "weak",
+      "first_window_s": [
+        61.03,
+        69.03
+      ],
+      "took_ms": 744,
+      "thumbnail_loads": true,
+      "start_offset_s": 0,
+      "stop_offset_s": -0.04,
+      "paused": true,
+      "diagnostics_open": true
+    },
+    {
+      "video": "ac-09-origami",
+      "question": "When is a crease pressed along the diagonal?",
+      "results": 5,
+      "route": "visual",
+      "route_note": null,
+      "band": "weak",
+      "first_window_s": [
+        61.03,
+        69.03
+      ],
+      "took_ms": 1057,
+      "thumbnail_loads": true,
+      "start_offset_s": 0.01,
+      "stop_offset_s": -0.04,
+      "paused": true,
+      "diagnostics_open": true
+    },
+    {
+      "video": "ac-09-origami",
+      "question": "When is the finished model shaped into a small bird?",
+      "results": 5,
+      "route": "visual",
+      "route_note": null,
+      "band": "weak",
+      "first_window_s": [
+        307.01,
+        315.01
+      ],
+      "took_ms": 681,
+      "thumbnail_loads": true,
+      "start_offset_s": 0,
+      "stop_offset_s": -0.05,
+      "paused": true,
+      "diagnostics_open": true
+    },
+    {
+      "video": "ac-09-origami",
+      "question": "When does he stir a cup of tea?",
+      "results": 5,
+      "route": "visual",
+      "route_note": null,
+      "band": "weak",
+      "first_window_s": [
+        269.01,
+        277.01
+      ],
+      "took_ms": 10,
+      "thumbnail_loads": true,
+      "start_offset_s": 0,
+      "stop_offset_s": -0.05,
+      "paused": true,
+      "diagnostics_open": true
+    },
+    {
+      "video": "mx-02-motion-capture",
+      "question": "What does the narrator say about downloading the add-on?",
+      "results": 5,
+      "route": "spoken",
+      "route_note": null,
+      "band": "weak",
+      "first_window_s": [
+        73.57,
+        76.01
+      ],
+      "took_ms": 4618,
+      "thumbnail_loads": true,
+      "start_offset_s": 0,
+      "stop_offset_s": -0.05,
+      "paused": true,
+      "diagnostics_open": true
+    },
+    {
+      "video": "mx-02-motion-capture",
+      "question": "Where does the narrator say the data gets sent to the armature?",
+      "results": 5,
+      "route": "mixed",
+      "route_note": "Both speech and frames were searched.",
+      "band": "weak",
+      "first_window_s": [
+        36.01,
+        44.01
+      ],
+      "took_ms": 3430,
+      "note_shown": true,
+      "thumbnail_loads": true,
+      "start_offset_s": 0,
+      "stop_offset_s": -0.05,
+      "paused": true,
+      "diagnostics_open": true
+    },
+    {
+      "video": "mx-02-motion-capture",
+      "question": "When does the node tree appear on screen?",
+      "results": 5,
+      "route": "visual",
+      "route_note": null,
+      "band": "possible",
+      "first_window_s": [
+        94.01,
+        102.01
+      ],
+      "took_ms": 1028,
+      "thumbnail_loads": true,
+      "start_offset_s": 0,
+      "stop_offset_s": -0.04,
+      "paused": true,
+      "diagnostics_open": true
+    },
+    {
+      "video": "mx-02-motion-capture",
+      "question": "When does he open the mocap layout and explain the node structure?",
+      "results": 5,
+      "route": "spoken",
+      "route_note": null,
+      "band": "possible",
+      "first_window_s": [
+        125.4,
+        133.88
+      ],
+      "took_ms": 2393,
+      "thumbnail_loads": true,
+      "start_offset_s": 0,
+      "stop_offset_s": -0.05,
+      "paused": true,
+      "diagnostics_open": true
+    },
+    {
+      "video": "mx-02-motion-capture",
+      "question": "What does the narrator say about exporting to Unity?",
+      "results": 5,
+      "route": "spoken",
+      "route_note": null,
+      "band": "weak",
+      "first_window_s": [
+        175.11,
+        187.09
+      ],
+      "took_ms": 757,
+      "thumbnail_loads": true,
+      "start_offset_s": 0,
+      "stop_offset_s": -0.07,
+      "paused": true,
+      "diagnostics_open": true
+    },
+    {
+      "video": "mx-09-fantasy-art",
+      "question": "Who does he thank for the ideas behind this method?",
+      "results": 5,
+      "route": "spoken",
+      "route_note": null,
+      "band": "possible",
+      "first_window_s": [
+        48.99,
+        54.01
+      ],
+      "took_ms": 931,
+      "thumbnail_loads": true,
+      "start_offset_s": 0,
+      "stop_offset_s": -0.05,
+      "paused": true,
+      "diagnostics_open": true
+    },
+    {
+      "video": "mx-09-fantasy-art",
+      "question": "What does he say the prompt formula should depict?",
+      "results": 5,
+      "route": "spoken",
+      "route_note": null,
+      "band": "weak",
+      "first_window_s": [
+        62.76,
+        71.32
+      ],
+      "took_ms": 651,
+      "thumbnail_loads": true,
+      "start_offset_s": 0.01,
+      "stop_offset_s": -0.05,
+      "paused": true,
+      "diagnostics_open": true
+    },
+    {
+      "video": "mx-09-fantasy-art",
+      "question": "When does a Discord chat window appear?",
+      "results": 5,
+      "route": "spoken",
+      "route_note": null,
+      "band": "weak",
+      "first_window_s": [
+        101.49,
+        103.81
+      ],
+      "took_ms": 610,
+      "thumbnail_loads": true,
+      "start_offset_s": 0,
+      "stop_offset_s": -0.07,
+      "paused": true,
+      "diagnostics_open": true
+    },
+    {
+      "video": "mx-09-fantasy-art",
+      "question": "When does he paste the formula into a new chat?",
+      "results": 5,
+      "route": "spoken",
+      "route_note": null,
+      "band": "possible",
+      "first_window_s": [
+        98.37,
+        103.81
+      ],
+      "took_ms": 601,
+      "thumbnail_loads": true,
+      "start_offset_s": 0,
+      "stop_offset_s": -0.07,
+      "paused": true,
+      "diagnostics_open": true
+    },
+    {
+      "video": "mx-09-fantasy-art",
+      "question": "What does he say about subscription pricing?",
+      "results": 5,
+      "route": "spoken",
+      "route_note": null,
+      "band": "weak",
+      "first_window_s": [
+        111.95,
+        114.49
+      ],
+      "took_ms": 545,
+      "thumbnail_loads": true,
+      "start_offset_s": 0,
+      "stop_offset_s": -0.05,
+      "paused": true,
+      "diagnostics_open": true
+    },
+    {
+      "video": "sp-01-jane-goodall",
+      "question": "What is her second reason for hope?",
+      "results": 5,
+      "route": "spoken",
+      "route_note": null,
+      "band": "strong",
+      "first_window_s": [
+        325.02,
+        331.58
+      ],
+      "took_ms": 670,
+      "thumbnail_loads": true,
+      "start_offset_s": 0,
+      "stop_offset_s": -0.06,
+      "paused": true,
+      "diagnostics_open": true
+    },
+    {
+      "video": "sp-01-jane-goodall",
+      "question": "What does she compare to cracks in a brick wall?",
+      "results": 5,
+      "route": "spoken",
+      "route_note": null,
+      "band": "strong",
+      "first_window_s": [
+        219.48,
+        222.72
+      ],
+      "took_ms": 597,
+      "thumbnail_loads": true,
+      "start_offset_s": 0,
+      "stop_offset_s": -0.06,
+      "paused": true,
+      "diagnostics_open": true
+    },
+    {
+      "video": "sp-01-jane-goodall",
+      "question": "What happened when she began studying chimpanzees in 1960?",
+      "results": 5,
+      "route": "spoken",
+      "route_note": null,
+      "band": "strong",
+      "first_window_s": [
+        20.82,
+        31.22
+      ],
+      "took_ms": 7,
+      "thumbnail_loads": true,
+      "start_offset_s": 0,
+      "stop_offset_s": -0.05,
+      "paused": true,
+      "diagnostics_open": true
+    },
+    {
+      "video": "sp-01-jane-goodall",
+      "question": "Who formed groups at universities and schools?",
+      "results": 5,
+      "route": "spoken",
+      "route_note": null,
+      "band": "weak",
+      "first_window_s": [
+        160.78,
+        163.76
+      ],
+      "took_ms": 632,
+      "thumbnail_loads": true,
+      "start_offset_s": 0,
+      "stop_offset_s": -0.04,
+      "paused": true,
+      "diagnostics_open": true
+    },
+    {
+      "video": "sp-01-jane-goodall",
+      "question": "What does she say about elephants?",
+      "results": 5,
+      "route": "spoken",
+      "route_note": null,
+      "band": "weak",
+      "first_window_s": [
+        267.28,
+        271.52
+      ],
+      "took_ms": 555,
+      "thumbnail_loads": true,
+      "start_offset_s": 0,
+      "stop_offset_s": -0.05,
+      "paused": true,
+      "diagnostics_open": true
+    },
+    {
+      "video": "sp-07-noam-chomsky",
+      "question": "What was the agreement between Gorbachev and the US about NATO?",
+      "results": 5,
+      "route": "spoken",
+      "route_note": null,
+      "band": "strong",
+      "first_window_s": [
+        53.86,
+        62.93
+      ],
+      "took_ms": 16,
+      "thumbnail_loads": true,
+      "start_offset_s": 0,
+      "stop_offset_s": -0.03,
+      "paused": true,
+      "diagnostics_open": true
+    },
+    {
+      "video": "sp-07-noam-chomsky",
+      "question": "What did Clinton do after taking office?",
+      "results": 5,
+      "route": "spoken",
+      "route_note": null,
+      "band": "strong",
+      "first_window_s": [
+        138.87,
+        141.81
+      ],
+      "took_ms": 574,
+      "thumbnail_loads": true,
+      "start_offset_s": 0,
+      "stop_offset_s": -0.06,
+      "paused": true,
+      "diagnostics_open": true
+    },
+    {
+      "video": "sp-07-noam-chomsky",
+      "question": "Why does he say there is no defence against Soviet aggression?",
+      "results": 5,
+      "route": "spoken",
+      "route_note": null,
+      "band": "strong",
+      "first_window_s": [
+        41.57,
+        44.75
+      ],
+      "took_ms": 1243,
+      "thumbnail_loads": true,
+      "start_offset_s": 0,
+      "stop_offset_s": -0.04,
+      "paused": true,
+      "diagnostics_open": true
+    },
+    {
+      "video": "sp-07-noam-chomsky",
+      "question": "What does he say about the collapse of the Soviet Union?",
+      "results": 5,
+      "route": "spoken",
+      "route_note": null,
+      "band": "possible",
+      "first_window_s": [
+        50.9,
+        52.56
+      ],
+      "took_ms": 552,
+      "thumbnail_loads": true,
+      "start_offset_s": 0,
+      "stop_offset_s": -0.03,
+      "paused": true,
+      "diagnostics_open": true
+    },
+    {
+      "video": "sp-07-noam-chomsky",
+      "question": "What does he say about the war in Iraq?",
+      "results": 5,
+      "route": "spoken",
+      "route_note": null,
+      "band": "weak",
+      "first_window_s": [
+        223.82,
+        236.38
+      ],
+      "took_ms": 526,
+      "thumbnail_loads": true,
+      "start_offset_s": 0,
+      "stop_offset_s": -0.04,
+      "paused": true,
+      "diagnostics_open": true
+    }
+  ],
+  "demo_steps": [
+    {
+      "step": 1,
+      "video_title": "Noam Chomsky on NATO",
+      "question": "What was the agreement between Gorbachev and the US about NATO?",
+      "variant": "candidate",
+      "variant_used": "candidate",
+      "route_note": null,
+      "band": "strong",
+      "first_window_s": [
+        53.86,
+        62.93
+      ]
+    },
+    {
+      "step": 2,
+      "video_title": "Jane Goodall interview",
+      "question": "What happened when she began studying chimpanzees in 1960?",
+      "variant": "candidate",
+      "variant_used": "candidate",
+      "route_note": null,
+      "band": "strong",
+      "first_window_s": [
+        20.82,
+        31.22
+      ]
+    },
+    {
+      "step": 3,
+      "video_title": "Lacemaking",
+      "question": "When does she hold up a piece of cream-coloured lace?",
+      "variant": "candidate",
+      "variant_used": "candidate",
+      "route_note": null,
+      "band": "possible",
+      "first_window_s": [
+        330,
+        338
+      ]
+    },
+    {
+      "step": 4,
+      "video_title": "Lacemaking",
+      "question": "When does the narrator explain the price of the lace?",
+      "variant": "candidate",
+      "variant_used": "candidate",
+      "route_note": "This video has no speech, so only the picture was searched.",
+      "band": "weak",
+      "first_window_s": [
+        339,
+        347
+      ]
+    },
+    {
+      "step": 5,
+      "video_title": "Origami crane",
+      "question": "When does he stir a cup of tea?",
+      "variant": "candidate",
+      "variant_used": "candidate",
+      "route_note": null,
+      "band": "weak",
+      "first_window_s": [
+        269.01,
+        277.01
+      ]
+    },
+    {
+      "step": 6,
+      "video_title": "Jane Goodall interview",
+      "question": "What happened when she began studying chimpanzees in 1960?",
+      "variant": "baseline",
+      "variant_used": "baseline",
+      "route_note": null,
+      "band": "strong",
+      "first_window_s": [
+        20,
+        43
+      ]
+    }
+  ],
+  "kill_restart": null,
+  "external_requests": [],
+  "page_errors": [],
+  "failures": [],
+  "recording": "index/demo-recording/backup-demo-2026-11-30.webm",
+  "upload_mode": "off",
+  "sidebar_upload_text": "Upload a clip | Upload is turned off for this session."
+}

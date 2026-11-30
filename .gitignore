@@ -25,3 +25,5 @@ htmlcov/
 env/
 venv/
 
+# Local evaluation hand-over pack (shared directly, not through Git)
+evaluation-pack/

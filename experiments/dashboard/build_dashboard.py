@@ -128,6 +128,29 @@ def public_benchmarks(text):
     return first + second
 
 
+def ranking_and_types():
+    data = load("results/report/extra-metrics.json")
+    sets = [("Dev", data["dev"]["systems"]), ("Held-out", data["held_out"]["systems"])]
+    rows = []
+    for name, systems in sets:
+        for system, summary in systems.items():
+            v = summary["all_answerable"]
+            error = v["start_time_error_s"]
+            rows.append((name, system, f"{v['hits_at_1']}/{v['answerable']}", f"{v['hits_at_5']}/{v['answerable']}",
+                         f"{v['mrr_at_5']:.3f}", f"{error['median']} s ({error['overlapping_first_results']})"))
+    first = section("Ranking and timestamps",
+                    "IoU 0.5 or more counts for recall and MRR. Start-time error is the median over first results "
+                    "that overlap a labeled interval (count in brackets). Computed after the held-out run.",
+                    table(("Questions", "System", "Recall@1", "Recall@5", "MRR@5", "Start-time error"), rows))
+    (system, summary), = data["held_out"]["systems"].items()
+    rows = [(kind, v["answerable"], ", ".join(f"{route} {n}" for route, n in v["routes"].items()),
+             v["hits_at_1"], v["hits_at_5"]) for kind, v in summary["by_type"].items() if v["answerable"]]
+    second = section("Held-out by labeled question type",
+                     f"Frozen {system}, answerable questions only. Counts this small do not rank question types.",
+                     table(("Type", "Questions", "Routed to", "Recall@1", "Recall@5"), rows))
+    return first + second
+
+
 def captions():
     data = load("results/o6-caption-compare/summary.json")["summary"]
     rows = [(arm, v["windows"], v["truncated"], f"{v['seconds_per_window']:.2f}", f"{v['ocr_recall_mean']:.3f}")
@@ -181,7 +204,7 @@ tip.style.left=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8)+'px';tip.styl
 
 def main():
     text = (ROOT / "report/draft.md").read_text(encoding="utf-8-sig")
-    body = "".join([heldout(), team_dev(), question_types(), abstention(), public_benchmarks(text), captions()])
+    body = "".join([heldout(), ranking_and_types(), team_dev(), question_types(), abstention(), public_benchmarks(text), captions()])
     page = ("<!doctype html><html lang=en><head><meta charset=utf-8>"
             "<meta name=viewport content='width=device-width,initial-scale=1'>"
             f"<title>Video Investigator results</title><style>{STYLE}</style></head><body>"

@@ -27,6 +27,13 @@ ignored by Git. Running the demo therefore needs those folders from the machine 
 rebuilding them (see below). The steps in this file have been used on one Windows 11 laptop. A setup
 on a second, clean machine has not been tested.
 
+On 30 November the setup steps were run in a fresh copy of the repository files on that same laptop,
+without the ignored folders. Python and npm reused the laptop's download caches in part. The pinned
+packages installed with the same versions as the working environment, the page built, and the 8
+interface tests and the type check passed. 473 Python tests passed and 12 failed because videos,
+indexes or settings files under `index/` and `app/media/` were absent. The demo was not started in
+that copy, and the freeze check could not run there.
+
 ## Requirements
 
 - Windows 11 and Windows PowerShell (`run_demo.ps1`); CPU only for search
@@ -85,13 +92,20 @@ Video upload is off by default. `-LocalUpload` indexes an uploaded clip on the l
 `-AllowModal` indexes it on a Modal GPU, which needs a configured Modal account and costs money.
 Upload results are not evaluated.
 
+[experiments/demo_check/browser_check.js](experiments/demo_check/browser_check.js) starts the demo,
+records the demo-script steps without sound and checks playback in headless Chrome. It needs a
+`playwright-core` package, which is not a project dependency. Its
+[30 November run](results/demo-rehearsal/browser-check-2026-11-30.json) stopped early for low memory,
+before the kill-and-restart check.
+
 ## Tests
 
 ```powershell
-.\index\pilot-venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider
+.\index\pilot-venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider tests
 ```
 
-Some tests read local files under `index/` and `app/media/`. Interface tests, from `ui/`:
+Some tests read local files under `index/` and `app/media/`. Naming `tests` keeps pytest from also
+collecting tests of third-party packages stored under `index/`. Interface tests, from `ui/`:
 
 ```powershell
 npm test
@@ -114,3 +128,7 @@ Code under `vi/`, `scripts/` and `app/` is covered by the freeze record. Check i
 ```powershell
 .\index\pilot-venv\Scripts\python.exe -B -m scripts.freeze_record --check index/overnight/freeze/freeze-2026-11-29.json
 ```
+
+The check needs the local `index/` folder and compares exact bytes. The frozen files on the project
+laptop have mixed line endings, so a new Git checkout would report differences for some of them even
+though their text is unchanged. Copy the files from the laptop to check them on another machine.
