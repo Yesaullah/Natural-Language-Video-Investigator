@@ -1,6 +1,6 @@
 # Experiment log and session handoff
 
-Last updated 2026-11-30.
+Last updated 2026-12-01.
 
 Follow the [active project strategy](video_investigator_plan.md) and [labeling assignments](plans/team-video-labeling.md).
 
@@ -12,6 +12,7 @@ The [four-video team transfer plan](plans/team-dev-real-visual-retrieval.md) has
 
 ## Current state
 
+- On 2026-12-01: a 20-slide [evaluation deck](#evaluation-slide-deck-published-2026-12-01) is published privately. The team has not yet reviewed or rehearsed it.
 - On 2026-11-30: the [one held-out run](#held-out-evaluation-run-once-no-first-result-hit-on-24-answerable-questions-2026-11-29-about-2349-pkt) is done. The frozen baseline hit 0/24 answerable questions at rank one, gave 12/12 false answers when never abstaining, and accepted nothing at its frozen threshold.
 - On 2026-11-29, before the held-out run: the demo searches ten dev videos with five selectable variants (default `candidate`), upload is off by default, the [freeze record](plans/freeze-record.md) names the frozen baseline for the held-out run, the held-out evaluation has not been run, and the full suite passed 472 tests (488 after the reranker attempt, which was not adopted). The bullets below describe earlier states.
 - The team roster contains 30 videos. The saved [manifest](data/tl/manifest.json) splits them into 10 dev, 8 calibration, and 12 test videos. Local media live in `index/team-media/`. The [dev labels](data/tl/queries_dev.jsonl) contain 32 rows. Eight are the original interview judgments on SP-01 and SP-07. The other 24 are the reviewed, AI-assisted labels in the [frozen four-video snapshot](index/team-dev-visual/frozen-queries-dev.jsonl).
@@ -42,6 +43,35 @@ The [paired release report](index/team-final-dev/paired-report.json) and [blinde
 Have an independent reviewer fill the [blinded judgments sheet](index/team-final-dev/review/judgments.csv). The [calibration audit](plans/final-retrieval-calibration-audit.md) records exact public data gaps, route counts and the verified-media handoff. The [ranking audit](plans/final-retrieval-ranking-audit.md) records the five recoverable misses for future diagnostic work. The 30 Charades-STA calibration IDs and 60 test IDs remain reserved.
 
 ## Experiment history
+
+### Evaluation slide deck published, 2026-12-01
+
+**Request.** A slide deck for the project evaluation, for a 15-minute slot with a demo, with title-slide
+names and student IDs, speaker notes with a suggested speaker split, and a look unlike a standard
+AI-made deck. The AI session chose the content.
+
+**Inputs.** The local, Git-ignored `evaluation-pack/files/` (study guide, demo script, report PDF),
+[the report draft](report/draft.md), [held-out counts](results/heldout/aggregate.json),
+[ranking and type values](results/report/extra-metrics.json) and
+[the manifest](data/tl/manifest.json). No search, evaluation or model run was performed. Held-out
+material in the deck is aggregate counts only.
+
+**Result.** Twenty slides, 12 main and 8 backup, in a private
+[slide artifact](https://claude.ai/artifact/WBzQ6zbVns4TDxB588YXMy) (version 11). The owner shares it
+from its Share menu. Speaker names and timings are suggestions. Headline numbers were checked against
+the saved result files; many backup figures come from the study guide and report draft.
+
+**Checks.** All 20 slides were rendered once locally in headless Chromium and viewed. Overflow and
+wording problems on `testing`, `b-types`, `b-dev`, `b-qa` and `next` were then fixed, and `next` had two
+later note edits; these fixes were not rendered again. The deck has not been presented or rehearsed.
+No project code changed and no tests were run.
+
+**Local-only files.** Slide sources and preview scripts (`deck/`, `preview/`, `img/`) are in the AI
+session's temporary scratch folder, which cleanup can remove. The published artifact holds the slide
+files.
+
+**Next open step.** The team reviews the slides, confirms the speaker split, checks them against any
+course rubric or template (none was found in the project), and rehearses with the demo.
 
 ### Held-out evaluation run once: no first-result hit on 24 answerable questions, 2026-11-29 (about 23:49 PKT)
 
